@@ -1,0 +1,93 @@
+{
+  "name": "automatic-model-router",
+  "version": "0.1.0",
+  "description": "Routes each task to Haiku, Sonnet or Opus by its complexity, for subagents and (opt-in) the main session.",
+  "author": {
+    "name": "mohammed"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Routing enabled",
+      "description": "Master switch. Off: every request goes through unchanged.",
+      "default": true
+    },
+    "routeSubagents": {
+      "type": "boolean",
+      "title": "Route subagents",
+      "description": "Pick the model of subagents the Agent tool starts without an explicit model.",
+      "default": true
+    },
+    "routeMainLoop": {
+      "type": "boolean",
+      "title": "Route the main session (per request)",
+      "description": "Rewrite the model of each main-session request by the prompt's complexity. Switching models re-reads the conversation without the prompt cache, so this is off by default.",
+      "default": false
+    },
+    "simpleModel": {
+      "type": "string",
+      "title": "Model for SIMPLE tasks",
+      "description": "Alias (haiku, sonnet, opus) or a full model id.",
+      "default": "haiku"
+    },
+    "moderateModel": {
+      "type": "string",
+      "title": "Model for MODERATE tasks",
+      "description": "Alias (haiku, sonnet, opus) or a full model id.",
+      "default": "sonnet"
+    },
+    "complexModel": {
+      "type": "string",
+      "title": "Model for COMPLEX tasks",
+      "description": "Alias (haiku, sonnet, opus) or a full model id.",
+      "default": "opus"
+    },
+    "defaultModel": {
+      "type": "string",
+      "title": "Fallback model",
+      "description": "Used when a tier's model is invalid or not allowed.",
+      "default": "sonnet"
+    },
+    "moderateThreshold": {
+      "type": "number",
+      "title": "Score at which a task is MODERATE",
+      "description": "Classifier score threshold (default 1).",
+      "default": 1
+    },
+    "complexThreshold": {
+      "type": "number",
+      "title": "Score at which a task is COMPLEX",
+      "description": "Classifier score threshold (default 4). Must be above the moderate threshold.",
+      "default": 4
+    },
+    "useModelClassifier": {
+      "type": "boolean",
+      "title": "Ask a small model about unclear tasks",
+      "description": "When the keyword score is ambiguous or finds no evidence, ask the simple-tier model (about 280 tokens, 1.5 s). It can raise a tier, never lower it.",
+      "default": true
+    },
+    "logLevel": {
+      "type": "string",
+      "title": "Logging",
+      "description": "off: nothing; info: status line + history; debug: also a toast per decision.",
+      "options": [
+        "off",
+        "info",
+        "debug"
+      ],
+      "default": "info"
+    },
+    "fallback": {
+      "type": "string",
+      "title": "When no valid model is found",
+      "description": "default: use the fallback model; passthrough: leave the engine's own choice.",
+      "options": [
+        "default",
+        "passthrough"
+      ],
+      "default": "default"
+    }
+  }
+}

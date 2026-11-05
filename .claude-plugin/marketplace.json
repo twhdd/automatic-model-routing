@@ -1,0 +1,5 @@
+{
+  "name": "automatic-model-router-local",
+  "owner": { "name": "mohammed" },
+  "plugins": [{ "name": "automatic-model-router", "source": "./" }]
+}

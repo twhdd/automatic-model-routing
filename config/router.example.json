@@ -1,0 +1,21 @@
+{
+  "//": "Copy the pluginConfigs block into ~/.claude/settings.json (user settings; project settings are not read for plugin options). Key it 'automatic-model-router@inline' while loading with --plugin-dir, or 'automatic-model-router@automatic-model-router-local' once installed from the marketplace (the key a real install writes, verified in Phase 3). Every field is optional; omitted fields use these defaults.",
+  "pluginConfigs": {
+    "automatic-model-router@automatic-model-router-local": {
+      "options": {
+        "enabled": true,
+        "routeSubagents": true,
+        "routeMainLoop": false,
+        "simpleModel": "haiku",
+        "moderateModel": "sonnet",
+        "complexModel": "opus",
+        "defaultModel": "sonnet",
+        "moderateThreshold": 1,
+        "complexThreshold": 4,
+        "useModelClassifier": true,
+        "logLevel": "info",
+        "fallback": "default"
+      }
+    }
+  }
+}
