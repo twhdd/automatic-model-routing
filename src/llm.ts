@@ -13,7 +13,8 @@ export const JUDGE_SYSTEM = [
   'complex = Opus: deep or open-ended reasoning, or a subtle mistake would be costly. Architecture and system design; concurrency, races, duplicate or lost data; consistency across services; security flaws, auth logic or a security review; migrating or repairing production data; intermittent, unreproducible or slowly worsening bugs; changes across a whole codebase; auditing a whole system.',
   'Judge the work, not the wording. Length and detail do not make a task harder, and a short request can be hard. Alarming words inside a mechanical edit (a typo in an auth error message) do not make it risky. Reading without editing is still moderate or complex when it needs real analysis.',
   'If the task asks for a specific model (Haiku, Sonnet or Opus) or for the cheapest or strongest model, choose that tier.',
-  'Reply with JSON only, no other text: {"tier":"simple|moderate|complex","reason":"at most 12 words"}',
+  'pushback = true only when the task says the previous answer was wrong, did not work, or repeats a request that was not met.',
+  'Reply with JSON only, no other text: {"tier":"simple|moderate|complex","reason":"at most 12 words","pushback":false}',
 ].join('\n')
 
 /** Judge call settings. Measured in audit/phase2 (see PHASE2_REPORT.md). */
@@ -59,6 +60,8 @@ export function judgeError(reason: string, cancelled: boolean, timeoutMs: number
 export interface JudgeVerdict {
   tier: Tier
   reason: string
+  /** The task says the previous answer was wrong (main session, spec §5.3). */
+  pushback: boolean
 }
 
 /**
@@ -83,5 +86,6 @@ export function parseJudge(reply: string): JudgeVerdict | undefined {
   const tier = (v as { tier?: unknown }).tier
   if (tier !== 'simple' && tier !== 'moderate' && tier !== 'complex') return undefined
   const reason = (v as { reason?: unknown }).reason
-  return { tier, reason: typeof reason === 'string' ? reason.replace(/\s+/g, ' ').slice(0, 120) : '' }
+  const pushback = (v as { pushback?: unknown }).pushback === true
+  return { tier, reason: typeof reason === 'string' ? reason.replace(/\s+/g, ' ').slice(0, 120) : '', pushback }
 }

@@ -6,7 +6,7 @@
 import { describe, expect, mock, test } from 'claude-code/testing'
 
 import { classify, safetyFloor } from '../src/classifier'
-import { JUDGE_EFFORT, JUDGE_TIMEOUT_MS, judgeError, judgeRequest } from '../src/llm'
+import { JUDGE_EFFORT, JUDGE_SYSTEM, JUDGE_TIMEOUT_MS, judgeError, judgeRequest, parseJudge } from '../src/llm'
 
 const HAIKU = 'claude-haiku-5-5'
 const SONNET = 'claude-sonnet-5-5'
@@ -288,4 +288,13 @@ describe('judge request and errors', () => {
       expect(safetyFloor(t).tier).toBe('simple')
     }
   })
+})
+
+test('parseJudge reads pushback; missing or non-boolean is false', () => {
+  expect(parseJudge('{"tier":"simple","reason":"r","pushback":true}')?.pushback).toBe(true)
+  expect(parseJudge('{"tier":"simple","reason":"r"}')?.pushback).toBe(false)
+  expect(parseJudge('{"tier":"simple","reason":"r","pushback":"yes"}')?.pushback).toBe(false)
+})
+test('the judge prompt asks for pushback in its JSON', () => {
+  expect(JUDGE_SYSTEM).toContain('"pushback"')
 })

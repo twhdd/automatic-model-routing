@@ -78,9 +78,9 @@ describe('model names (Tests 2-3)', () => {
 
 describe('judge, explain, history keys', () => {
   test('judge reply parsing (strict JSON)', () => {
-    expect(parseJudge('{"tier":"complex","reason":"race"}')).toEqual({ tier: 'complex', reason: 'race' })
-    expect(parseJudge('```json\n{"tier":"simple","reason":"typo"}\n```')).toEqual({ tier: 'simple', reason: 'typo' })
-    expect(parseJudge('{"tier":"moderate"}')).toEqual({ tier: 'moderate', reason: '' })
+    expect(parseJudge('{"tier":"complex","reason":"race"}')).toEqual({ tier: 'complex', reason: 'race', pushback: false })
+    expect(parseJudge('```json\n{"tier":"simple","reason":"typo"}\n```')).toEqual({ tier: 'simple', reason: 'typo', pushback: false })
+    expect(parseJudge('{"tier":"moderate"}')).toEqual({ tier: 'moderate', reason: '', pushback: false })
     expect(parseJudge('complex')).toBe(undefined) // a bare word is out of format
     expect(parseJudge('I think {"tier":"simple"}')).toBe(undefined) // prose around the JSON
     expect(parseJudge('{"tier":"hard"}')).toBe(undefined)
