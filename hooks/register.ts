@@ -250,6 +250,8 @@ async function* guardedStep(
   const note = `${model} failed before output (${failure}) → re-ran on ${to}`
   if (e.agentId === undefined) {
     turnModels.delete(e.turnId)
+    // An escalated model that failed is not tried again this turn.
+    main.turnEscalated.delete(e.turnId)
     runtime.lastMainModel = undefined
     turnFallbacks.set(e.turnId, note)
   } else {
@@ -459,7 +461,8 @@ export const register: Register = (on, options) => {
           main.turnText = e.text
           main.turnTier = o.tier
           main.turnModel = d.model ?? f.currentModel
-          main.turnFacts = f
+          // An override is authoritative: breakage never escalates it mid-turn.
+          main.turnFacts = o.skipped === 'override' ? undefined : f
           runtime.lastMainModel = d.model
           if (d.model) turnModels.set(e.turnId, d.model)
           announceMain($, config, d, f.currentModel, o.escalation)

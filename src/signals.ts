@@ -45,9 +45,11 @@ const FOLLOW_UP = new RegExp('^(' + [
   'yes', 'yeah', 'yep', 'yup', 'sure', 'ok', 'okay', 'alright', 'all right',
   'go ahead', 'go for it', 'do it', 'do that', 'proceed', 'continue', 'carry on', 'keep going', 'go on',
   'sounds good', 'looks good', 'lgtm', 'perfect', 'great', 'thanks', 'thank you', 'approved?', 'ship it',
-  'option \\d+', '(the )?(first|second|third|fourth|last|other) one', '(number |#)?\\d+',
+  'option \\d+', '(the )?(first|second|third|fourth|last|other) one', '(number |#)?\\d+(?=\\s*[.!]?\\s*$)',
   'now (do )?(the )?(other|next|rest|remaining)', 'next', 'same for', 'and (the )?(other|next|rest)',
-].join('|') + ")(?=$|[\\s,.!:;'])")
+// A phrase ends at the end, a space, a comma etc., or a full stop that ends a
+// sentence (so "next.js" is not "next").
+].join('|') + ")(?=$|[\\s,!:;']|\\.(\\s|$))")
 const MAX_WORDS = 12
 const MAX_REST = 6
 
@@ -62,11 +64,11 @@ export function isFollowUp(text: string): boolean {
 }
 
 const TEST_FAILURE = [
-  /\b[1-9]\d*\s+(tests?\s+)?(failed|failing|failures?)\b/i,
-  /^\s*[1-9]\d* fail\s*$/m,
+  /\b[1-9]\d*\s+(tests?\s+)?(failed|failures?)\b/i,
+  /^\s*[1-9]\d* (fail|failing)\s*$/m, // bun / mocha summary lines, not "fix 2 failing tests"
   /^\s*FAIL(ED)?\s+\S/m,
   /\bAssertionError\b/,
-  /\btests? failed\b/i,
+  /(?<!\b(no|0)\s+)\btests? failed\b/i,
 ]
 
 /** Test-runner failure phrasing only; a bare "error" is not enough. */

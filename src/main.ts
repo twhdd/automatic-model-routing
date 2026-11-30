@@ -106,21 +106,24 @@ export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } |
     return { judge: false, outcome: { decision, tier, skipped: 'override', followUp: false } }
   }
 
-  // 2. Pushback or pending breakage, when the previous turn ran below the complex model.
+  // 2. A complex safety floor binds before anything else lowers or caps the tier
+  //    (floors only raise). A miss alongside it is still recorded as one.
   const pushback = isPushback(f.text, f.previousText)
-  if ((pushback || f.breakagePending) && canEscalate(f)) {
+  const miss = (pushback || f.breakagePending) && canEscalate(f)
+  if (safetyFloor(f.text).tier === 'complex') {
+    const o = resolveMain(f, 'complex')
+    return { judge: false, outcome: { ...o, skipped: 'floor', ...(miss ? { escalation: pushback ? 'pushback' : 'breakage' } : {}) } }
+  }
+
+  // 3. Pushback or pending breakage, when the previous turn ran below the complex model.
+  if (miss) {
     return { judge: false, outcome: escalateMain(f, pushback ? 'pushback' : 'breakage') }
   }
 
-  // 3. A follow-up inherits the previous turn's tier.
+  // 4. A follow-up inherits the previous turn's tier.
   if (f.previousTier && isFollowUp(f.text)) {
     const o = resolveMain(f, f.previousTier)
     return { judge: false, outcome: { ...o, skipped: 'follow-up', followUp: true } }
-  }
-
-  // 4. A complex safety floor.
-  if (safetyFloor(f.text).tier === 'complex') {
-    return { judge: false, outcome: { ...resolveMain(f, 'complex'), skipped: 'floor' } }
   }
 
   // 5. Every verdict leads to the same model: the judge can't change anything.

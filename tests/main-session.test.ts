@@ -181,3 +181,20 @@ describe('main decision: after the judge', () => {
     expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', false)).toMatchObject({ tier: 'moderate', decision: { model: 'sonnet' } })
   })
 })
+
+describe('final review fixes', () => {
+  test('the complex floor binds on follow-ups and pushback', () => {
+    expect(planMain(facts({ text: 'yes, and also fix the race condition', previousTier: 'simple', previousModel: 'claude-haiku-5-5' })))
+      .toMatchObject({ judge: false, outcome: { tier: 'complex', decision: { model: 'opus' } } })
+    expect(planMain(facts({ text: 'no, fix the split-brain bug in the leader election', previousTier: 'simple', previousModel: 'claude-haiku-5-5' })))
+      .toMatchObject({ judge: false, outcome: { tier: 'complex', escalation: 'pushback', decision: { model: 'opus' } } })
+  })
+  test('a number or "next" starting a new task is not a follow-up', () => {
+    for (const t of ['500 errors on checkout page now', 'next.js build is broken on vercel']) expect(isFollowUp(t)).toBe(false)
+    for (const t of ['2', '2.', 'next', 'ok.', 'option 3']) expect(isFollowUp(t)).toBe(true)
+  })
+  test('passing runs and commit subjects are not test failures', () => {
+    for (const t of ['No tests failed', 'abc123 fix 2 failing tests']) expect(isTestFailure(t)).toBe(false)
+    expect(isTestFailure('  3 passing\n  2 failing\n')).toBe(true)
+  })
+})

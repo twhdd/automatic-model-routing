@@ -272,10 +272,10 @@ Off by default (`routeMainLoop`). When on, each of your own messages is routed o
 
 ```
  message
-   ├─ /route override ................................ that model
+   ├─ /route override ................................ that model (never escalated)
+   ├─ complex safety floor ........................... complex
    ├─ pushback, or tools broke last turn ............. one tier above the model that answered last
    ├─ follow-up ("yes, do it", "option 2") ........... the previous turn's tier
-   ├─ complex safety floor ........................... complex
    ├─ every tier ends on the same model .............. that model (no judge call)
    └─ otherwise ...................................... the judge's tier
         tier ─▶ caution (simple → moderate) ─▶ cost check (down only if cheaper) ─▶ model
@@ -345,7 +345,7 @@ npx tsc -p .
 
 `npx tsc -p .` needs `.claude-plugin/types/`, which the engine writes the first time it loads the mod from this folder.
 
-**Simulated (automated, 220 tests).** The engine beneath the plugin is stubbed; no model is called.
+**Simulated (automated, 225 tests).** The engine beneath the plugin is stubbed; no model is called.
 - `tests/unit.test.ts`: classifier, config validation, router, `/route` parsing, redaction, history format.
 - `tests/p0.test.ts`: which agent types are routed (default, allowlisted, `"*"`, teammates, workflow agents, forks, definitions pinned to Opus or Haiku, overrides) and the parent-model cap (Haiku, Sonnet and Opus parents with and without evidence, explicit models and overrides not capped, downgrade protection, out-of-order tiers), and the cost policy: every parent model (Haiku, Sonnet, Opus) × every task level (simple, moderate, complex), no-evidence tasks, no downgrade of complex work when Opus is unavailable, `/route haiku|sonnet|opus` authoritative under every parent, explicit Agent models and excluded spawns left alone. The stub engine resolves a spawn's model the way Claude Code documents it: the hook's model, else the definition's, else the parent's.
 - `tests/integration.test.ts`: the real hooks module under Claude Code's own test host: subagent routing per tier, explicit model and forks left alone, override, off/on, history, opt-in main-session routing, invalid config, disabled config.

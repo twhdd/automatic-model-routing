@@ -10,7 +10,7 @@ type ToolReply = { isError?: boolean; text?: unknown; deny?: string }
 const OPUS = 'claude-opus-5-5'
 const ON = { routeMainLoop: true }
 
-function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simple' })) {
+function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simple' }), unavailable: string[] = []) {
   const steps: string[] = []
   const status: (string | undefined)[] = []
   const toasts: string[] = []
@@ -35,6 +35,7 @@ function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simp
   on('turn.start', (_: unknown, e: { turnId: string }) => ({ turnId: e.turnId }))
   on('turn.step', async function* (_: unknown, e: { model: string; turnId: string; index: number }) {
     steps.push(e.model)
+    if (unavailable.includes(e.model)) return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: null, usage: null }
     const usage = { input_tokens: 1000, output_tokens: 800, cache_read_input_tokens: 79_000, cache_creation_input_tokens: 0, model: e.model }
     return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn', usage }
   })
@@ -242,4 +243,26 @@ test('history records skippedJudge, escalation, followUp and caution', { options
   expect(h).toContain('escalated: pushback')
   expect(h).toContain('judge skipped: follow-up')
   expect(h).toContain('caution 1')
+})
+
+test('a /route override is never escalated by breakage', { options: ON }, async ($, on) => {
+  const eng = engine(on)
+  await $.session.start(START)
+  await runRoute($, 'haiku')
+  await $.turn.start({ text: 'Rename the helper to parseDate', turnId: 't1' })
+  await step($, 't1', 0)
+  await tool($, eng, { text: 'Tests: 2 failed, 9 passed' }, 'Bash')
+  await step($, 't1', 1)
+  expect(eng.steps).toEqual(['haiku', 'haiku'])
+})
+
+test('an unavailable escalated model is tried once per turn, not on every request', { options: ON }, async ($, on) => {
+  const eng = engine(on, undefined, ['sonnet'])
+  await $.session.start(START)
+  await $.turn.start({ text: 'Rename the helper to parseDate', turnId: 't1' })
+  await step($, 't1', 0)
+  await tool($, eng, { text: 'Tests: 2 failed, 9 passed' }, 'Bash')
+  await step($, 't1', 1)
+  await step($, 't1', 2)
+  expect(eng.steps).toEqual(['haiku', 'sonnet', OPUS, OPUS])
 })
