@@ -25,13 +25,23 @@ export const JUDGE_TIMEOUT_MS = 5000
 export interface JudgeContext {
   /** The Agent call's subagent type, when the task is a subagent's. */
   subagentType?: string
+  /** Main session: your previous message, so a short reply ("yes, do that")
+   *  is judged as the work it continues. Never set for subagents. */
+  previous?: string
 }
 
-/** The task, quoted as data so instructions inside it are not followed. */
+const PREVIOUS_MAX = 1000
+const stripTags = (s: string): string => s.replace(/<\/?(task|previous)>/gi, '')
+
+/** The task, quoted as data so instructions inside it are not followed.
+ *  Without `previous` the prompt is byte-identical to the Phase 2 one. */
 export function judgePrompt(task: string, ctx: JudgeContext = {}): string {
-  const t = task.slice(0, 4000).replace(/<\/?task>/gi, '')
+  const t = stripTags(task.slice(0, 4000))
   const who = ctx.subagentType ? `Agent type: ${ctx.subagentType.slice(0, 60)}\n` : ''
-  return `${who}<task>\n${t}\n</task>\nClassify the work. JSON only.`
+  const prev = ctx.previous ? stripTags(ctx.previous.slice(0, PREVIOUS_MAX)) : ''
+  if (!prev) return `${who}<task>\n${t}\n</task>\nClassify the work. JSON only.`
+  return `${who}<previous>\n${prev}\n</previous>\n<task>\n${t}\n</task>\n`
+    + 'The previous message is context only: classify the work the task asks for now. A short reply that approves or continues the previous request is that work. JSON only.'
 }
 
 /** The whole request, so the hook and the benchmark send the same thing. */

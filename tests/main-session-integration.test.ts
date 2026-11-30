@@ -15,6 +15,7 @@ function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simp
   const status: (string | undefined)[] = []
   const toasts: string[] = []
   const requests: string[] = []
+  const prompts: string[] = []
   const tools: ToolReply[] = []
   mock.store(on)
   on('session.start', (_: unknown, e: { cwd: string }) => ({ cwd: e.cwd }))
@@ -28,6 +29,7 @@ function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simp
   on('model.complete', async (_: unknown, e: any) => {
     const task = String(e.prompt).replace(/^[\s\S]*<task>\n|\n<\/task>[\s\S]*$/g, '')
     requests.push(task)
+    prompts.push(String(e.prompt))
     const v = judge(task)
     const usage = { input_tokens: 400, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
     return { value: { isAnswered: true, text: JSON.stringify({ tier: v.tier, reason: 'stub verdict', pushback: v.pushback ?? false }), usage } }
@@ -45,7 +47,7 @@ function engine(on: any, judge: (task: string) => Verdict = () => ({ tier: 'simp
     return r.isError ? { isError: true, result: String(r.text ?? 'error'), text: r.text ?? 'error', ref: 1 } : { result: 'ok', text: r.text ?? 'ok', ref: 1 }
   })
   on('turn.complete', () => ({ text: '' }))
-  return { steps, status, toasts, requests, tools }
+  return { steps, status, toasts, requests, prompts, tools }
 }
 
 const START = { cwd: '/proj', surface: 'terminal', isInteractive: true } as const
@@ -136,6 +138,17 @@ test('a clean turn between pushbacks resets the retry', { options: ON }, async (
   await turn($, eng, 't3', 'Rename the other helper to formatDate')
   await turn($, eng, 't4', "that didn't work")
   expect(eng.steps).toEqual(['sonnet', 'sonnet', 'sonnet', 'sonnet'])
+})
+
+test('the judge sees the previous message: none on the first turn, the last message after', { options: ON }, async ($, on) => {
+  const eng = engine(on, byText({ 'event bus': { tier: 'complex' }, 'keep ordering': { tier: 'complex' } }))
+  await $.session.start(START)
+  await turn($, eng, 't1', 'Design an event bus with per-topic ordering')
+  await turn($, eng, 't2', 'yes do that but keep ordering per topic')
+  expect(eng.prompts.length).toBe(2)
+  expect(eng.prompts[0]).not.toContain('<previous>')
+  expect(eng.prompts[1]).toContain('<previous>\nDesign an event bus with per-topic ordering\n</previous>')
+  expect(eng.steps).toEqual([OPUS, OPUS])
 })
 
 test('judge-reported pushback retries on the same model', { options: ON }, async ($, on) => {

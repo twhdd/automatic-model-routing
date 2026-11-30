@@ -92,7 +92,7 @@ async function classifyTask(
   $: EngineInterface,
   config: RouterConfig,
   text: string,
-  opts: { forceJudge?: boolean; skipJudge?: boolean; signal?: AbortSignal; subagentType?: string } = {},
+  opts: { forceJudge?: boolean; skipJudge?: boolean; signal?: AbortSignal; subagentType?: string; previous?: string } = {},
 ): Promise<Judged> {
   const c = classify(text, config.thresholds)
   // Judge-first: the small model classifies every task whose model is not
@@ -105,7 +105,7 @@ async function classifyTask(
   const wanted = opts.forceJudge || (!opts.skipJudge && config.useModelClassifier)
   if (!wanted) return { c }
   const fallback = (error: string): Classification => ({ ...c, signals: [...c.signals, `judge ${error} → keyword tier ${c.tier}`] })
-  const req = judgeRequest(text, config.models.simple, { subagentType: opts.subagentType })
+  const req = judgeRequest(text, config.models.simple, { subagentType: opts.subagentType, previous: opts.previous })
   const model = req.model
   const started = Date.now()
   try {
@@ -456,7 +456,7 @@ export const register: Register = (on, options) => {
           let o: MainOutcome
           let judged: Judged | undefined
           if (plan.judge) {
-            judged = await classifyTask($, config, e.text, { signal: next.signal })
+            judged = await classifyTask($, config, e.text, { signal: next.signal, previous: f.previousText })
             o = afterJudge(f, judged.c.tier, !!judged.pushback)
           } else {
             o = plan.outcome
