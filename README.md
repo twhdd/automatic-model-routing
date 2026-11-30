@@ -274,7 +274,9 @@ Off by default (`routeMainLoop`). When on, each of your own messages is routed o
  message
    ├─ /route override ................................ that model (never escalated)
    ├─ complex safety floor ........................... complex
-   ├─ pushback, or tools broke last turn ............. one tier above the model that answered last
+   ├─ pushback ....................................... the model that answered last (a retry);
+   │                                                   a second pushback in a row: one tier above it
+   ├─ tools broke last turn .......................... one tier above the model that answered last
    ├─ follow-up ("yes, do it", "option 2") ........... the previous turn's tier
    ├─ every tier ends on the same model .............. that model (no judge call)
    └─ otherwise ...................................... the judge's tier
@@ -283,10 +285,10 @@ Off by default (`routeMainLoop`). When on, each of your own messages is routed o
 
 - **Cost check.** Moving up a tier always happens. Moving down happens only when the estimated cost of the next `switchHorizon` turns on the lower model, including re-reading the context into its cold cache, is strictly lower than staying on the warm model. The estimate uses the last request's context size, running averages of requests and output per turn, and each model's warm/cold cache state (`cacheTtlMinutes`). With no usage yet (first message, after a reload), it routes by tier. At 80K tokens of context, for example, warm Sonnet → Haiku switches, while warm Opus → Sonnet stays (a tie over 3 turns).
 - **Follow-ups** (short approvals, continuations and choices such as "yes, do it", "option 2", "the second one") keep the previous turn's tier, with no judge call.
-- **Pushback** ("no, that's wrong", "that didn't work", "try again", a repeated question, or the judge's `pushback` flag) moves the next turn one tier above the model that answered the previous one.
+- **Pushback** ("no, that's wrong", "that didn't work", "try again", a repeated question, or the judge's `pushback` flag) reruns the next turn on the model that answered the previous one (same-tier retry: its cache is warm, so no cost check and no caution). A second pushback straight after it moves one tier above that model. A clean turn in between starts the count over. Pushback after the complex model is not a miss; the message is routed normally.
 - **Breakage.** A test-runner failure in Bash/PowerShell output, or the same editing or command tool erroring twice in a row, moves the rest of that turn up one tier, once per turn. If the higher model never got to run, the next turn starts there. Interrupts, permission denials and read-only tools never count, and the observer never changes a tool result.
 - **Caution.** After any miss, simple messages go to the moderate model until `cautionCleanTurns` turns pass without one. Caution is kept per session and survives a reload; `/route auto` and `/route on` clear it.
-- History lines show `judge skipped: <why>`, `escalated: <why>`, `follow-up`, `caution 1` and cost-check notes.
+- History lines show `judge skipped: <why>`, `escalated: <why>`, `retried: pushback`, `follow-up`, `caution 1` and cost-check notes.
 
 **Fail-open.** If any routing hook throws, the request continues exactly as Claude Code would have run it.
 
@@ -345,14 +347,14 @@ npx tsc -p .
 
 `npx tsc -p .` needs `.claude-plugin/types/`, which the engine writes the first time it loads the mod from this folder.
 
-**Simulated (automated, 225 tests).** The engine beneath the plugin is stubbed; no model is called.
+**Simulated (automated, 229 tests).** The engine beneath the plugin is stubbed; no model is called.
 - `tests/unit.test.ts`: classifier, config validation, router, `/route` parsing, redaction, history format.
 - `tests/p0.test.ts`: which agent types are routed (default, allowlisted, `"*"`, teammates, workflow agents, forks, definitions pinned to Opus or Haiku, overrides) and the parent-model cap (Haiku, Sonnet and Opus parents with and without evidence, explicit models and overrides not capped, downgrade protection, out-of-order tiers), and the cost policy: every parent model (Haiku, Sonnet, Opus) × every task level (simple, moderate, complex), no-evidence tasks, no downgrade of complex work when Opus is unavailable, `/route haiku|sonnet|opus` authoritative under every parent, explicit Agent models and excluded spawns left alone. The stub engine resolves a spawn's model the way Claude Code documents it: the hook's model, else the definition's, else the parent's.
 - `tests/integration.test.ts`: the real hooks module under Claude Code's own test host: subagent routing per tier, explicit model and forks left alone, override, off/on, history, opt-in main-session routing, invalid config, disabled config.
 - `tests/regression.test.ts`: one test per bug found in QA, the tuning corpus (`tests/corpus.ts`), and the Phase 1 held-out set (`tests/holdout.ts`).
 - `tests/judge-first.test.ts`: Phase 2 judge-first behaviour through the real hooks: the judge places tasks in all three tiers and can lower or raise the keyword tier; safety floors (and their cosmetic-edit exception); explicit models, overrides and unrouted types skip the judge; timeout, failure, malformed and unknown-tier replies fall back to keywords and are logged as a fallback; the request settings; the parent policy; parallel and concurrent spawns judged independently.
 - `tests/main-session.test.ts`: the main-session modules: the cost estimate against the design's worked examples, config options, follow-up/pushback/breakage word lists, caution, and the per-message decision.
-- `tests/main-session-integration.test.ts`: main-session routing through the real hooks: per-message tiers, the cost check keeping warm Opus, follow-ups without a judge call, word-matched and judge-reported pushback, breakage mid-turn and carried to the next turn, one tier per turn, denials and read-only tools, caution surviving a restart and relaxing, the three `notify` modes, and history fields.
+- `tests/main-session-integration.test.ts`: main-session routing through the real hooks: per-message tiers, the cost check keeping warm Opus, follow-ups without a judge call, word-matched and judge-reported pushback (same-tier retry, then up a tier), breakage mid-turn and carried to the next turn, one tier per turn, denials and read-only tools, caution surviving a restart and relaxing, the three `notify` modes, and history fields.
 - `audit/phase2/`: the Phase 2 benchmark (dataset, blind labels, judge-variant runner, evaluator, raw results). Real model calls; see [PHASE2_REPORT.md](PHASE2_REPORT.md).
 
 `tests/holdout2.ts` is a second held-out set. It is used only for measurement and must never be tuned on.

@@ -16,6 +16,8 @@ export interface MainFacts {
   previousTier?: Tier
   /** The model that answered the previous turn. */
   previousModel?: string
+  /** The previous turn was itself a pushback (retry or escalation): another one moves up a tier. */
+  previousPushback?: boolean
   breakagePending: boolean
   caution: Caution
   /** The model that answered the last main request, else the session model: the warm cache is there. */
@@ -33,6 +35,8 @@ export interface MainOutcome {
   tier: Tier
   skipped?: SkipReason
   escalation?: 'pushback' | 'breakage'
+  /** A first pushback reruns on the model that answered, rather than moving up. */
+  retry?: boolean
   followUp: boolean
 }
 
@@ -93,9 +97,20 @@ export function canEscalate(f: MainFacts): boolean {
   return below(f.previousModel, f.config.models.complex)
 }
 
-/** The judge ran: a judge-reported pushback escalates like a word-matched one. */
+/** Same-tier retry: a first pushback reruns on the tier of the model that
+ *  answered (its cache is warm, so no cost check and no caution). A second
+ *  pushback in a row escalates one tier. */
+export function pushbackMain(f: MainFacts): MainOutcome {
+  if (f.previousPushback) return escalateMain(f, 'pushback')
+  const tier = tierOfModel(f.previousModel, f.config) ?? f.previousTier ?? 'simple'
+  const decision = routeTier(f, tier, false)
+  decision.reason = `${decision.reason}; retried: you pushed back after ${f.previousModel}`
+  return { decision, tier, skipped: 'pushback', escalation: 'pushback', retry: true, followUp: false }
+}
+
+/** The judge ran: a judge-reported pushback is handled like a word-matched one. */
 export function afterJudge(f: MainFacts, tier: Tier, pushback: boolean): MainOutcome {
-  return pushback && canEscalate(f) ? escalateMain(f, 'pushback') : resolveMain(f, tier)
+  return pushback && canEscalate(f) ? pushbackMain(f) : resolveMain(f, tier)
 }
 
 export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } | { judge: true } {
@@ -115,9 +130,10 @@ export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } |
     return { judge: false, outcome: { ...o, skipped: 'floor', ...(miss ? { escalation: pushback ? 'pushback' : 'breakage' } : {}) } }
   }
 
-  // 3. Pushback or pending breakage, when the previous turn ran below the complex model.
+  // 3. Pushback (same-tier retry, then up) or pending breakage (up), when the
+  //    previous turn ran below the complex model.
   if (miss) {
-    return { judge: false, outcome: escalateMain(f, pushback ? 'pushback' : 'breakage') }
+    return { judge: false, outcome: pushback ? pushbackMain(f) : escalateMain(f, 'breakage') }
   }
 
   // 4. A follow-up inherits the previous turn's tier.

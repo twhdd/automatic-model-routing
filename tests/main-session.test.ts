@@ -143,10 +143,20 @@ describe('main decision', () => {
   test('follow-up inherits the previous tier without the judge', () =>
     expect(planMain(facts({ text: 'yes, do it', previousTier: 'complex', previousModel: 'claude-opus-5-5' })))
       .toMatchObject({ judge: false, outcome: { skipped: 'follow-up', tier: 'complex', followUp: true, decision: { model: 'opus' } } }))
-  test('pushback after Haiku escalates to Sonnet; after Opus nothing to escalate', () => {
-    expect(planMain(facts({ text: "that didn't work", previousTier: 'simple', previousModel: 'claude-haiku-5-5' })))
-      .toMatchObject({ judge: false, outcome: { skipped: 'pushback', escalation: 'pushback', decision: { model: 'sonnet' } } })
+  test('first pushback after Haiku retries on Haiku; after Opus there is nothing to retry or escalate', () => {
+    const o = planMain(facts({ text: "that didn't work", previousTier: 'simple', previousModel: 'claude-haiku-5-5' }))
+    expect(o).toMatchObject({ judge: false, outcome: { skipped: 'pushback', escalation: 'pushback', retry: true, tier: 'simple', decision: { model: 'haiku' } } })
+    expect(o.judge === false && o.outcome.decision.reason).toContain('retried')
     expect(planMain(facts({ text: "that didn't work", previousTier: 'complex', previousModel: 'claude-opus-5-5' }))).toEqual({ judge: true })
+  })
+  test('same-tier retry: the retry ignores caution and the cost check (same warm model)', () =>
+    expect(planMain(facts({ text: "that didn't work", previousTier: 'moderate', previousModel: 'claude-sonnet-5-5', caution: { level: 1, cleanTurns: 0 } })))
+      .toMatchObject({ judge: false, outcome: { retry: true, tier: 'moderate', decision: { model: 'sonnet' } } }))
+  test('a second pushback in a row escalates one tier', () => {
+    expect(planMain(facts({ text: 'still wrong, try again', previousTier: 'simple', previousModel: 'claude-haiku-5-5', previousPushback: true })))
+      .toMatchObject({ judge: false, outcome: { skipped: 'pushback', escalation: 'pushback', tier: 'moderate', decision: { model: 'sonnet' } } })
+    const o = planMain(facts({ text: 'still wrong, try again', previousTier: 'simple', previousModel: 'claude-haiku-5-5', previousPushback: true }))
+    expect(o.judge === false && o.outcome.retry).toBeFalsy()
   })
   test('pending breakage escalates like pushback', () =>
     expect(planMain(facts({ text: 'carry on with the next file please', breakagePending: true, previousModel: 'claude-sonnet-5-5' })))
@@ -175,8 +185,9 @@ describe('main decision', () => {
 })
 
 describe('main decision: after the judge', () => {
-  test('a judge-reported pushback escalates only below the complex model', () => {
-    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'simple', true)).toMatchObject({ escalation: 'pushback', decision: { model: 'sonnet' } })
+  test('a judge-reported pushback retries, then escalates, only below the complex model', () => {
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', true)).toMatchObject({ escalation: 'pushback', retry: true, decision: { model: 'haiku' } })
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5', previousPushback: true }), 'simple', true)).toMatchObject({ escalation: 'pushback', decision: { model: 'sonnet' } })
     expect(afterJudge(facts({ previousModel: 'claude-opus-5-5' }), 'simple', true).escalation).toBeUndefined()
     expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', false)).toMatchObject({ tier: 'moderate', decision: { model: 'sonnet' } })
   })

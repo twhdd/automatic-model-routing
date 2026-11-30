@@ -108,22 +108,42 @@ test('follow-up "yes, do it" after an Opus turn stays on Opus and makes no judge
   expect(eng.steps).toEqual([OPUS, OPUS])
 })
 
-test('pushback after a Haiku turn: next turn on Sonnet, caution saved in state', { options: ON }, async ($, on) => {
+test('pushback after a Haiku turn: retried on Haiku, caution saved in state', { options: ON }, async ($, on) => {
   const eng = engine(on)
   await $.session.start(START)
   await turn($, eng, 't1', 'Rename the helper to parseDate')
   await turn($, eng, 't2', "that didn't work")
   expect(eng.requests.length).toBe(1)
   await turn($, eng, 't3', 'Rename the other helper to formatDate')
-  expect(eng.steps).toEqual(['haiku', 'sonnet', 'sonnet'])
+  expect(eng.steps).toEqual(['haiku', 'haiku', 'sonnet'])
 })
 
-test('judge-reported pushback escalates', { options: ON }, async ($, on) => {
-  const eng = engine(on, byText({ 'looks different': { tier: 'simple', pushback: true } }))
+test('pushback twice in a row: retry on Haiku, then up to Sonnet', { options: ON }, async ($, on) => {
+  const eng = engine(on)
+  await $.session.start(START)
+  await turn($, eng, 't1', 'Rename the helper to parseDate')
+  await turn($, eng, 't2', "that didn't work")
+  await turn($, eng, 't3', 'still wrong, try again')
+  expect(eng.steps).toEqual(['haiku', 'haiku', 'sonnet'])
+  expect(eng.requests.length).toBe(1)
+})
+
+test('a clean turn between pushbacks resets the retry', { options: ON }, async ($, on) => {
+  const eng = engine(on, byText({ Rename: { tier: 'moderate' } }))
+  await $.session.start(START)
+  await turn($, eng, 't1', 'Rename the helper to parseDate')
+  await turn($, eng, 't2', "that didn't work")
+  await turn($, eng, 't3', 'Rename the other helper to formatDate')
+  await turn($, eng, 't4', "that didn't work")
+  expect(eng.steps).toEqual(['sonnet', 'sonnet', 'sonnet', 'sonnet'])
+})
+
+test('judge-reported pushback retries on the same model', { options: ON }, async ($, on) => {
+  const eng = engine(on, byText({ 'looks different': { tier: 'moderate', pushback: true } }))
   await $.session.start(START)
   await turn($, eng, 't1', 'Rename the helper to parseDate')
   await turn($, eng, 't2', 'hmm, the output looks different from what I expected here')
-  expect(eng.steps).toEqual(['haiku', 'sonnet'])
+  expect(eng.steps).toEqual(['haiku', 'haiku'])
 })
 
 test('breakage mid-turn: the same Edit error twice moves later steps of the turn up one tier', { options: ON }, async ($, on) => {
@@ -181,7 +201,7 @@ test('Review Focus 4: caution in state survives a session restart', { options: O
   await turn($, eng, 't2', 'no, that is wrong')
   await $.session.start(START)
   await turn($, eng, 't3', 'Rename the other helper to formatDate')
-  expect(eng.steps).toEqual(['haiku', 'sonnet', 'sonnet'])
+  expect(eng.steps).toEqual(['haiku', 'haiku', 'sonnet'])
 })
 
 test('caution relaxes after cautionCleanTurns clean turns', { options: { ...ON, cautionCleanTurns: 2 } }, async ($, on) => {
@@ -192,7 +212,7 @@ test('caution relaxes after cautionCleanTurns clean turns', { options: { ...ON, 
   await turn($, eng, 't3', 'Rename the helper to a')
   await turn($, eng, 't4', 'Rename the helper to b')
   await turn($, eng, 't5', 'Rename the helper to c')
-  expect(eng.steps).toEqual(['haiku', 'sonnet', 'sonnet', 'sonnet', 'haiku'])
+  expect(eng.steps).toEqual(['haiku', 'haiku', 'sonnet', 'sonnet', 'haiku'])
 })
 
 test('notify: status shows the model and no toast', { options: ON }, async ($, on) => {
@@ -208,7 +228,9 @@ test('notify: toast notes switches only', { options: { ...ON, notify: 'toast' } 
   await $.session.start(START)
   await turn($, eng, 't1', 'Rename the helper to parseDate')
   await turn($, eng, 't2', 'Rename the helper to formatDate')
-  await turn($, eng, 't3', "that didn't work")
+  await turn($, eng, 't3', "that didn't work")       // same-tier retry: no switch, no toast
+  expect(eng.toasts.length).toBe(1)
+  await turn($, eng, 't4', 'still wrong, try again')
   expect(eng.toasts.length).toBe(2)
   expect(eng.toasts[0]).toContain('→ haiku')
   expect(eng.toasts[1]).toContain('↑ sonnet: you pushed back')
@@ -238,8 +260,11 @@ test('history records skippedJudge, escalation, followUp and caution', { options
   await turn($, eng, 't1', 'Rename the helper to parseDate')
   await turn($, eng, 't2', "that didn't work")
   await turn($, eng, 't3', 'ok')
+  await turn($, eng, 't4', "that didn't work")
+  await turn($, eng, 't5', 'still wrong, try again')
   const h = (await runRoute($, 'history 5')).text as string
   expect(h).toContain('judge skipped: pushback')
+  expect(h).toContain('retried: pushback')
   expect(h).toContain('escalated: pushback')
   expect(h).toContain('judge skipped: follow-up')
   expect(h).toContain('caution 1')

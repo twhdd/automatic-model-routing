@@ -32,7 +32,7 @@
     "routeMainLoop": {
       "type": "boolean",
       "title": "Route the main session (per request)",
-      "description": "Route each of your own messages to the cheapest model that can handle it: Haiku for simple, Sonnet for moderate, Opus for complex. Moving down a tier happens only when it saves money after the prompt-cache cost (see costAwareSwitching); follow-ups keep the previous tier, and pushback or failing tools move up a tier. Off by default.",
+      "description": "Route each of your own messages to the cheapest model that can handle it: Haiku for simple, Sonnet for moderate, Opus for complex. Moving down a tier happens only when it saves money after the prompt-cache cost (see costAwareSwitching); follow-ups keep the previous tier, pushback reruns on the same model (a second pushback in a row moves up a tier), and failing tools move up a tier. Off by default.",
       "default": false
     },
     "simpleModel": {

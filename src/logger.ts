@@ -39,6 +39,8 @@ export interface RouteLogEntry {
   skippedJudge?: string
   /** Main session: the turn was escalated after a miss. */
   escalation?: string
+  /** Main session: a first pushback reran on the same model instead of moving up. */
+  retry?: boolean
   /** Main session: caution level when the decision was made. */
   caution?: number
   followUp?: boolean
@@ -125,7 +127,7 @@ export function formatEntry(e: RouteLogEntry): string {
   const judge = j ? `\n    judge ${j.model}: ${verdict}${j.inputTokens !== undefined ? ` (${j.inputTokens} in / ${j.outputTokens ?? 0} out tokens${j.latencyMs !== undefined ? `, ${j.latencyMs} ms` : ''})` : ''}` : ''
   const notes = [
     e.skippedJudge ? `judge skipped: ${e.skippedJudge}` : '',
-    e.escalation ? `escalated: ${e.escalation}` : '',
+    e.escalation ? `${e.retry ? 'retried' : 'escalated'}: ${e.escalation}` : '',
     e.followUp ? 'follow-up' : '',
     e.caution ? `caution ${e.caution}` : '',
     e.cost ?? '',

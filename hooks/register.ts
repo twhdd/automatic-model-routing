@@ -55,6 +55,8 @@ const main = {
   lastTier: undefined as Tier | undefined,
   /** The model that answered the previous turn. */
   lastModel: undefined as string | undefined,
+  /** The previous turn was a pushback: another one moves up instead of retrying. */
+  lastPushback: false,
   breakagePending: false,
   // The turn in flight.
   turnId: undefined as string | undefined,
@@ -64,6 +66,7 @@ const main = {
   turnFacts: undefined as MainFacts | undefined,
   turnRequests: 0,
   turnMiss: false,
+  turnPushback: false,
   /** Broke, and no request has run on the escalated model since. */
   brokeUnanswered: false,
   turnEscalated: new Map<string, string>(),
@@ -78,6 +81,7 @@ function startMainTurn(turnId: string): void {
   main.turnFacts = undefined
   main.turnRequests = 0
   main.turnMiss = false
+  main.turnPushback = false
   main.brokeUnanswered = false
   main.breakage = {}
 }
@@ -153,12 +157,12 @@ function announce($: EngineInterface, config: RouterConfig, scope: 'main' | 'sub
 }
 
 /** Main session (spec §5.6): `notify` picks status / toast on a switch / silent. */
-function announceMain($: EngineInterface, config: RouterConfig, d: Decision, previous: string | undefined, escalation?: string): void {
+function announceMain($: EngineInterface, config: RouterConfig, d: Decision, previous: string | undefined, escalation?: string, retry = false): void {
   if (config.notify !== 'silent') $.ui.status(`⇢ ${d.model ?? 'unchanged'}${d.tier ? ` (${d.tier})` : ''}`)
   const switched = d.model !== undefined && previous !== undefined && !sameModel(previous, d.model) && !sameModel(d.model, previous)
   if (config.notify === 'toast' && switched) {
     const why = escalation === 'pushback' ? 'you pushed back' : escalation === 'breakage' ? 'tests or tools failed' : d.reason
-    $.ui.toast(`${escalation ? '↑' : '→'} ${d.model}: ${why}`)
+    $.ui.toast(`${escalation && !retry ? '↑' : '→'} ${d.model}: ${why}`)
   }
   if (config.logLevel === 'debug') $.ui.toast(`model router (main): ⇢ ${d.model ?? 'unchanged'} — ${d.reason}`)
 }
@@ -436,6 +440,7 @@ export const register: Register = (on, options) => {
             previousText: main.lastText,
             previousTier: main.lastTier,
             previousModel: main.lastModel,
+            previousPushback: main.lastPushback,
             breakagePending: main.breakagePending,
             caution: s.caution ?? NO_CAUTION,
             currentModel: main.lastModel ?? session,
@@ -458,6 +463,7 @@ export const register: Register = (on, options) => {
           }
           const d = o.decision
           if (o.escalation) main.turnMiss = true
+          main.turnPushback = o.escalation === 'pushback'
           main.turnText = e.text
           main.turnTier = o.tier
           main.turnModel = d.model ?? f.currentModel
@@ -465,7 +471,7 @@ export const register: Register = (on, options) => {
           main.turnFacts = o.skipped === 'override' ? undefined : f
           runtime.lastMainModel = d.model
           if (d.model) turnModels.set(e.turnId, d.model)
-          announceMain($, config, d, f.currentModel, o.escalation)
+          announceMain($, config, d, f.currentModel, o.escalation, o.retry)
           await writeLog($, config, {
             at: new Date().toISOString(),
             scope: 'main',
@@ -479,6 +485,7 @@ export const register: Register = (on, options) => {
             judge: judged?.judge,
             ...(o.skipped ? { skippedJudge: o.skipped } : {}),
             ...(o.escalation ? { escalation: o.escalation } : {}),
+            ...(o.retry ? { retry: true } : {}),
             ...(f.caution.level ? { caution: f.caution.level } : {}),
             ...(o.followUp ? { followUp: true } : {}),
             ...(/switching costs more/.test(d.reason) ? { cost: 'kept the warm model: switching costs more' } : {}),
@@ -562,6 +569,7 @@ export const register: Register = (on, options) => {
         }))
         if (main.turnText !== undefined) main.lastText = main.turnText
         if (main.turnTier !== undefined) main.lastTier = main.turnTier
+        main.lastPushback = main.turnPushback
         main.lastModel = e.usage?.model ?? main.turnEscalated.get(e.turnId) ?? main.turnModel ?? main.lastModel
         // A break the escalated model never got to answer carries to the next turn.
         main.breakagePending = main.brokeUnanswered
