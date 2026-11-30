@@ -57,6 +57,15 @@ export function parsePriceWeights(v: unknown): PriceTable | undefined {
   return out
 }
 
+/** A cache-lifetime setting such as '5m' or '1h', in ms; undefined when absent or unreadable. */
+export function ttlMsFromSetting(v: unknown): number | undefined {
+  if (typeof v !== 'string') return undefined
+  const m = /^\s*(\d{1,4})\s*(m|h)\s*$/i.exec(v)
+  if (!m) return undefined
+  const n = Number(m[1]) * (m[2]!.toLowerCase() === 'h' ? 3_600_000 : 60_000)
+  return n > 0 ? n : undefined
+}
+
 export function familyOf(model: string): Family | undefined {
   const m = model.toLowerCase()
   return FAMILIES.find(f => m.includes(f))

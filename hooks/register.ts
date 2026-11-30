@@ -11,15 +11,19 @@
 //   session.start / command.run   the /route command
 
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, TurnStepChunk } from 'claude-code'
+import type { EngineInterface, Register, StreamNext, TurnStepChunk, TurnStepInput, TurnStepResult } from 'claude-code'
 
 import type { RouterSession } from '../types'
+import { NO_CAUTION, onCleanTurn, onMiss } from '../src/caution'
 import { applyJudge, classify, safetyFloor, type Classification } from '../src/classifier'
-import { isAllowedModel, parseConfig, readAllowlist, type RouterConfig } from '../src/config'
+import { isAllowedModel, parseConfig, readAllowlist, type RouterConfig, type Tier } from '../src/config'
+import { EMPTY_STATS, recordRequest, recordTurnEnd, ttlMsFromSetting, type ConvStats } from '../src/cost'
 import { judgeError, judgeRequest, parseJudge } from '../src/llm'
 import { appendEntry, attachOutcome, formatHistory, historyKey, redact, type RouteLogEntry } from '../src/logger'
+import { afterJudge, canEscalate, escalateMain, planMain, tierOfModel, type MainFacts, type MainOutcome } from '../src/main'
 import { parseRouteArgs, ROUTE_HELP } from '../src/override'
 import { route, sameModel, spawnSkipReason, type Decision } from '../src/router'
+import { breakage, type BreakageState } from '../src/signals'
 
 const sessionState = atom(
   { plugin: 'automatic-model-router', key: 'session' } as const,
@@ -39,9 +43,46 @@ const runtime = {
   allowlist: undefined as string[] | undefined,
   lastMainModel: undefined as string | undefined,
   historyKey: historyKey(undefined),
+  /** promptCacheTtl from settings, when set; else cacheTtlMinutes. */
+  settingsTtlMs: undefined as number | undefined,
 }
 
-type Judged = { c: Classification; judge?: RouteLogEntry['judge'] }
+// Main-session routing memory (spec §5). A hot reload starts it over: routing
+// falls back to tier-only until new usage arrives; caution lives in $.state.
+const main = {
+  stats: EMPTY_STATS as ConvStats,
+  lastText: undefined as string | undefined,
+  lastTier: undefined as Tier | undefined,
+  /** The model that answered the previous turn. */
+  lastModel: undefined as string | undefined,
+  breakagePending: false,
+  // The turn in flight.
+  turnId: undefined as string | undefined,
+  turnText: undefined as string | undefined,
+  turnTier: undefined as Tier | undefined,
+  turnModel: undefined as string | undefined,
+  turnFacts: undefined as MainFacts | undefined,
+  turnRequests: 0,
+  turnMiss: false,
+  /** Broke, and no request has run on the escalated model since. */
+  brokeUnanswered: false,
+  turnEscalated: new Map<string, string>(),
+  breakage: {} as BreakageState,
+}
+
+function startMainTurn(turnId: string): void {
+  main.turnId = turnId
+  main.turnText = undefined
+  main.turnTier = undefined
+  main.turnModel = undefined
+  main.turnFacts = undefined
+  main.turnRequests = 0
+  main.turnMiss = false
+  main.brokeUnanswered = false
+  main.breakage = {}
+}
+
+type Judged = { c: Classification; judge?: RouteLogEntry['judge']; pushback?: boolean }
 
 async function classifyTask(
   $: EngineInterface,
@@ -75,7 +116,7 @@ async function classifyTask(
     const floor = safetyFloor(text)
     const judged = applyJudge(c, verdict.tier, floor, verdict.reason)
     const raised = judged.tier !== verdict.tier ? `${floor.tier} (${floor.rules.join(', ')})` : undefined
-    return { c: judged, judge: { model, label: verdict.tier, why: verdict.reason, ...(raised ? { floor: raised } : {}), ...usage } }
+    return { c: judged, pushback: verdict.pushback, judge: { model, label: verdict.tier, why: verdict.reason, ...(raised ? { floor: raised } : {}), ...usage } }
   } catch (err) {
     const error = `failed: ${String(err).slice(0, 80)}`
     return { c: fallback(error), judge: { model, error, fallback: true, latencyMs: Date.now() - started } }
@@ -111,6 +152,17 @@ function announce($: EngineInterface, config: RouterConfig, scope: 'main' | 'sub
   if (config.logLevel === 'debug') $.ui.toast(`model router (${scope}): ${label} — ${d.reason}`)
 }
 
+/** Main session (spec §5.6): `notify` picks status / toast on a switch / silent. */
+function announceMain($: EngineInterface, config: RouterConfig, d: Decision, previous: string | undefined, escalation?: string): void {
+  if (config.notify !== 'silent') $.ui.status(`⇢ ${d.model ?? 'unchanged'}${d.tier ? ` (${d.tier})` : ''}`)
+  const switched = d.model !== undefined && previous !== undefined && !sameModel(previous, d.model) && !sameModel(d.model, previous)
+  if (config.notify === 'toast' && switched) {
+    const why = escalation === 'pushback' ? 'you pushed back' : escalation === 'breakage' ? 'tests or tools failed' : d.reason
+    $.ui.toast(`${escalation ? '↑' : '→'} ${d.model}: ${why}`)
+  }
+  if (config.logLevel === 'debug') $.ui.toast(`model router (main): ⇢ ${d.model ?? 'unchanged'} — ${d.reason}`)
+}
+
 async function recordOutcome($: EngineInterface, ref: string, outcome: RouteLogEntry['outcome']): Promise<void> {
   const key = runtime.historyKey
   try {
@@ -134,6 +186,80 @@ async function projectRoot($: EngineInterface): Promise<string | undefined> {
   }
 }
 
+// The routed request, guarded against an unavailable model (re-run once,
+// only before output, never after an interrupt).
+async function* guardedStep(
+  $: EngineInterface,
+  config: RouterConfig,
+  e: TurnStepInput,
+  next: StreamNext<'turn.step'>,
+): AsyncGenerator<TurnStepChunk, TurnStepResult> {
+  // Which requests are guarded: a main-session request this plugin routed,
+  // and a subagent request on a model this plugin assigned at spawn.
+  let model: string | undefined
+  let fallbackTo: string | undefined // undefined: re-run as the engine had it
+  if (e.agentId === undefined) {
+    model = main.turnEscalated.get(e.turnId) ?? turnModels.get(e.turnId)
+    // Already on that model (an alias names the full id): nothing to rewrite.
+    if (model && sameModel(e.model, model)) model = undefined
+  } else {
+    const fixed = agentFallbacks.get(e.agentId)
+    if (fixed) return yield* next({ ...e, model: fixed })
+    if ([...routedModels].some(m => sameModel(e.model, m))) {
+      model = e.model
+      fallbackTo = await $.session.model()
+    }
+  }
+  if (!model) return yield* next(e)
+
+  // Verified on 2.1.318: an unknown or unavailable model does not throw
+  // here. The request yields only `engine` chunks and resolves with no
+  // response (stopReason and usage null); the engine then shows an error.
+  // Those leading engine chunks are held back until real output arrives, so
+  // a failed request leaves nothing behind when it is re-run once. Once
+  // output has streamed, or the person interrupted, nothing is re-run.
+  const stream = next({ ...e, model })
+  const held: TurnStepChunk[] = []
+  let streamed = false
+  let failure: string
+  try {
+    for await (const chunk of stream) {
+      if (!streamed && chunk.kind === 'engine') {
+        held.push(chunk)
+        continue
+      }
+      if (!streamed) {
+        streamed = true
+        yield* held
+        held.length = 0
+      }
+      yield chunk
+    }
+    const r = await stream.result
+    if (streamed || r.stopReason !== null || r.usage !== null || next.signal.aborted) {
+      yield* held
+      return r
+    }
+    failure = 'no response'
+  } catch (err) {
+    if (streamed || next.signal.aborted) throw err
+    failure = String(err).slice(0, 80)
+  }
+
+  const to = fallbackTo ?? e.model
+  const note = `${model} failed before output (${failure}) → re-ran on ${to}`
+  if (e.agentId === undefined) {
+    turnModels.delete(e.turnId)
+    runtime.lastMainModel = undefined
+    turnFallbacks.set(e.turnId, note)
+  } else {
+    agentFallbacks.set(e.agentId, to)
+    turnFallbacks.set(e.agentId, note)
+  }
+  if (config.logLevel !== 'off') $.ui.toast(`model router: ${model} failed, request re-ran on ${to}`)
+  return yield* next(fallbackTo ? { ...e, model: fallbackTo } : e)
+}
+
 export const register: Register = (on, options) => {
   const { config, warnings } = parseConfig(options)
 
@@ -148,9 +274,12 @@ export const register: Register = (on, options) => {
       // A missing command does not stop routing.
     }
     try {
-      runtime.allowlist = readAllowlist(await $.settings.read())
+      const settings = await $.settings.read()
+      runtime.allowlist = readAllowlist(settings)
+      runtime.settingsTtlMs = ttlMsFromSetting((settings as Record<string, unknown> | undefined)?.promptCacheTtl)
     } catch {
       runtime.allowlist = undefined
+      runtime.settingsTtlMs = undefined
     }
     runtime.historyKey = historyKey((await projectRoot($)) ?? e.cwd)
     if (warnings.length > 0) $.ui.toast(`automatic-model-router: ${warnings.length} config issue(s), see /route status`)
@@ -177,7 +306,8 @@ export const register: Register = (on, options) => {
         $.ui.status(undefined)
         return { text: 'Routing paused for this session. /route on to resume.' }
       case 'on':
-        await update($, sessionState, s => ({ ...s, paused: false }))
+        // Like /route auto, this also clears main-session caution (spec §5.5).
+        await update($, sessionState, s => ({ ...s, paused: false, caution: undefined }))
         return { text: 'Routing resumed.' }
       case 'history':
         return { text: formatHistory(await $.store.get(runtime.historyKey), cmd.count) }
@@ -291,27 +421,63 @@ export const register: Register = (on, options) => {
     try {
       const s = await read($, sessionState)
       if (!s.paused) {
+        startMainTurn(e.turnId)
         if (e.text.trim() === '') {
           // A continuation (no new prompt) keeps the last decision.
           if (runtime.lastMainModel) turnModels.set(e.turnId, runtime.lastMainModel)
+          main.turnModel = runtime.lastMainModel
         } else {
-          const { c, judge } = await classifyTask($, config, e.text, { skipJudge: !!s.override, signal: next.signal })
-          const current = await $.session.model()
-          const d = route({ classification: c, config, override: s.override, currentModel: current, allowlist: runtime.allowlist })
+          const session = await $.session.model()
+          const f: MainFacts = {
+            text: e.text,
+            previousText: main.lastText,
+            previousTier: main.lastTier,
+            previousModel: main.lastModel,
+            breakagePending: main.breakagePending,
+            caution: s.caution ?? NO_CAUTION,
+            currentModel: main.lastModel ?? session,
+            override: s.override,
+            config,
+            allowlist: runtime.allowlist,
+            stats: main.stats,
+            nowMs: Date.now(),
+            ttlMs: runtime.settingsTtlMs ?? config.cacheTtlMinutes * 60_000,
+          }
+          main.breakagePending = false
+          const plan = planMain(f)
+          let o: MainOutcome
+          let judged: Judged | undefined
+          if (plan.judge) {
+            judged = await classifyTask($, config, e.text, { signal: next.signal })
+            o = afterJudge(f, judged.c.tier, !!judged.pushback)
+          } else {
+            o = plan.outcome
+          }
+          const d = o.decision
+          if (o.escalation) main.turnMiss = true
+          main.turnText = e.text
+          main.turnTier = o.tier
+          main.turnModel = d.model ?? f.currentModel
+          main.turnFacts = f
           runtime.lastMainModel = d.model
           if (d.model) turnModels.set(e.turnId, d.model)
-          announce($, config, 'main', d)
+          announceMain($, config, d, f.currentModel, o.escalation)
           await writeLog($, config, {
             at: new Date().toISOString(),
             scope: 'main',
             task: redact(e.text),
             tier: d.tier,
-            score: c.score,
+            score: judged?.c.score,
             model: d.model,
             source: d.source,
             reason: d.reason,
             ref: e.turnId,
-            judge,
+            judge: judged?.judge,
+            ...(o.skipped ? { skippedJudge: o.skipped } : {}),
+            ...(o.escalation ? { escalation: o.escalation } : {}),
+            ...(f.caution.level ? { caution: f.caution.level } : {}),
+            ...(o.followUp ? { followUp: true } : {}),
+            ...(/switching costs more/.test(d.reason) ? { cost: 'kept the warm model: switching costs more' } : {}),
           })
         }
       }
@@ -322,68 +488,59 @@ export const register: Register = (on, options) => {
   })
 
   on('turn.step', async function* ($, e, next) {
-    // Which requests are guarded: a main-session request this plugin routed,
-    // and a subagent request on a model this plugin assigned at spawn.
-    let model: string | undefined
-    let fallbackTo: string | undefined // undefined: re-run as the engine had it
-    if (e.agentId === undefined) {
-      model = turnModels.get(e.turnId)
-    } else {
-      const fixed = agentFallbacks.get(e.agentId)
-      if (fixed) return yield* next({ ...e, model: fixed })
-      if ([...routedModels].some(m => sameModel(e.model, m))) {
-        model = e.model
-        fallbackTo = await $.session.model()
+    const r = yield* guardedStep($, config, e, next)
+    // Main session: per-request usage feeds the cost check (spec §5.2).
+    if (e.agentId === undefined && config.routeMainLoop) {
+      try {
+        if (r.usage) {
+          main.stats = recordRequest(main.stats, r.usage.model, r.usage, Date.now())
+          if (main.turnId === e.turnId) {
+            main.turnRequests++
+            if (main.turnEscalated.has(e.turnId)) main.brokeUnanswered = false
+          }
+        }
+      } catch {
+        // Stats are best-effort; the request already ran.
       }
     }
-    if (!model) return yield* next(e)
+    return r
+  })
 
-    // Verified on 2.1.318: an unknown or unavailable model does not throw
-    // here. The request yields only `engine` chunks and resolves with no
-    // response (stopReason and usage null); the engine then shows an error.
-    // Those leading engine chunks are held back until real output arrives, so
-    // a failed request leaves nothing behind when it is re-run once. Once
-    // output has streamed, or the person interrupted, nothing is re-run.
-    const stream = next({ ...e, model })
-    const held: TurnStepChunk[] = []
-    let streamed = false
-    let failure: string
+  // Breakage observer (spec §5.4): reads main-session tool results, never
+  // changes them. Any error in the analysis leaves the result as it was.
+  on('tool.call', async ($, e, next) => {
+    const r = await next(e)
+    if (e.agentId !== undefined || !config.enabled || !config.routeMainLoop || main.turnId === undefined) return r
     try {
-      for await (const chunk of stream) {
-        if (!streamed && chunk.kind === 'engine') {
-          held.push(chunk)
-          continue
+      const b = breakage(main.breakage, {
+        tool: e.tool,
+        isError: r.isError === true,
+        text: String(r.text ?? ''),
+        interrupted: next.signal.aborted,
+        denied: r.deny !== undefined,
+      })
+      main.breakage = b.state
+      if (b.broke) {
+        const turnId = main.turnId
+        main.turnMiss = true
+        main.brokeUnanswered = true
+        const f = main.turnFacts
+        if (f && !main.turnEscalated.has(turnId)) {
+          const g = { ...f, previousModel: main.turnModel }
+          if (canEscalate(g)) {
+            const o = escalateMain(g, 'breakage')
+            if (o.decision.model) {
+              main.turnEscalated.set(turnId, o.decision.model)
+              main.turnTier = o.tier
+              announceMain($, config, o.decision, main.turnModel, 'breakage')
+            }
+          }
         }
-        if (!streamed) {
-          streamed = true
-          yield* held
-          held.length = 0
-        }
-        yield chunk
       }
-      const r = await stream.result
-      if (streamed || r.stopReason !== null || r.usage !== null || next.signal.aborted) {
-        yield* held
-        return r
-      }
-      failure = 'no response'
-    } catch (err) {
-      if (streamed || next.signal.aborted) throw err
-      failure = String(err).slice(0, 80)
+    } catch {
+      // fail open: the result goes back untouched
     }
-
-    const to = fallbackTo ?? e.model
-    const note = `${model} failed before output (${failure}) → re-ran on ${to}`
-    if (e.agentId === undefined) {
-      turnModels.delete(e.turnId)
-      runtime.lastMainModel = undefined
-      turnFallbacks.set(e.turnId, note)
-    } else {
-      agentFallbacks.set(e.agentId, to)
-      turnFallbacks.set(e.agentId, note)
-    }
-    if (config.logLevel !== 'off') $.ui.toast(`model router: ${model} failed, request re-ran on ${to}`)
-    return yield* next(fallbackTo ? { ...e, model: fallbackTo } : e)
+    return r
   })
 
   on('turn.complete', async ($, e, next) => {
@@ -391,6 +548,25 @@ export const register: Register = (on, options) => {
     const fallback = turnFallbacks.get(ref)
     turnFallbacks.delete(ref)
     if (e.agentId === undefined) turnModels.delete(e.turnId)
+    if (e.agentId === undefined && main.turnId === e.turnId) {
+      try {
+        main.stats = recordTurnEnd(main.stats, main.turnRequests)
+        const miss = main.turnMiss
+        await update($, sessionState, s => ({
+          ...s,
+          caution: miss ? onMiss(s.caution ?? NO_CAUTION) : onCleanTurn(s.caution ?? NO_CAUTION, config.cautionCleanTurns),
+        }))
+        if (main.turnText !== undefined) main.lastText = main.turnText
+        if (main.turnTier !== undefined) main.lastTier = main.turnTier
+        main.lastModel = e.usage?.model ?? main.turnEscalated.get(e.turnId) ?? main.turnModel ?? main.lastModel
+        // A break the escalated model never got to answer carries to the next turn.
+        main.breakagePending = main.brokeUnanswered
+      } catch {
+        // best-effort
+      }
+      main.turnEscalated.delete(e.turnId)
+      main.turnId = undefined
+    }
     if (loggedRefs.has(ref)) {
       loggedRefs.delete(ref)
       await recordOutcome($, ref, {

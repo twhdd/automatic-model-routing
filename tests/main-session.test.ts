@@ -4,12 +4,12 @@
 import { describe, expect, test } from 'claude-code/testing'
 
 import {
-  cheaperToSwitch, DEFAULT_PRICES, EMPTY_STATS, estimateTurns, familyOf, recordRequest, recordTurnEnd,
+  cheaperToSwitch, DEFAULT_PRICES, EMPTY_STATS, estimateTurns, familyOf, recordRequest, recordTurnEnd, ttlMsFromSetting,
   type ConvStats, type Family,
 } from '../src/cost'
 import { applyCaution, NO_CAUTION, onCleanTurn, onMiss } from '../src/caution'
 import { parseConfig } from '../src/config'
-import { planMain, resolveMain, tierOfModel, type MainFacts } from '../src/main'
+import { afterJudge, planMain, resolveMain, tierOfModel, type MainFacts } from '../src/main'
 import { breakage, isFollowUp, isPushback, isTestFailure, type ToolOutcome } from '../src/signals'
 
 const NOW = 1_000_000, TTL = 3_600_000
@@ -50,6 +50,10 @@ describe('cost', () => {
     expect(s1.contextTokens).toBe(43_000)
     expect(s1.warm.sonnet).toEqual({ lastUsedMs: NOW, contextTokens: 43_000 })
     near(recordTurnEnd(s1, 10).requestsPerTurn, 4 + 0.3 * (10 - 4))
+  })
+  test('ttlMsFromSetting', () => {
+    expect([ttlMsFromSetting('5m'), ttlMsFromSetting('1h'), ttlMsFromSetting('soon'), ttlMsFromSetting(undefined), ttlMsFromSetting('0m')])
+      .toEqual([300_000, 3_600_000, undefined, undefined, undefined])
   })
   test('familyOf', () => {
     expect([familyOf('haiku'), familyOf('claude-opus-5-5'), familyOf('fable'), familyOf('x')]).toEqual(['haiku', 'opus', undefined, undefined])
@@ -167,5 +171,13 @@ describe('main decision', () => {
     expect([tierOfModel('claude-haiku-5-5', config), tierOfModel('opus', config), tierOfModel('fable', config), tierOfModel(undefined, config)])
       .toEqual(['simple', 'complex', undefined, undefined])
     expect(planMain(facts({ text: 'no, that is wrong' }))).toEqual({ judge: true })
+  })
+})
+
+describe('main decision: after the judge', () => {
+  test('a judge-reported pushback escalates only below the complex model', () => {
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'simple', true)).toMatchObject({ escalation: 'pushback', decision: { model: 'sonnet' } })
+    expect(afterJudge(facts({ previousModel: 'claude-opus-5-5' }), 'simple', true).escalation).toBeUndefined()
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', false)).toMatchObject({ tier: 'moderate', decision: { model: 'sonnet' } })
   })
 })

@@ -35,6 +35,15 @@ export interface RouteLogEntry {
    * malformed reply) and the keyword tier was used instead.
    */
   judge?: { label?: string; why?: string; floor?: string; model: string; inputTokens?: number; outputTokens?: number; latencyMs?: number; error?: string; fallback?: boolean }
+  /** Main session: why the judge was not asked (follow-up, pushback, floor, …). */
+  skippedJudge?: string
+  /** Main session: the turn was escalated after a miss. */
+  escalation?: string
+  /** Main session: caution level when the decision was made. */
+  caution?: number
+  followUp?: boolean
+  /** Main session: the cost check's note, when it kept the warm model. */
+  cost?: string
 }
 
 export const HISTORY_KEY = 'history-v1'
@@ -114,7 +123,15 @@ export function formatEntry(e: RouteLogEntry): string {
     ? `${j.label}${j.why ? ` (${j.why})` : ''}${j.floor ? `, raised to safety floor ${j.floor}` : ''}`
     : `${j?.fallback ? 'FALLBACK to keywords: ' : ''}${j?.error ?? 'no label'}`
   const judge = j ? `\n    judge ${j.model}: ${verdict}${j.inputTokens !== undefined ? ` (${j.inputTokens} in / ${j.outputTokens ?? 0} out tokens${j.latencyMs !== undefined ? `, ${j.latencyMs} ms` : ''})` : ''}` : ''
-  return `${time}  ${e.scope.padEnd(8)} ${tier.padEnd(8)} ${model.padEnd(10)} [${e.source}] ${e.task}\n    ${e.reason}${out}${judge}`
+  const notes = [
+    e.skippedJudge ? `judge skipped: ${e.skippedJudge}` : '',
+    e.escalation ? `escalated: ${e.escalation}` : '',
+    e.followUp ? 'follow-up' : '',
+    e.caution ? `caution ${e.caution}` : '',
+    e.cost ?? '',
+  ].filter(Boolean)
+  const main = notes.length ? `\n    ${notes.join(' · ')}` : ''
+  return `${time}  ${e.scope.padEnd(8)} ${tier.padEnd(8)} ${model.padEnd(10)} [${e.source}] ${e.task}\n    ${e.reason}${out}${judge}${main}`
 }
 
 export function formatHistory(history: unknown, count: number): string {

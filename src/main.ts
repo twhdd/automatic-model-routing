@@ -88,6 +88,16 @@ export function escalateMain(f: MainFacts, why: 'pushback' | 'breakage'): MainOu
   return { decision, tier, skipped: why, escalation: why, followUp: false }
 }
 
+/** Whether a miss on the previous turn can be escalated (it ran below the complex model). */
+export function canEscalate(f: MainFacts): boolean {
+  return below(f.previousModel, f.config.models.complex)
+}
+
+/** The judge ran: a judge-reported pushback escalates like a word-matched one. */
+export function afterJudge(f: MainFacts, tier: Tier, pushback: boolean): MainOutcome {
+  return pushback && canEscalate(f) ? escalateMain(f, 'pushback') : resolveMain(f, tier)
+}
+
 export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } | { judge: true } {
   // 1. A valid override wins (an invalid one is ignored, as in route()).
   if (f.override && isAllowedModel(f.override, f.allowlist)) {
@@ -98,7 +108,7 @@ export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } |
 
   // 2. Pushback or pending breakage, when the previous turn ran below the complex model.
   const pushback = isPushback(f.text, f.previousText)
-  if ((pushback || f.breakagePending) && below(f.previousModel, f.config.models.complex)) {
+  if ((pushback || f.breakagePending) && canEscalate(f)) {
     return { judge: false, outcome: escalateMain(f, pushback ? 'pushback' : 'breakage') }
   }
 
