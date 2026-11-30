@@ -346,6 +346,7 @@ export const register: Register = (on, options) => {
             `Parent cap: ${config.tierOrderConsistent ? 'on (no subagent above its parent without evidence)' : 'off (tier models out of order)'}`,
             `Tiers: simple → ${m.simple}, moderate → ${m.moderate}, complex → ${m.complex}; fallback ${config.defaultModel} (${config.fallback})`,
             `Thresholds: moderate ≥ ${config.thresholds.moderate}, complex ≥ ${config.thresholds.complex}; judge ${config.useModelClassifier ? 'on (judge-first: every routed task, keyword floors, keyword fallback)' : 'off (keywords only)'}; logging ${config.logLevel}`,
+            `Main session: notify: ${config.notify}; cost-aware switching: ${config.costAwareSwitching ? 'on' : 'off'} (horizon ${config.switchHorizon} turns, cache TTL ${runtime.settingsTtlMs !== undefined ? `${runtime.settingsTtlMs / 60_000} min from promptCacheTtl` : `${config.cacheTtlMinutes} min`}); caution: ${s.caution?.level ? `on (${s.caution.cleanTurns}/${config.cautionCleanTurns} clean turns)` : 'none'}`,
             `Allowlist (availableModels): ${runtime.allowlist ? runtime.allowlist.join(', ') : 'none set'}`,
             ...(warnings.length ? ['Config issues:', ...warnings.map(w => `  - ${w}`)] : []),
           ].join('\n'),

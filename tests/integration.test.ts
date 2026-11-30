@@ -157,3 +157,12 @@ function runRoute($: any, args: string) {
     presentation: { isFullscreen: false, columns: 100 },
   })
 }
+
+test('/route status shows the main-session options', { options: { routeMainLoop: true } }, async ($, on) => {
+  engine(on)
+  await $.session.start(START)
+  const status = (await runRoute($, 'status')).text as string
+  expect(status).toContain('notify: status')
+  expect(status).toContain('cost-aware switching: on')
+  expect(status).toContain('caution: none')
+})

@@ -32,7 +32,7 @@
     "routeMainLoop": {
       "type": "boolean",
       "title": "Route the main session (per request)",
-      "description": "Rewrite the model of each main-session request by the prompt's complexity. Switching models re-reads the conversation without the prompt cache, so this is off by default.",
+      "description": "Route each of your own messages to the cheapest model that can handle it: Haiku for simple, Sonnet for moderate, Opus for complex. Moving down a tier happens only when it saves money after the prompt-cache cost (see costAwareSwitching); follow-ups keep the previous tier, and pushback or failing tools move up a tier. Off by default.",
       "default": false
     },
     "simpleModel": {
