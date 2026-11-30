@@ -7,6 +7,7 @@ import {
   cheaperToSwitch, DEFAULT_PRICES, EMPTY_STATS, estimateTurns, familyOf, recordRequest, recordTurnEnd,
   type ConvStats, type Family,
 } from '../src/cost'
+import { breakage, isFollowUp, isPushback, isTestFailure, type ToolOutcome } from '../src/signals'
 
 const NOW = 1_000_000, TTL = 3_600_000
 const stats = (ctx: number, warmFamily: Family): ConvStats =>
@@ -49,5 +50,49 @@ describe('cost', () => {
   })
   test('familyOf', () => {
     expect([familyOf('haiku'), familyOf('claude-opus-5-5'), familyOf('fable'), familyOf('x')]).toEqual(['haiku', 'opus', undefined, undefined])
+  })
+})
+
+describe('signals', () => {
+  test('follow-ups', () => {
+    for (const t of ['yes', 'Yes, do it', 'go ahead', 'ok', 'option 2', 'the second one', 'continue', 'sounds good', 'now the other file'])
+      expect(isFollowUp(t)).toBe(true)
+    for (const t of ['Fix the typo in the README', 'yes but first explain why the cache misses happen on every request after a deploy and what we can do about it'])
+      expect(isFollowUp(t)).toBe(false)
+  })
+  test('pushback', () => {
+    for (const t of ['no, that is wrong', "that's not what I asked", "that didn't work", 'still broken', 'try again', 'you misunderstood'])
+      expect(isPushback(t)).toBe(true)
+    expect(isPushback('Fix the login bug', 'Fix the login bug')).toBe(true)          // repeated question
+    expect(isPushback('Notice the login flow', undefined)).toBe(false)               // "no" inside a word
+    expect(isPushback('Fix the login bug')).toBe(false)
+  })
+  test('Review Focus 5: pushback beats follow-up; non-English and code are neither', () => {
+    expect(isFollowUp('no, the second one')).toBe(false)
+    expect(isPushback('no, the second one')).toBe(true)
+    for (const t of ['sí, hazlo', 'const x = 1;']) { expect(isFollowUp(t)).toBe(false); expect(isPushback(t)).toBe(false) }
+  })
+  test('precision guards: a new task after "ok", repeated "continue", "no worries", zero failures', () => {
+    expect(isFollowUp('ok now refactor the whole auth module to use signed JWT tokens')).toBe(false)
+    expect(isPushback('continue', 'continue')).toBe(false)
+    expect(isPushback('no worries, thanks')).toBe(false)
+    expect(isTestFailure('12 passed, 0 failed')).toBe(false)
+  })
+  test('test failures', () => {
+    expect(isTestFailure('Tests: 3 failed, 10 passed')).toBe(true)
+    expect(isTestFailure('AssertionError: expected 2 to equal 3')).toBe(true)
+    expect(isTestFailure('FAIL  src/cart.test.ts')).toBe(true)
+    expect(isTestFailure('All 12 tests passed')).toBe(false)
+  })
+  test('breakage: twice in a row, test failures, never interrupts/denials/read-only/single error', () => {
+    const err = (tool: string, extra: Partial<ToolOutcome> = {}): ToolOutcome => ({ tool, isError: true, text: 'error', interrupted: false, denied: false, ...extra })
+    let r = breakage({}, err('Edit')); expect(r.broke).toBe(false)
+    r = breakage(r.state, err('Edit')); expect(r.broke).toBe(true)
+    expect(breakage({}, { tool: 'Bash', isError: false, text: '2 failed', interrupted: false, denied: false }).broke).toBe(true)
+    expect(breakage({ lastErrorTool: 'Bash' }, err('Bash', { interrupted: true })).broke).toBe(false)
+    expect(breakage({ lastErrorTool: 'Bash' }, err('Bash', { denied: true })).broke).toBe(false)
+    expect(breakage({ lastErrorTool: 'Grep' }, err('Grep')).broke).toBe(false)
+    const ok = breakage({ lastErrorTool: 'Edit' }, { tool: 'Edit', isError: false, text: 'ok', interrupted: false, denied: false })
+    expect(ok.state.lastErrorTool).toBeUndefined()
   })
 })
