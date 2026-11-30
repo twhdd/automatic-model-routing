@@ -7,6 +7,7 @@ import {
   cheaperToSwitch, DEFAULT_PRICES, EMPTY_STATS, estimateTurns, familyOf, recordRequest, recordTurnEnd,
   type ConvStats, type Family,
 } from '../src/cost'
+import { applyCaution, NO_CAUTION, onCleanTurn, onMiss } from '../src/caution'
 import { breakage, isFollowUp, isPushback, isTestFailure, type ToolOutcome } from '../src/signals'
 
 const NOW = 1_000_000, TTL = 3_600_000
@@ -94,5 +95,22 @@ describe('signals', () => {
     expect(breakage({ lastErrorTool: 'Grep' }, err('Grep')).broke).toBe(false)
     const ok = breakage({ lastErrorTool: 'Edit' }, { tool: 'Edit', isError: false, text: 'ok', interrupted: false, denied: false })
     expect(ok.state.lastErrorTool).toBeUndefined()
+  })
+})
+
+describe('caution', () => {
+  test('a miss raises simple to moderate; moderate and complex unchanged', () => {
+    const c = onMiss(NO_CAUTION)
+    expect([applyCaution('simple', c), applyCaution('moderate', c), applyCaution('complex', c)]).toEqual(['moderate', 'moderate', 'complex'])
+    expect(applyCaution('simple', NO_CAUTION)).toBe('simple')
+  })
+  test('relaxes after N clean turns; a new miss resets the count', () => {
+    let c = onMiss(NO_CAUTION)
+    for (let i = 0; i < 4; i++) c = onCleanTurn(c, 5)
+    expect(c.level).toBe(1)
+    c = onCleanTurn(c, 5)
+    expect(c).toEqual(NO_CAUTION)
+    c = onCleanTurn(onMiss(onCleanTurn(onMiss(NO_CAUTION), 5)), 5)
+    expect(c).toEqual({ level: 1, cleanTurns: 1 })
   })
 })
