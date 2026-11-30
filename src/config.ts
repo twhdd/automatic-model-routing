@@ -1,9 +1,12 @@
 // Configuration: defaults, validation and model-identifier checks.
 // Pure module: no engine calls, so it is unit-testable.
 
+import { DEFAULT_PRICES, parsePriceWeights, type PriceTable } from './cost'
+
 export type Tier = 'simple' | 'moderate' | 'complex'
 export type LogLevel = 'off' | 'info' | 'debug'
 export type FallbackMode = 'default' | 'passthrough'
+export type NotifyMode = 'status' | 'toast' | 'silent'
 
 export interface RouterConfig {
   enabled: boolean
@@ -26,6 +29,17 @@ export interface RouterConfig {
   useModelClassifier: boolean
   logLevel: LogLevel
   fallback: FallbackMode
+  /** How main-session model switches are shown (spec §5.6). */
+  notify: NotifyMode
+  /** Main session: move down a tier only when the cache cost pays off (§5.2). */
+  costAwareSwitching: boolean
+  /** Turns ahead the cost check looks (1–10). */
+  switchHorizon: number
+  /** Prompt-cache lifetime assumed by the cost check, minutes (1–1440). */
+  cacheTtlMinutes: number
+  /** Clean turns before caution relaxes (1–50). */
+  cautionCleanTurns: number
+  prices: PriceTable
 }
 
 export const DEFAULT_CONFIG: RouterConfig = {
@@ -40,6 +54,12 @@ export const DEFAULT_CONFIG: RouterConfig = {
   useModelClassifier: true,
   logLevel: 'info',
   fallback: 'default',
+  notify: 'status',
+  costAwareSwitching: true,
+  switchHorizon: 3,
+  cacheTtlMinutes: 60,
+  cautionCleanTurns: 5,
+  prices: DEFAULT_PRICES,
 }
 
 /** The aliases this Claude Code build's types declare for model selection. */
@@ -108,6 +128,22 @@ function num(v: unknown, d: number, key: string, w: string[]): number {
   const n = typeof v === 'number' ? v : Number(v)
   if (Number.isFinite(n) && n >= -20 && n <= 50) return n
   w.push(`${key}: expected a number between -20 and 50, using ${d}`)
+  return d
+}
+
+function intIn(v: unknown, d: number, min: number, max: number, key: string, w: string[]): number {
+  if (v === undefined) return d
+  const n = typeof v === 'number' ? v : Number(v)
+  if (Number.isInteger(n) && n >= min && n <= max) return n
+  w.push(`${key}: expected a whole number from ${min} to ${max}, using ${d}`)
+  return d
+}
+
+function prices(v: unknown, d: PriceTable, key: string, w: string[]): PriceTable {
+  if (v === undefined || v === '') return d
+  const p = parsePriceWeights(v)
+  if (p) return p
+  w.push(`${key}: expected price JSON ({prices, cacheWrite, cacheRead}), using the built-in prices`)
   return d
 }
 
@@ -198,6 +234,12 @@ export function parseConfig(options: Readonly<Record<string, unknown>> = {}): Pa
     useModelClassifier: bool(options.useModelClassifier, d.useModelClassifier, 'useModelClassifier', w),
     logLevel: oneOf(options.logLevel, ['off', 'info', 'debug'] as const, d.logLevel, 'logLevel', w),
     fallback: oneOf(options.fallback, ['default', 'passthrough'] as const, d.fallback, 'fallback', w),
+    notify: oneOf(options.notify, ['status', 'toast', 'silent'] as const, d.notify, 'notify', w),
+    costAwareSwitching: bool(options.costAwareSwitching, d.costAwareSwitching, 'costAwareSwitching', w),
+    switchHorizon: intIn(options.switchHorizon, d.switchHorizon, 1, 10, 'switchHorizon', w),
+    cacheTtlMinutes: intIn(options.cacheTtlMinutes, d.cacheTtlMinutes, 1, 1440, 'cacheTtlMinutes', w),
+    cautionCleanTurns: intIn(options.cautionCleanTurns, d.cautionCleanTurns, 1, 50, 'cautionCleanTurns', w),
+    prices: prices(options.priceWeights, d.prices, 'priceWeights', w),
   }
   return { config, warnings: w }
 }
