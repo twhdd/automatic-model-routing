@@ -8,6 +8,8 @@ import {
   type ConvStats, type Family,
 } from '../src/cost'
 import { applyCaution, NO_CAUTION, onCleanTurn, onMiss } from '../src/caution'
+import { parseConfig } from '../src/config'
+import { planMain, resolveMain, tierOfModel, type MainFacts } from '../src/main'
 import { breakage, isFollowUp, isPushback, isTestFailure, type ToolOutcome } from '../src/signals'
 
 const NOW = 1_000_000, TTL = 3_600_000
@@ -112,5 +114,58 @@ describe('caution', () => {
     expect(c).toEqual(NO_CAUTION)
     c = onCleanTurn(onMiss(onCleanTurn(onMiss(NO_CAUTION), 5)), 5)
     expect(c).toEqual({ level: 1, cleanTurns: 1 })
+  })
+})
+
+const facts = (over: Partial<MainFacts> = {}): MainFacts => ({
+  text: '',
+  breakagePending: false,
+  caution: NO_CAUTION,
+  currentModel: 'claude-opus-5-5',
+  config: parseConfig({ routeMainLoop: true }).config,
+  stats: EMPTY_STATS,
+  nowMs: NOW,
+  ttlMs: TTL,
+  ...over,
+})
+
+describe('main decision', () => {
+  test('Review Focus 1: first message routes by tier, no crash, judge needed', () => {
+    expect(planMain(facts({ text: 'Write unit tests for the cart reducer' }))).toEqual({ judge: true })
+    expect(resolveMain(facts({ text: 'x' }), 'simple').decision.model).toBe('haiku')
+  })
+  test('override wins and skips everything', () =>
+    expect(planMain(facts({ text: 'no, wrong', override: 'sonnet' }))).toMatchObject({ judge: false, outcome: { skipped: 'override', decision: { model: 'sonnet' } } }))
+  test('follow-up inherits the previous tier without the judge', () =>
+    expect(planMain(facts({ text: 'yes, do it', previousTier: 'complex', previousModel: 'claude-opus-5-5' })))
+      .toMatchObject({ judge: false, outcome: { skipped: 'follow-up', tier: 'complex', followUp: true, decision: { model: 'opus' } } }))
+  test('pushback after Haiku escalates to Sonnet; after Opus nothing to escalate', () => {
+    expect(planMain(facts({ text: "that didn't work", previousTier: 'simple', previousModel: 'claude-haiku-5-5' })))
+      .toMatchObject({ judge: false, outcome: { skipped: 'pushback', escalation: 'pushback', decision: { model: 'sonnet' } } })
+    expect(planMain(facts({ text: "that didn't work", previousTier: 'complex', previousModel: 'claude-opus-5-5' }))).toEqual({ judge: true })
+  })
+  test('pending breakage escalates like pushback', () =>
+    expect(planMain(facts({ text: 'carry on with the next file please', breakagePending: true, previousModel: 'claude-sonnet-5-5' })))
+      .toMatchObject({ judge: false, outcome: { escalation: 'breakage', decision: { model: 'opus' } } }))
+  test('a complex floor skips the judge', () =>
+    expect(planMain(facts({ text: 'Fix the race condition in the job queue worker' }))).toMatchObject({ judge: false, outcome: { skipped: 'floor', tier: 'complex' } }))
+  test('caution turns a simple verdict into Sonnet', () =>
+    expect(resolveMain(facts({ text: 'x', caution: { level: 1, cleanTurns: 0 } }), 'simple').decision.model).toBe('sonnet'))
+  test('cost check keeps warm Opus over Sonnet at 80K', () => {
+    const stats = { ...EMPTY_STATS, contextTokens: 80_000, warm: { opus: { lastUsedMs: 0, contextTokens: 80_000 } } }
+    const o = resolveMain(facts({ text: 'x', stats, nowMs: 1000, ttlMs: 3_600_000 }), 'moderate')
+    expect(o.decision.model).toBe('claude-opus-5-5')
+    expect(o.decision.reason).toContain('switching costs more')
+  })
+  test('costAwareSwitching off routes by tier', () => {
+    const stats = { ...EMPTY_STATS, contextTokens: 80_000, warm: { opus: { lastUsedMs: 0, contextTokens: 80_000 } } }
+    const config = parseConfig({ routeMainLoop: true, costAwareSwitching: false }).config
+    expect(resolveMain(facts({ text: 'x', stats, nowMs: 1000, ttlMs: 3_600_000, config }), 'moderate').decision.model).toBe('sonnet')
+  })
+  test('tierOfModel maps by family; unknown is undefined; pushback with no previous turn is not an escalation', () => {
+    const config = parseConfig({}).config
+    expect([tierOfModel('claude-haiku-5-5', config), tierOfModel('opus', config), tierOfModel('fable', config), tierOfModel(undefined, config)])
+      .toEqual(['simple', 'complex', undefined, undefined])
+    expect(planMain(facts({ text: 'no, that is wrong' }))).toEqual({ judge: true })
   })
 })
