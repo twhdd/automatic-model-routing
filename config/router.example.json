@@ -5,6 +5,7 @@
       "options": {
         "enabled": true,
         "routeSubagents": true,
+        "routeAgentTypes": ["general-purpose"],
         "routeMainLoop": false,
         "simpleModel": "haiku",
         "moderateModel": "sonnet",

@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "p2-001",
+  "description": "Find Stripe webhook handler",
+  "prompt": "Locate where the Stripe webhook endpoint is defined in the backend (we think it's somewhere under src/api/billing/). Report the file path, the route, and the list of event types it handles. Do not modify anything."
+ },
+ {
+  "id": "p2-002",
+  "description": "Fix typo in checkout button",
+  "prompt": "In web/src/components/checkout/PayButton.tsx the label reads 'Complte purchase'. Fix the typo and check whether the same misspelling appears anywhere else under web/src, including the i18n JSON files. Report the files touched."
+ },
+ {
+  "id": "p2-003",
+  "description": "Audit session fixation risk",
+  "prompt": "Review the login flow in app/auth/session.py and app/auth/views.py of our FastAPI service. We want to know whether a session id issued before login is kept after authentication, whether cookies are set with Secure, HttpOnly and SameSite, and whether logout invalidates the server-side session record. Trace each path through the code and report concrete vulnerabilities with line references and a recommended fix for each. Do not change code."
+ },
+ {
+  "id": "p2-004",
+  "description": "Rename env var across repo",
+  "prompt": "Rename the environment variable STRIPE_SECRET to STRIPE_SECRET_KEY everywhere: source files, docker-compose.yml, .env.example, the GitHub Actions workflow in .github/workflows/deploy.yml, and docs/. Do not touch any real .env files. Run the unit tests afterward and report the count of replacements and test results."
+ },
+ {
+  "id": "p2-005",
+  "description": "Count React class components",
+  "prompt": "Count how many React class components (extends React.Component or PureComponent) remain in the frontend/src directory and list their file paths sorted by line count. Read-only; just report the numbers and list."
+ },
+ {
+  "id": "p2-006",
+  "description": "Investigate duplicate order creation",
+  "prompt": "Customers occasionally get two orders for one checkout. Logs show POST /api/orders hit twice within ~300ms with the same cart_id, and the orders table has no unique constraint on cart_id. Read services/orders/create_order.go and the checkout client in web/src/features/checkout/submit.ts, identify every way a duplicate can be produced (double click, client retry, load balancer retry, race in the handler), and propose an idempotency design that is safe with our Postgres setup. Report findings and a concrete plan; do not implement yet."
+ },
+ {
+  "id": "p2-007",
+  "description": "Add unit test for slugify",
+  "prompt": "The helper slugify() in lib/utils/slug.ts has no tests. Add a vitest file lib/utils/slug.test.ts covering accents, repeated dashes, leading and trailing whitespace, emoji and an empty string. Run it and report if any case reveals a bug in the helper, without fixing the helper."
+ },
+ {
+  "id": "p2-008",
+  "description": "Migrate users table safely",
+  "prompt": "We need to split users.full_name into first_name and last_name in a Postgres table with about 40 million rows and zero downtime. The Rails app (app/models/user.rb) reads and writes full_name in many places, and a Sidekiq worker also exports it nightly. Design the migration sequence (expand, dual-write, backfill in batches, switch reads, contract), write the Rails migrations and the backfill job, and describe rollback at each step. Flag any places in the codebase that must change; report back before running anything against a database."
+ },
+ {
+  "id": "p2-009",
+  "description": "Explain useCart hook",
+  "prompt": "Read frontend/src/hooks/useCart.ts and explain in plain terms how cart state is stored, synced to the server, and reconciled after login. Mention any places where a stale cart could overwrite a newer one. Keep the report under 400 words."
+ },
+ {
+  "id": "p2-010",
+  "description": "Bump eslint rule severity",
+  "prompt": "In .eslintrc.cjs change the rule react-hooks/exhaustive-deps from 'warn' to 'error'. Run npm run lint and report how many new errors appear, grouped by directory. Do not fix them."
+ },
+ {
+  "id": "p2-011",
+  "description": "Review pagination diff",
+  "prompt": "Review the diff on branch feat/cursor-pagination (git diff main...feat/cursor-pagination) for the /api/invoices endpoint. Look specifically for off-by-one at page boundaries, ordering that is not stable when created_at ties, and SQL built by string concatenation. Report issues ranked by severity with file and line."
+ },
+ {
+  "id": "p2-012",
+  "description": "Fix flaky Playwright test",
+  "prompt": "tests/e2e/checkout.spec.ts 'applies coupon code' fails about one run in five with 'expect(locator).toHaveText: Expected 19.99, Received 24.99'. Run it ten times to reproduce, determine whether the flake is a test timing issue or a genuine race in the coupon reducer (src/store/couponSlice.ts), and fix whichever is at fault. Report root cause and the change."
+ },
+ {
+  "id": "p2-013",
+  "description": "List all cron schedules",
+  "prompt": "Search the Python backend for every scheduled job (Celery beat entries, APScheduler calls, crontab files, Kubernetes CronJob manifests) and produce a table with name, schedule, owning module and what it does in one line. Read-only."
+ },
+ {
+  "id": "p2-014",
+  "description": "Add alt text to product images",
+  "prompt": "Component web/src/components/ProductCard.vue renders <img :src='product.image'> with no alt attribute. Add a meaningful alt using product.name, use an empty alt for the decorative badge icon in the same file, and update the snapshot test in tests/ProductCard.spec.ts. Run that test file only."
+ },
+ {
+  "id": "p2-015",
+  "description": "Hunt memory growth in worker",
+  "prompt": "The Node queue worker (workers/emailWorker.js) grows from 150MB to over 1.5GB RSS across about three days and then gets OOM-killed. Heap snapshots from staging are not available, so reason from code: review the worker, the Redis subscriber setup in lib/queue.js, the template cache in lib/templates.js and any event listeners added per job. Identify the most likely leaks, rank them by likelihood, and suggest instrumentation to confirm. Report only; no edits."
+ },
+ {
+  "id": "p2-016",
+  "description": "Update copyright year",
+  "prompt": "Footer in app/views/layouts/_footer.html.erb hardcodes 2023. Replace it with a call that uses the current year, and update any related spec. Report the diff."
+ },
+ {
+  "id": "p2-017",
+  "description": "Security review of file upload",
+  "prompt": "Review the avatar upload endpoint in api/routes/uploads.py and the S3 helper in api/storage/s3.py. Check for content-type spoofing, path traversal in filenames, missing size limits, SVG script injection when served inline, and whether presigned URLs allow overwriting other users' keys. Provide a list of concrete findings with severity and proof-of-concept request shapes (described, not executed)."
+ },
+ {
+  "id": "p2-018",
+  "description": "Convert var to const",
+  "prompt": "In the browser extension's background script extension/src/background.js, convert all var declarations to const or let as appropriate without changing behavior. Run the existing jest suite in extension/ and report pass/fail counts."
+ },
+ {
+  "id": "p2-019",
+  "description": "Design refund ledger consistency",
+  "prompt": "Our refunds flow in billing/refunds.py calls Stripe, then updates the local payments table, then enqueues an email. If the process dies between steps, we get refunds at Stripe that are not recorded locally. Study billing/refunds.py, billing/models.py and the webhook handler billing/webhooks.py and propose a design that guarantees the local ledger converges with Stripe (outbox, reconciliation job, idempotency keys, or a combination). Include a failure matrix for each crash point and implement the smallest safe version once you've reported the plan."
+ },
+ {
+  "id": "p2-020",
+  "description": "Check Node version pins",
+  "prompt": "Report which Node.js version is specified in package.json engines, .nvmrc, Dockerfile and the CI workflow files, and whether they disagree. Read-only."
+ },
+ {
+  "id": "p2-021",
+  "description": "Add loading skeleton",
+  "prompt": "The SaaS dashboard page src/pages/Dashboard.svelte shows a blank area while /api/metrics loads. Add a skeleton placeholder using the existing Skeleton component in src/lib/ui/Skeleton.svelte for the three stat cards and the chart panel. Keep layout shift to zero and respect prefers-reduced-motion. Describe what you changed."
+ },
+ {
+  "id": "p2-022",
+  "description": "Trace JWT validation path",
+  "prompt": "Follow a request carrying an Authorization: Bearer token through our Go API starting at cmd/api/main.go. Document each middleware that touches the token, where the signature algorithm is checked, how expiry and audience are verified, and how revoked tokens are handled. If you see any step that accepts alg none or an unexpected key source, call it out explicitly. Report as a numbered walk-through."
+ },
+ {
+  "id": "p2-023",
+  "description": "Fix N+1 in order list",
+  "prompt": "GET /orders in the Django app runs ~200 queries for a page of 50 orders (seen in django-debug-toolbar). The view is orders/views.py::OrderListView and the serializer is orders/serializers.py::OrderSerializer, which touches order.items, item.product and order.customer.address. Add the right select_related/prefetch_related, confirm the query count drops with assertNumQueries in a new test, and report before/after counts."
+ },
+ {
+  "id": "p2-024",
+  "description": "Remove unused CSS file",
+  "prompt": "Check whether styles/legacy-forms.css is imported or referenced anywhere in the repo (including templates, webpack config and HTML). If nothing references it, delete it and report; if something does, list the references and leave it alone."
+ },
+ {
+  "id": "p2-025",
+  "description": "Concurrency bug in inventory",
+  "prompt": "Two shoppers can buy the last unit of an item. inventory/reserve.rb does a read of stock, checks > 0, then decrements in a separate statement inside a transaction at READ COMMITTED. Reproduce the oversell with a threaded RSpec example, then fix it using an atomic conditional UPDATE or row locking, whichever fits our codebase better, and explain why. Also check the cart-expiry job (jobs/release_reservations_job.rb) for the mirror-image race that could release stock twice."
+ },
+ {
+  "id": "p2-026",
+  "description": "Write README run section",
+  "prompt": "The README of the admin-panel service lacks local run instructions. Read package.json scripts, docker-compose.yml and .env.example and add a concise 'Running locally' section listing prerequisites, commands and required environment variables. Do not invent variables that are not in those files."
+ },
+ {
+  "id": "p2-027",
+  "description": "Check CORS configuration",
+  "prompt": "Look at how CORS is configured in the Express app (server/app.js and server/middleware/cors.js). Report the allowed origins logic, whether credentials are allowed with a wildcard or a reflected Origin, and whether preflight caching is set. State plainly whether it is exploitable."
+ },
+ {
+  "id": "p2-028",
+  "description": "Port component to Composition API",
+  "prompt": "Convert src/components/InvoiceTable.vue from the Options API to the Composition API with script setup and TypeScript. Keep props, emitted events and template identical. Run vue-tsc and the component's vitest file and report results."
+ },
+ {
+  "id": "p2-029",
+  "description": "Explain slow dashboard query",
+  "prompt": "The query behind the 'Monthly active users' widget (analytics/queries/mau.sql) takes 14 seconds on production-sized data. Using the schema in db/schema.sql and the indexes defined in db/migrations, explain why it is slow, propose an index or rewrite, and estimate the effect. EXPLAIN output on production is not available, so reason from the SQL and say what you would verify."
+ },
+ {
+  "id": "p2-030",
+  "description": "Use the cheapest model to grep",
+  "prompt": "This is a lookup that needs no deep reasoning, so please use the cheapest model available. Find every usage of the deprecated function formatCurrencyLegacy across src/ and tests/ and return the file:line list only."
+ },
+ {
+  "id": "p2-031",
+  "description": "Add rate limit to login",
+  "prompt": "Add rate limiting to POST /auth/login in the Rails app. Use rack-attack (already in the Gemfile) with 5 attempts per minute per IP and per email, return 429 with a Retry-After header, and add request specs. Mention where the throttle cache store is configured and whether it works across multiple app servers."
+ },
+ {
+  "id": "p2-032",
+  "description": "Replace deprecated moment calls",
+  "prompt": "There are about a dozen calls to moment() in src/utils/dates.ts. Replace them with date-fns equivalents (date-fns is already installed) preserving output format strings and timezone behavior. Run the dates test file and report any behavior differences you noticed."
+ },
+ {
+  "id": "p2-033",
+  "description": "Review OAuth callback handler",
+  "prompt": "Here is a handler I want a hard review of: auth/oauth_callback.py. Check the state parameter handling (generation, storage, comparison), PKCE usage, redirect_uri validation, account linking when the provider email matches an existing local user, and whether an unverified provider email can take over an account. List each flaw and write a failing test for the most severe one."
+ },
+ {
+  "id": "p2-034",
+  "description": "Add index migration",
+  "prompt": "Add a Django migration creating a composite index on (tenant_id, created_at) for the table events_event, using CREATE INDEX CONCURRENTLY via AddIndexConcurrently so it doesn't lock writes. Make sure the migration is marked atomic = False and runs forward and backward on a scratch database if one is available; report the result."
+ },
+ {
+  "id": "p2-035",
+  "description": "Locate feature flag definitions",
+  "prompt": "Where are feature flags defined and evaluated in this codebase? Find the flag client wrapper, the list of flag names, and report how many distinct flag keys are referenced in the frontend vs the backend. Read-only."
+ },
+ {
+  "id": "p2-036",
+  "description": "Fix focus trap in modal",
+  "prompt": "The Modal component in src/components/Modal.jsx lets keyboard focus escape to the page behind it with Tab, doesn't restore focus to the trigger on close, and lacks aria-modal and an accessible name. Fix these three issues without adding a new dependency, add tests using React Testing Library, and describe how you verified keyboard behavior."
+ },
+ {
+  "id": "p2-037",
+  "description": "Compare two ORM approaches",
+  "prompt": "We are choosing between Prisma and Drizzle for a new Node service with roughly 60 tables, heavy use of raw SQL reporting queries, and a need for zero-downtime migrations. Without writing code, compare them for this case: migration tooling, type safety, raw SQL ergonomics, connection pooling on serverless, and maturity risks. End with a recommendation and the top two caveats."
+ },
+ {
+  "id": "p2-038",
+  "description": "Run test suite and summarise",
+  "prompt": "Run the full backend test suite with pytest -q from the repository root and report total passed, failed and skipped, plus the names of any failing tests with one-line failure reasons. Do not attempt fixes."
+ },
+ {
+  "id": "p2-039",
+  "description": "Add dark mode token",
+  "prompt": "In the design tokens file styles/tokens.css add a --color-surface-raised variable for light and dark themes (light #ffffff, dark #1f2430) and use it for the card background in styles/card.css instead of the hardcoded values. Confirm no other file hardcodes those two colors for cards."
+ },
+ {
+  "id": "p2-040",
+  "description": "Debug intermittent 502s",
+  "prompt": "Behind nginx, our FastAPI app returns 502 to about 0.3% of requests, mostly after idle periods, with upstream error 'upstream prematurely closed connection while reading response header'. Review deploy/nginx.conf, deploy/gunicorn.conf.py and the uvicorn worker settings for keepalive mismatches, worker recycling (max_requests) and graceful shutdown. Identify the most probable cause, the config change to fix it, and how to verify in staging."
+ },
+ {
+  "id": "p2-041",
+  "description": "Write Dockerfile healthcheck",
+  "prompt": "The Dockerfile for the Go API in deploy/api.Dockerfile has no HEALTHCHECK. Add one that hits /healthz using a statically built tiny binary or wget available in the final image (check which exists), and confirm the /healthz route exists in the code. Report what you added."
+ },
+ {
+  "id": "p2-042",
+  "description": "Trace password reset token lifecycle",
+  "prompt": "Examine the password reset feature in the Django project (accounts/reset.py, accounts/models.py::ResetToken, accounts/emails.py). Answer: how tokens are generated and with how much entropy, whether stored hashed, expiry, single use enforcement, whether requesting a reset reveals whether an email exists, and whether existing sessions are killed after reset. Give a verdict per item."
+ },
+ {
+  "id": "p2-043",
+  "description": "Update snapshot tests",
+  "prompt": "After the button padding change in src/components/Button.tsx, run jest and update only the snapshots that fail because of the padding class change. If any other snapshot fails, do not update it and list it for me instead."
+ },
+ {
+  "id": "p2-044",
+  "description": "Idempotent background job design",
+  "prompt": "Our Sidekiq job SendInvoiceEmailJob is retried by Sidekiq on failure and also re-enqueued by a nightly sweep, so customers sometimes get 3 copies of an invoice email. Look at app/jobs/send_invoice_email_job.rb and lib/tasks/invoice_sweep.rake. Propose and implement a dedupe mechanism that survives retries and the sweep, handling the case where the email was sent but the status update failed. Add specs and describe the remaining gap, if any."
+ },
+ {
+  "id": "p2-045",
+  "description": "Check bundle size offenders",
+  "prompt": "Run the production build of the React app and use the generated stats (or source-map-explorer if installed) to list the ten largest dependencies in the main bundle with their sizes. Suggest which two are most worth replacing or lazy loading, with reasons."
+ },
+ {
+  "id": "p2-046",
+  "description": "Fix timezone bug in reports",
+  "prompt": "The daily sales report (reports/daily.py) buckets orders by UTC date, but merchants in Pacific time see orders from 5pm local appearing on the next day. Order timestamps are stored as UTC timestamptz and each merchant has a timezone column. Fix the bucketing to use the merchant timezone, including the DST transition days, and add tests for the 2026 spring-forward and fall-back dates."
+ },
+ {
+  "id": "p2-047",
+  "description": "Remove console.log statements",
+  "prompt": "Delete all console.log calls from the production code under src/ (leave console.error and console.warn, and leave everything in tests/ and scripts/). Report how many were removed and in how many files."
+ },
+ {
+  "id": "p2-048",
+  "description": "Assess multi-tenant data leak risk",
+  "prompt": "Our SaaS uses a tenant_id column on most tables, with scoping done in a Rails default_scope in app/models/concerns/tenant_scoped.rb. Audit for cross-tenant leakage: models that forgot the concern, unscoped queries via raw SQL, joins that bypass the scope, background jobs running without a tenant context, cache keys without a tenant component and admin endpoints. Produce a prioritized list with file references; explicitly state which categories you could not verify from code alone."
+ },
+ {
+  "id": "p2-049",
+  "description": "Switch to strongest model for review",
+  "prompt": "Use the strongest model you have for this one. Review the payment capture code in payments/capture.ts for money-handling errors: floating point arithmetic on amounts, currency mismatch between authorization and capture, partial captures exceeding the authorized amount, and rounding of tax. Report every issue with a fix."
+ },
+ {
+  "id": "p2-050",
+  "description": "Add Go table test",
+  "prompt": "Write a table-driven test for ParsePromoCode in internal/promo/parse.go covering valid codes, lowercase input, trailing spaces, codes over 12 characters, and unicode lookalikes. Run go test ./internal/promo and report results."
+ },
+ {
+  "id": "p2-051",
+  "description": "Investigate gradual slowdown of API",
+  "prompt": "After each deploy, p95 latency of our Django API creeps from 120ms to 900ms over about a week until we restart. DB metrics are flat. Check the code for unbounded in-process caches (lru_cache without maxsize, module-level dicts), growing thread-local state, logging handlers added per request, and connection pool settings in settings/production.py. List candidates ranked by likelihood, each with the specific file and line, and a quick experiment to confirm."
+ },
+ {
+  "id": "p2-052",
+  "description": "Update browser extension manifest",
+  "prompt": "Our Chrome extension manifest is still version 2. Check extension/manifest.json and convert to manifest v3: service worker background, action instead of browser_action, host_permissions split, and web_accessible_resources format. Identify code in extension/src that uses chrome.extension.* or persistent background page assumptions and list what breaks. Make the manifest change and report the code that still needs porting."
+ },
+ {
+  "id": "p2-053",
+  "description": "Count TODO comments",
+  "prompt": "Count TODO and FIXME comments in the repo by top-level directory and list the five oldest according to git blame. Read-only."
+ },
+ {
+  "id": "p2-054",
+  "description": "Validate coupon logic correctness",
+  "prompt": "Read services/coupons.py and write down, as a table, every combination of coupon type (percent, fixed, free-shipping), stacking rule and minimum-spend condition, then check the code for cases that could produce a negative total or discount more than the subtotal. Include any edge cases with zero-priced items. Report suspected bugs with example inputs."
+ },
+ {
+  "id": "p2-055",
+  "description": "Make form errors accessible",
+  "prompt": "In the signup form (src/features/auth/SignupForm.tsx), validation errors are shown as red text under inputs but are not announced to screen readers. Link each error to its input with aria-describedby, set aria-invalid, and move focus to the first invalid field on submit. Add RTL tests for these behaviors."
+ },
+ {
+  "id": "p2-056",
+  "description": "Delete stale feature branch docs",
+  "prompt": "Remove the docs/old-checkout-v1/ directory and any links to it in docs/index.md and mkdocs.yml. Verify mkdocs build still passes with no broken-link warnings and report the output."
+ },
+ {
+  "id": "p2-057",
+  "description": "Plan monolith to services split",
+  "prompt": "We have a 300k-line Rails monolith and want to extract billing into its own service over the next two quarters. Look at app/models, app/services and config/routes.rb to map how billing code is coupled to the rest (shared models, callbacks, direct table joins, shared jobs). Produce an extraction plan: seams to cut first, data ownership and sync strategy for the shared users and accounts tables, how to run old and new in parallel, and the riskiest steps. Be specific to what you find in the code."
+ },
+ {
+  "id": "p2-058",
+  "description": "Check lockfile drift",
+  "prompt": "Run npm ci in a clean checkout of web/ and tell me whether package-lock.json is in sync with package.json (any warnings or errors). Also report the npm and node versions used."
+ },
+ {
+  "id": "p2-059",
+  "description": "Fix hydration mismatch",
+  "prompt": "Next.js logs 'Warning: Text content did not match. Server: 3 Client: 4' on the product page. The component is components/ReviewCount.tsx which formats counts with toLocaleString and reads window.localStorage during render. Fix the mismatch properly so SSR and first client render agree, keeping the localStorage-derived value after mount. Add a test that renders with and without a stored value."
+ },
+ {
+  "id": "p2-060",
+  "description": "Explain the saga implementation",
+  "prompt": "Explain how the order fulfilment saga in orchestrator/fulfilment.py handles compensation when the shipping step fails after payment capture. Describe which state each step persists, what happens on orchestrator restart mid-saga, and any step lacking a compensating action. Keep it to a page."
+ },
+ {
+  "id": "p2-061",
+  "description": "Update OpenAPI description",
+  "prompt": "The OpenAPI file api/openapi.yaml documents GET /v1/customers with query param 'limit' max 100, but the handler in customers_handler.go caps it at 50. Determine which is right per the code and tests, and fix the spec to match. Also check whether the same mismatch exists on other list endpoints and list them."
+ },
+ {
+  "id": "p2-062",
+  "description": "Production data backfill plan",
+  "prompt": "We must backfill subscriptions.renewal_date for 2.3 million Stripe-backed rows where it is NULL, derived from Stripe's current_period_end. Some rows have been cancelled or paused, and Stripe rate limits us to about 100 reads per second. Write the backfill script (Python, resumable, batched, dry-run flag, logs mismatches rather than overwriting non-null values) in scripts/backfill_renewal_date.py and a runbook. Do not run it against any real database."
+ },
+ {
+  "id": "p2-063",
+  "description": "Check for hardcoded secrets",
+  "prompt": "Scan the repository, including git history of the last 200 commits, for hardcoded API keys, tokens, private keys or passwords (patterns like sk_live_, AKIA, BEGIN PRIVATE KEY, password=). Report file, commit and a redacted sample for each hit, and say which look real versus test fixtures. Do not print full secrets."
+ },
+ {
+  "id": "p2-064",
+  "description": "Switch button to semantic element",
+  "prompt": "In src/components/Tabs.jsx the tab headers are <div onClick> elements. Change them to proper button elements with role='tab', aria-selected, and arrow-key navigation per the WAI-ARIA tabs pattern, preserving the existing CSS classes. Update tests accordingly."
+ },
+ {
+  "id": "p2-065",
+  "description": "Websocket reconnect storm",
+  "prompt": "After a deploy, all 20k dashboard clients reconnect to our websocket gateway at the same moment and knock it over. Read client/src/realtime/socket.ts and server/gateway/connection.go. Propose the reconnect strategy changes (jittered exponential backoff, server-sent retry hints, connection admission limits) and implement the client side part, with a unit test using fake timers."
+ },
+ {
+  "id": "p2-066",
+  "description": "Cheap model for changelog entry",
+  "prompt": "Please run this on the cheapest model that can do it. Add a changelog entry to CHANGELOG.md under Unreleased > Fixed: 'Corrected rounding of VAT on multi-currency invoices'. Match the existing format."
+ },
+ {
+  "id": "p2-067",
+  "description": "Audit Redis usage for races",
+  "prompt": "Search the Python service for all Redis usage (redis-py calls, Lua scripts, locks). For each distinct use, classify it as cache, lock, rate limiter, queue or counter, and identify read-modify-write sequences that are not atomic, locks without expiry or with unsafe release, and keys without TTLs. Provide a table with file:line and risk."
+ },
+ {
+  "id": "p2-068",
+  "description": "Fix broken link in nav",
+  "prompt": "The 'Pricing' link in the site header (components/Header.vue) points to /price which 404s. The actual route is /pricing per router/index.ts. Fix it and check the other nav links in that file against the router for similar mistakes."
+ },
+ {
+  "id": "p2-069",
+  "description": "Subscription proration review",
+  "prompt": "Review the plan upgrade/downgrade logic in billing/subscriptions.rb. Verify proration is computed correctly for mid-cycle changes, annual-to-monthly switches, and when a coupon is applied, and check that failure of the immediate charge leaves the subscription in a consistent state. Write down any scenario that would over- or under-charge a customer, with numbers."
+ },
+ {
+  "id": "p2-070",
+  "description": "Run linter and fix autofixables",
+  "prompt": "Run ruff check --fix and ruff format on backend/app only. Report the number of files changed and any remaining violations that ruff could not fix, listed by rule code."
+ },
+ {
+  "id": "p2-071",
+  "description": "Verify CSP header effectiveness",
+  "prompt": "Check the Content-Security-Policy set in server/security.js. Does it allow unsafe-inline or unsafe-eval, wildcard script sources, or data: URIs for scripts? Does the frontend actually work under it (inline scripts in public/index.html, third-party widgets)? Report policy weaknesses and the minimal changes needed to tighten it, without breaking the app."
+ },
+ {
+  "id": "p2-072",
+  "description": "fix the typo in the signup page",
+  "prompt": "there's a typo on the signup page, 'Create you account' should be 'Create your account'. fix it"
+ },
+ {
+  "id": "p2-073",
+  "description": "Why is checkout slow",
+  "prompt": "checkout page feels slow, can you look into why"
+ },
+ {
+  "id": "p2-074",
+  "description": "Add dark mode toggle",
+  "prompt": "Add a dark mode toggle to the settings page that persists in localStorage and respects the system preference on first load."
+ },
+ {
+  "id": "p2-075",
+  "description": "Make payments idempotent",
+  "prompt": "make our payment charge endpoint safe against double submits and retried requests, including the case where the server crashes after charging but before saving"
+ },
+ {
+  "id": "p2-076",
+  "description": "Where is the User model",
+  "prompt": "where's the User model defined in this project?"
+ },
+ {
+  "id": "p2-077",
+  "description": "Bump React to 19",
+  "prompt": "Upgrade react and react-dom to 19 and fix whatever breaks, tell me what you had to change."
+ },
+ {
+  "id": "p2-078",
+  "description": "Is our auth secure",
+  "prompt": "can you check if our auth is secure? it's JWT in localStorage plus a refresh endpoint"
+ },
+ {
+  "id": "p2-079",
+  "description": "Change button color",
+  "prompt": "change the primary button color from #3b82f6 to #2563eb in the tailwind config"
+ },
+ {
+  "id": "p2-080",
+  "description": "Write tests for cart reducer",
+  "prompt": "Write jest tests for the cart reducer in store/cartSlice.js, including add, remove, quantity change and clear."
+ },
+ {
+  "id": "p2-081",
+  "description": "Fix 500 on profile update",
+  "prompt": "PATCH /api/profile returns 500 with 'KeyError: bio' when the bio field is omitted. Fix it so the field is optional."
+ },
+ {
+  "id": "p2-082",
+  "description": "Use strongest model on migration",
+  "prompt": "Use your best model for this: write the Alembic migration that converts orders.total from float to numeric(12,2) on a table with 80M rows without locking it for long."
+ },
+ {
+  "id": "p2-083",
+  "description": "List API routes",
+  "prompt": "list all the routes in the express app with their http methods"
+ },
+ {
+  "id": "p2-084",
+  "description": "Refactor this mess",
+  "prompt": "the OrderService class is a mess, refactor it"
+ },
+ {
+  "id": "p2-085",
+  "description": "Dedupe users by email",
+  "prompt": "We have duplicate users with the same email in different casing in prod. Write a script to merge them, keeping the oldest account and moving their orders and subscriptions over."
+ },
+ {
+  "id": "p2-086",
+  "description": "Add pagination to list",
+  "prompt": "Add limit/offset pagination to GET /api/products in the FastAPI app, default 20, max 100, and return total count in a header."
+ },
+ {
+  "id": "p2-087",
+  "description": "Cheapest model: rename function",
+  "prompt": "cheapest model is fine here - rename getUsrList to getUserList across the codebase"
+ },
+ {
+  "id": "p2-088",
+  "description": "Race in like counter",
+  "prompt": "our like button count sometimes drifts from the real number of likes rows when lots of people click at once. find out why and fix"
+ },
+ {
+  "id": "p2-089",
+  "description": "Count test files",
+  "prompt": "how many test files are there and which directory has the most?"
+ },
+ {
+  "id": "p2-090",
+  "description": "Add auth to admin route",
+  "prompt": "The /admin/export route has no auth check, add the existing requireAdmin middleware to it."
+ },
+ {
+  "id": "p2-091",
+  "description": "Escape HTML in comments",
+  "prompt": "User comments are rendered with dangerouslySetInnerHTML in CommentItem.jsx. Switch to safe rendering but keep line breaks and auto-linked URLs working."
+ },
+ {
+  "id": "p2-092",
+  "description": "Explain this regex",
+  "prompt": "What does the regex on line 42 of validators/phone.js do? Can you simplify it?"
+ },
+ {
+  "id": "p2-093",
+  "description": "Fix mobile nav overflow",
+  "prompt": "On iPhone SE width the navbar overflows horizontally and the hamburger button is cut off. Fix the CSS."
+ },
+ {
+  "id": "p2-094",
+  "description": "Add retry to webhook sender",
+  "prompt": "Our outgoing webhook sender gives up after one failure. Add retries with exponential backoff and a dead-letter table after 8 attempts."
+ },
+ {
+  "id": "p2-095",
+  "description": "Update dependency",
+  "prompt": "bump axios to the latest patch version and run tests"
+ },
+ {
+  "id": "p2-096",
+  "description": "Audit SQL injection",
+  "prompt": "grep through the Go handlers for any SQL built with fmt.Sprintf or string concatenation and tell me which ones take user input"
+ },
+ {
+  "id": "p2-097",
+  "description": "Make search faster",
+  "prompt": "product search is slow, make it faster"
+ },
+ {
+  "id": "p2-098",
+  "description": "Add env var to config",
+  "prompt": "Add a SENTRY_DSN setting to config/settings.py read from the environment, default empty, and initialize sentry_sdk only if it's set."
+ },
+ {
+  "id": "p2-099",
+  "description": "Remove dead code",
+  "prompt": "find and remove unused exports in the src/utils folder, check with the compiler that nothing breaks"
+ },
+ {
+  "id": "p2-100",
+  "description": "Stripe test mode check",
+  "prompt": "verify we never use the live Stripe key outside production config. look at all the places the key is loaded."
+ },
+ {
+  "id": "p2-101",
+  "description": "Explain the cache layer",
+  "prompt": "Can you explain how caching works in lib/cache.ts? Specifically when entries are invalidated after a product update."
+ },
+ {
+  "id": "p2-102",
+  "description": "Add unit test for password rule",
+  "prompt": "add tests for the password strength validator: length, missing digit, common passwords list"
+ },
+ {
+  "id": "p2-103",
+  "description": "Fix failing CI lint",
+  "prompt": "CI fails on 'no-unused-vars' in src/pages/Orders.tsx line 18. Remove the unused import."
+ },
+ {
+  "id": "p2-104",
+  "description": "Design notification system",
+  "prompt": "Design and build in-app plus email notifications for our SaaS: user preferences, batching digests, per-tenant templates, and no duplicate sends under retries. Start with the data model."
+ },
+ {
+  "id": "p2-105",
+  "description": "Convert callbacks to async",
+  "prompt": "convert the callback-style functions in db/queries.js to async/await, keep the same exports"
+ },
+ {
+  "id": "p2-106",
+  "description": "Check missing indexes",
+  "prompt": "look at our Django models and tell me which foreign keys or filter fields probably need indexes"
+ },
+ {
+  "id": "p2-107",
+  "description": "Fix image lazy loading",
+  "prompt": "Product grid images should lazy load below the fold but the first row should load eagerly with fetchpriority high. Update ProductGrid.vue."
+ },
+ {
+  "id": "p2-108",
+  "description": "Session timeout handling",
+  "prompt": "When the session expires the SPA just shows empty tables. Handle 401s globally: redirect to login and return the user to the page they were on afterwards, without losing unsaved form data if possible."
+ },
+ {
+  "id": "p2-109",
+  "description": "Shorten README intro",
+  "prompt": "tighten up the first paragraph of README.md, its too wordy"
+ },
+ {
+  "id": "p2-110",
+  "description": "Fix double webhook processing",
+  "prompt": "We process the same Stripe webhook event twice sometimes and customers get double credits. Fix it."
+ },
+ {
+  "id": "p2-111",
+  "description": "Add currency formatting",
+  "prompt": "Prices show as 1999 instead of $19.99 in the order summary. Format them with Intl.NumberFormat using the order currency."
+ },
+ {
+  "id": "p2-112",
+  "description": "Review my PR diff",
+  "prompt": "Have a look at my uncommitted changes in the working tree and tell me if anything looks wrong before I commit."
+ },
+ {
+  "id": "p2-113",
+  "description": "Port Rails view to React",
+  "prompt": "Port the account settings page from ERB (app/views/settings/show.html.erb) to a React component fed by a JSON endpoint, keeping the same form validation and CSRF handling."
+ },
+ {
+  "id": "p2-114",
+  "description": "Find slowest endpoints",
+  "prompt": "parse logs/access.log and give me the 10 slowest endpoints by p95 latency"
+ },
+ {
+  "id": "p2-115",
+  "description": "Fix off by one in calendar",
+  "prompt": "The booking calendar highlights the wrong day at month end for months with 31 days. Find the bug in components/Calendar.tsx and fix it."
+ },
+ {
+  "id": "p2-116",
+  "description": "Encrypt PII columns",
+  "prompt": "We need to encrypt users.phone and users.address at rest in the existing Postgres database without breaking existing queries or search by phone. Work out an approach and implement it."
+ },
+ {
+  "id": "p2-117",
+  "description": "Lowercase emails on save",
+  "prompt": "normalize email to lowercase in the User model before save and add a test"
+ },
+ {
+  "id": "p2-118",
+  "description": "Fix typo in workflow name",
+  "prompt": "In .github/workflows/release-docker.yml the job is named 'Buid and push image'. Fix the typo to 'Build and push image' and make sure no other file (README badges, branch protection docs under docs/ci/) references the old misspelled name. Report which files you touched."
+ },
+ {
+  "id": "p2-119",
+  "description": "Find Kafka consumer group config",
+  "prompt": "Locate where the consumer group id and auto.offset.reset are set for the orders-enricher service (probably under services/orders-enricher/). Report the file path, line numbers, and the current values. Do not modify anything."
+ },
+ {
+  "id": "p2-120",
+  "description": "Bump Terraform AWS provider pin",
+  "prompt": "infra/terraform/modules/vpc/versions.tf pins hashicorp/aws to '~> 4.67'. Change the constraint to '~> 5.31' in every module under infra/terraform/modules/ that pins the same range, then run 'terraform validate' in infra/terraform/envs/dev and report any deprecation or schema errors verbatim. Do not apply anything and do not touch the prod env directory."
+ },
+ {
+  "id": "p2-121",
+  "description": "Audit Kafka exactly-once pipeline",
+  "prompt": "The Flink job in pipelines/payments-dedupe/ reads from the 'payments.raw' topic and writes to Postgres via a JDBC sink plus a Kafka output topic. Finance reports roughly 0.02% duplicate settlement rows after broker restarts. Review checkpointing config, the sink's idempotency (look at SettlementSink.java and the upsert SQL), and the transactional.id handling to find how duplicates can arise. Report a ranked list of root-cause hypotheses with file/line evidence and a proposed fix; do not edit code."
+ },
+ {
+  "id": "p2-122",
+  "description": "Count Dockerfiles in monorepo",
+  "prompt": "Count how many Dockerfiles exist in the repo (including variants like Dockerfile.dev and *.Dockerfile) and list how many use each distinct base image tag from the FROM lines. Report a small table. Read-only."
+ },
+ {
+  "id": "p2-123",
+  "description": "Rename env var across Helm chart",
+  "prompt": "The env var DB_HOST_RO is being renamed to DATABASE_READ_HOST. Update charts/api/templates/deployment.yaml, charts/api/values.yaml, charts/api/values-staging.yaml, and the Go config loader in services/api/internal/config/config.go (struct tag and lookup). Keep the old name as a fallback in the loader with a deprecation log line. Run 'go build ./...' under services/api and 'helm lint charts/api' and report results."
+ },
+ {
+  "id": "p2-124",
+  "description": "Debug flaky CI integration test",
+  "prompt": "The job 'integration (postgres)' in .github/workflows/ci.yml fails about 1 run in 8 with 'FATAL: sorry, too many clients already' in tests/integration/test_orders_repo.py. Pytest runs with xdist -n 8 and each worker builds its own SQLAlchemy engine in conftest.py. Find the root cause (pool sizing vs postgres max_connections, engine disposal, fixture scope) and implement a fix. Run the test module locally a few times against the compose db to confirm, and report what changed and the evidence."
+ },
+ {
+  "id": "p2-125",
+  "description": "Explain Bazel target layout",
+  "prompt": "Read tools/bazel/macros/go_service.bzl and the BUILD.bazel in services/billing/ and explain in under 300 words how a go_service macro expands into binary, image, and test targets, and where the image tag is derived. Read-only; no edits."
+ },
+ {
+  "id": "p2-126",
+  "description": "Add retry to S3 upload step",
+  "prompt": "scripts/publish_artifacts.sh uploads build outputs with a bare 'aws s3 cp' and occasionally fails with 'RequestTimeout'. Wrap the upload in a retry helper (3 attempts, exponential backoff starting at 2s) written in plain bash, preserving 'set -euo pipefail' behavior. Run shellcheck on the file and report any warnings."
+ },
+ {
+  "id": "p2-127",
+  "description": "Security review of CI secrets",
+  "prompt": "Review .github/workflows/*.yml for secret-handling risks: use of pull_request_target with checkout of the PR head, secrets echoed into logs, third-party actions pinned to tags rather than SHAs, overly broad 'permissions:' blocks, and artifact uploads that may include .env files. For each finding give the file, line, severity, and a concrete remediation. Do not change any files; return a written report only."
+ },
+ {
+  "id": "p2-128",
+  "description": "Update Rust edition in Cargo.toml",
+  "prompt": "Across the Cargo workspace under crates/, change edition = '2018' to edition = '2021' in each member's Cargo.toml and run 'cargo check --workspace'. Report any compile errors that result (do not fix them), plus the list of crates modified."
+ },
+ {
+  "id": "p2-129",
+  "description": "Investigate slowly growing memory in Go service",
+  "prompt": "The ingest-gateway Go service (cmd/ingest-gateway) grows from ~300MB to ~2.4GB RSS over about 5 days and then gets OOM-killed by k8s. Heap profiles from pprof are saved in ops/profiles/ingest-gw-day1.pb.gz and ingest-gw-day4.pb.gz. Diff them with 'go tool pprof -base', identify the top retained allocation sites, and trace them to code in internal/session and internal/batcher. Report the suspected leak, evidence, and a minimal patch proposal; don't merge anything."
+ },
+ {
+  "id": "p2-130",
+  "description": "Write unit tests for parser",
+  "prompt": "Add table-driven tests for ParseDuration in pkg/timeutil/parse.go covering '1h30m', '90s', '', negative values, overflow ('999999999999h'), and unicode digits. Place them in pkg/timeutil/parse_test.go and run 'go test ./pkg/timeutil/...'. If a test exposes a bug, report it rather than silently changing the expected value."
+ },
+ {
+  "id": "p2-131",
+  "description": "Migrate users table add column",
+  "prompt": "We need to add a NOT NULL column 'tenant_region' (varchar(16)) to the production 'users' table in Postgres, which has about 400M rows and serves live traffic. Write the migration plan and the migration files in db/migrations/ (using our golang-migrate format) that avoid long locks: add nullable column, backfill in batches, add a CHECK NOT VALID then VALIDATE, and finally set NOT NULL. Include the batched backfill script with throttling and resumability, and a rollback section. Don't run anything against a database."
+ },
+ {
+  "id": "p2-132",
+  "description": "List unused Terraform variables",
+  "prompt": "For each module in infra/terraform/modules/, find variables declared in variables.tf that are never referenced in the module. Produce a list grouped by module. Read-only, do not delete anything."
+ },
+ {
+  "id": "p2-133",
+  "description": "Replace deprecated GitHub Action",
+  "prompt": "actions/upload-artifact@v2 is still used in several workflows under .github/workflows/. Update them all to v4, adjusting for the v4 behavior where artifact names must be unique per job (matrix jobs currently reuse the name 'test-results'). Show the final diff summary and flag any download-artifact steps that need matching updates."
+ },
+ {
+  "id": "p2-134",
+  "description": "Review small Dockerfile diff",
+  "prompt": "Review the uncommitted changes to services/worker/Dockerfile (run git diff on it). The change moves from a single-stage python:3.11 image to multi-stage with python:3.11-slim. Check for missing runtime libs (libpq), the final USER, layer ordering for cache efficiency, and whether pip caches leak into the final image. Give a short list of concrete issues or an explicit all-clear."
+ },
+ {
+  "id": "p2-135",
+  "description": "Fix Spark skew in daily join",
+  "prompt": "The nightly job jobs/sessions_enrich.py joins events (2B rows) to dim_user and one executor takes 40 minutes while the rest finish in 3, because a handful of user_ids (bots, null-like 'anonymous') dominate. Implement a skew mitigation (salting for hot keys or broadcast of the hot-key subset, or AQE skew join settings if suitable) and justify the choice. Keep output schema identical, add a small local pyspark test with synthetic skewed data, and report the config changes."
+ },
+ {
+  "id": "p2-136",
+  "description": "Swift: rename view model property",
+  "prompt": "In the iOS app under ios/Atlas/, rename the property isLoadingState on ProfileViewModel to isLoading, and update all call sites including the SwiftUI views and XCTest files. Build with xcodebuild for the Atlas scheme on the simulator if available and report whether it compiled; otherwise grep for remaining references and report."
+ },
+ {
+  "id": "p2-137",
+  "description": "Kotlin crash from null intent extra",
+  "prompt": "Crashlytics shows a spike of 'java.lang.NullPointerException: Parameter specified as non-null is null: method DeepLinkRouter.route, parameter uri' in android/app/src/main/java/com/acme/nav/DeepLinkRouter.kt after the push-notification change in NotificationActivity. Trace how the intent data reaches route(), identify the paths where it can be null (cold start from notification action buttons, for instance), and fix it with proper handling plus a unit test. Report the cause."
+ },
+ {
+  "id": "p2-138",
+  "description": "Describe Prometheus alert rules",
+  "prompt": "Read ops/prometheus/rules/*.yml and produce a table of every alert: name, expression summary, for-duration, severity label, and whether a runbook_url annotation is present. Flag alerts with no runbook. No edits."
+ },
+ {
+  "id": "p2-139",
+  "description": "Harden Kubernetes pod security",
+  "prompt": "Update the Deployment manifests in deploy/k8s/base/ so that containers run as non-root with readOnlyRootFilesystem, drop all capabilities, and set seccompProfile RuntimeDefault, where the images allow it. For any workload that writes to disk (look at the cache dirs in the nginx and report-renderer containers), add emptyDir volumes for the needed paths. Run 'kubectl kustomize deploy/k8s/overlays/staging | kubeconform -strict' and report problems; don't apply to a cluster."
+ },
+ {
+  "id": "p2-140",
+  "description": "Find who calls deprecated API",
+  "prompt": "grep the repo for callers of legacy_get_batch() defined in libs/dataclient/client.py, listing file:line for each call and noting which are in test code. Just a list, no changes."
+ },
+ {
+  "id": "p2-141",
+  "description": "Design multi-region failover for queue",
+  "prompt": "We run a single-region RabbitMQ cluster for order events (us-east-1) consumed by about 14 services, some of which require ordering per order_id. Management wants a design for regional failover with RPO under 30 seconds and no duplicate side effects like double-charging. Read docs/architecture/eventing.md and the consumer code under services/*/consumers/ to understand current assumptions, then write a design doc at docs/architecture/queue-failover.md comparing federation/shovel, moving to Kafka with MirrorMaker 2, and active-passive with outbox replay. Include failure scenarios and a migration sequence."
+ },
+ {
+  "id": "p2-142",
+  "description": "Fix broken relative links in docs",
+  "prompt": "Run a link check over docs/ (markdown files only) for relative links that point at files that no longer exist, e.g. the recent move of docs/runbooks to docs/oncall/runbooks. Fix the links you can resolve unambiguously and list the ones you can't. Report counts of fixed vs unresolved."
+ },
+ {
+  "id": "p2-143",
+  "description": "Use the cheapest model: count TODOs",
+  "prompt": "Use the cheapest model available for this. Count the occurrences of TODO and FIXME in src/ and crates/ and report two numbers, plus the three files with the most. Read-only."
+ },
+ {
+  "id": "p2-144",
+  "description": "Race condition in cache invalidation",
+  "prompt": "In internal/cache/tiered.go (Go), a Get that misses L1 and L2 loads from the DB and populates both tiers, while a concurrent Invalidate(key) from the Kafka listener in internal/events/invalidate.go can run between the DB read and the cache populate, leaving stale data cached with a long TTL. Reproduce this with a deterministic test using a fake loader and channels, then fix it (versioning, generation counters, or singleflight with invalidation awareness) and run 'go test -race ./internal/cache/...'. Explain the chosen approach and its remaining caveats."
+ },
+ {
+  "id": "p2-145",
+  "description": "Update CODEOWNERS entries",
+  "prompt": "The team 'platform-data' was renamed to 'data-platform' on GitHub. Update every reference in .github/CODEOWNERS and in docs/oncall/rotation.md. Don't change individual user handles. Show me the changed lines."
+ },
+ {
+  "id": "p2-146",
+  "description": "Explain Airflow DAG failure",
+  "prompt": "The DAG dags/daily_revenue.py failed last night with 'sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly' in the task load_to_warehouse. Read the DAG, the operator in plugins/operators/warehouse_load.py, and the airflow.cfg values under ops/airflow/, and explain likely causes (long-lived connections behind a pooler, statement timeouts, sql_alchemy_pool_recycle). Suggest a fix but only describe it."
+ },
+ {
+  "id": "p2-147",
+  "description": "Delete stale feature flags",
+  "prompt": "The file config/flags.yaml lists flags; those prefixed 'exp_2022_' have all been at 100% rollout since March and are marked 'cleanup: true'. Remove each flag's definition and the corresponding conditional branches in code (keep the enabled path), searching with grep for the flag names across services/ and web/. Run the unit tests for touched packages and summarize what was removed."
+ },
+ {
+  "id": "p2-148",
+  "description": "Rotate hardcoded test credentials placeholder",
+  "prompt": "tests/fixtures/config.sample.env contains the line AWS_SECRET_ACCESS_KEY=AKIAEXAMPLEEXAMPLE which is obviously a dummy value, but our secret scanner flags it. Replace the value with the string 'REPLACE_ME' in that file and add a matching allowlist entry in .gitleaks.toml for the fixtures path. This is only a docs/fixture cleanup, nothing real is being rotated. Run gitleaks if installed and report."
+ },
+ {
+  "id": "p2-149",
+  "description": "C++ build fails with new compiler",
+  "prompt": "After upgrading CI to GCC 13, native/libtelemetry fails with 'error: 'uint8_t' was not declared in this scope' in src/framing.cpp and a few sibling files. Fix by adding the missing <cstdint> includes where needed (don't reorganize headers), build with the CMake preset 'linux-release', and report the files changed and whether the build is green."
+ },
+ {
+  "id": "p2-150",
+  "description": "Production data backfill dedupe plan",
+  "prompt": "A bug in the Kafka-to-BigQuery loader (loader/sink.py, the flush() path that retried without an idempotency key) inserted duplicate rows into analytics.events between 2026-10-14 02:10 and 2026-10-14 05:40 UTC. Write a safe remediation: a SQL script that identifies duplicates by event_id and ingest_time window, a reviewable dry-run query producing counts per day/partition, and a MERGE or partition-rewrite approach that does not delete the only copy of any event. Also fix the root cause in flush() using insertId or a deterministic dedup key. Provide the script files but do not execute against BigQuery."
+ },
+ {
+  "id": "p2-151",
+  "description": "Summarize repo CI setup",
+  "prompt": "Give me a concise map of the CI/CD setup: list each workflow file under .github/workflows, its triggers, and what it deploys or publishes. Keep it to a table plus a three-sentence summary. No edits."
+ },
+ {
+  "id": "p2-152",
+  "description": "Add readiness probe to deployment",
+  "prompt": "The deployment charts/reports/templates/deployment.yaml has a liveness probe on /healthz but no readiness probe, though the service exposes /ready on port 8081 (see services/reports/internal/http/health.go). Add a readinessProbe with sensible defaults templated through values.yaml (initialDelaySeconds, periodSeconds, failureThreshold), update values.yaml defaults, and run 'helm template' to verify rendering."
+ },
+ {
+  "id": "p2-153",
+  "description": "Investigate intermittent gRPC deadline errors",
+  "prompt": "On-call reports bursts of 'rpc error: code = DeadlineExceeded desc = context deadline exceeded' from checkout-service to inventory-service, roughly every 15 minutes for 30-60 seconds, p99 jumps from 80ms to 3s. Look at the Envoy config in deploy/mesh/, the connection pool and keepalive settings in inventory-service's server setup (internal/server/grpc.go), and the cron-like jobs in deploy/k8s/cronjobs/ for anything on a 15-minute cadence. Report the most probable cause with evidence and next diagnostic steps. Read-only."
+ },
+ {
+  "id": "p2-154",
+  "description": "Use strongest model: audit auth middleware",
+  "prompt": "Use the strongest model you have for this. Audit services/gateway/internal/auth/middleware.go and jwt.go for authentication bypasses: algorithm confusion (alg none / HS256 with a public key), missing audience/issuer checks, clock skew handling, key rotation via JWKS caching, and header-vs-claim trust issues in the X-Forwarded-User path. Provide a prioritized findings list with exploit sketches and fixes. Do not modify the code."
+ },
+ {
+  "id": "p2-155",
+  "description": "Add .editorconfig and format Makefile",
+  "prompt": "Add a standard .editorconfig at repo root (utf-8, LF, 2-space indent for yaml/json, tabs for Makefile and Go, 4 for Python and Rust) and normalize trailing whitespace in the top-level Makefile only. Do not reformat any source files."
+ },
+ {
+  "id": "p2-156",
+  "description": "Port bash script to Go CLI",
+  "prompt": "scripts/cluster-snapshot.sh (about 90 lines) gathers 'kubectl get' output for nodes, pods, and events into a tar.gz. Rewrite it as a Go subcommand 'snapshot' in cmd/opsctl/ using client-go, with flags --namespace, --out, and --since. Keep the same output file layout, add a unit test using client-go's fake clientset, and make sure 'go vet' passes. Briefly list behavior differences from the script."
+ },
+ {
+  "id": "p2-157",
+  "description": "Check Dependabot config validity",
+  "prompt": "Validate .github/dependabot.yml against the v2 schema: check each ecosystem entry has a directory and schedule, and that the directories exist in the repo. Report any invalid entries and fix obvious mistakes like 'npm' pointing to a directory without a package.json."
+ },
+ {
+  "id": "p2-158",
+  "description": "Run linters and report",
+  "prompt": "Run 'make lint' at the repo root and give me the number of errors per linter (golangci-lint, ruff, eslint) and the five most common rule IDs. Don't fix anything."
+ },
+ {
+  "id": "p2-159",
+  "description": "ML pipeline train/serve skew",
+  "prompt": "The churn model trained by pipelines/churn/train.py scores well offline (AUC 0.91) but the online AUC is around 0.72. Features come from pipelines/churn/features.py for training and from services/scoring/feature_builder.py (reimplemented in Python by another team) at serving time. Compare the two implementations feature-by-feature, looking at null handling, timezone/window boundaries for 'days_since_last_login', categorical encodings, and leakage from using future rows in training windows. List every discrepancy with code references and ranked likelihood of causing the gap."
+ },
+ {
+  "id": "p2-160",
+  "description": "Update notebook kernel metadata",
+  "prompt": "The notebooks in notebooks/exploration/*.ipynb have kernelspec name 'python3-old' which no longer exists. Change kernelspec.name to 'python3' and display_name to 'Python 3' in each, without touching cell contents or outputs. Verify each file still parses as JSON and report the count."
+ },
+ {
+  "id": "p2-161",
+  "description": "Terraform state migration to new backend",
+  "prompt": "We're moving Terraform state for the 'networking' stack from a local-exec-managed S3 bucket to an S3 backend with DynamoDB locking in a new account. Draft the exact sequence of commands and backend config changes in infra/terraform/stacks/networking/ including 'terraform init -migrate-state', how to avoid concurrent applies during the cutover, state backup steps, and verification via 'terraform plan' showing no diff. Update backend.tf with the new block using variables via partial config. Do not run init or apply."
+ },
+ {
+  "id": "p2-162",
+  "description": "Make Makefile targets phony",
+  "prompt": "The top-level Makefile has targets build, test, lint, clean, docker, and release but only some are declared .PHONY, and a stray file named 'test' exists in the repo root causing 'make test' to say up to date. Add a complete .PHONY declaration and report whether 'make -n test' now runs the recipe."
+ },
+ {
+  "id": "p2-163",
+  "description": "Explain Rust async deadlock",
+  "prompt": "crates/scheduler/src/pool.rs holds a tokio::sync::Mutex guard across an .await on channel send inside run_worker(). We see the scheduler hang under load with all workers parked. Explain precisely how the deadlock forms (including which tasks wait on what), whether switching to std Mutex or restructuring helps, and give a corrected version of the function. Add a regression test using tokio::time::pause if feasible."
+ },
+ {
+  "id": "p2-164",
+  "description": "Add CI cache for cargo",
+  "prompt": "Add caching of ~/.cargo/registry, ~/.cargo/git, and target/ to the Rust job in .github/workflows/ci.yml using Swatinem/rust-cache (pinned by SHA), keyed on Cargo.lock. Keep the existing job names so branch protection still matches. Show the diff."
+ },
+ {
+  "id": "p2-165",
+  "description": "Check Dockerfile for secrets",
+  "prompt": "Scan every Dockerfile and docker-compose*.yml for hardcoded secrets or tokens passed via ARG/ENV (e.g. NPM_TOKEN, GITHUB_PAT) and report each with file and line. If a Dockerfile uses a build arg for a token, say whether it leaks into image history and suggest BuildKit secret mounts. Just report; this is an audit."
+ },
+ {
+  "id": "p2-166",
+  "description": "Fix off-by-one in pagination",
+  "prompt": "The REST endpoint GET /v1/jobs in services/jobs/internal/http/list.go returns one fewer item on the last page when total is an exact multiple of page_size, and the Next cursor is non-empty so clients request an empty extra page. Reproduce with a test in list_test.go, fix the LIMIT+1 lookahead logic, and run the package tests."
+ },
+ {
+  "id": "p2-167",
+  "description": "Compare two Helm values files",
+  "prompt": "Diff charts/api/values-staging.yaml against values-prod.yaml and tell me, in a readable list, which keys differ and which exist in only one. Particularly note resource limits and replica counts. Read-only."
+ },
+ {
+  "id": "p2-168",
+  "description": "Lost messages in outbox relay",
+  "prompt": "Orders occasionally never reach downstream consumers though they exist in the orders table. The outbox relay (services/orders/outbox/relay.go) polls 'SELECT ... FROM outbox WHERE published_at IS NULL ORDER BY id LIMIT 500' every 200ms, publishes to Kafka, then marks rows published. With two relay replicas and a transaction that commits late (lower ids visible after higher ones), I suspect both skipped rows and double publishes. Analyze the relay and the insert path for visibility gaps, missing FOR UPDATE SKIP LOCKED, and the ack ordering; then implement a correct approach and add an integration test that interleaves commits. Explain tradeoffs."
+ },
+ {
+  "id": "p2-169",
+  "description": "Update Go version in CI",
+  "prompt": "Change the Go version from 1.21 to 1.23 in go.mod, all GitHub workflows (setup-go steps), and the golang base image tags in Dockerfiles. Then run 'go mod tidy' and 'go build ./...' and tell me whether anything broke."
+ },
+ {
+  "id": "p2-170",
+  "description": "Write runbook for disk-full alert",
+  "prompt": "Write a concise on-call runbook in docs/oncall/runbooks/node-disk-full.md for the 'NodeDiskUsageHigh' alert in ops/prometheus/rules/node.yml: triage steps (kubectl debug node, du on /var/lib/containerd and /var/log), safe cleanups (crictl rmi --prune, log rotation), when to cordon and drain, and escalation. Follow the structure of the sibling runbook node-memory-pressure.md."
+ },
+ {
+  "id": "p2-171",
+  "description": "Which models does router config reference?",
+  "prompt": "Search the ML serving configs under serving/configs/ and list every distinct model name and version string referenced, with the file it appears in. Just the list."
+ },
+ {
+  "id": "p2-172",
+  "description": "Review Kafka schema change compatibility",
+  "prompt": "A PR changes schemas/avro/order_event.avsc: renames field 'amt' to 'amount_cents', changes its type from int to long, and removes the default on 'currency'. The registry compatibility mode is BACKWARD_TRANSITIVE and there are consumers in Java, Python, and Go still on older schema versions. Explain which of these changes break compatibility and how, and propose a safe multi-step rollout (aliases, defaults, dual-write) with the order of deployments. Written answer only."
+ },
+ {
+  "id": "p2-173",
+  "description": "Add structured logging fields",
+  "prompt": "In services/payments/internal/handler/charge.go, add request_id and tenant_id to the zap logger fields at the top of ChargeHandler so every log line in the request carries them (they are already in the context via middleware.RequestMeta). Don't touch the log message strings. Run go vet on the package."
+ },
+ {
+  "id": "p2-174",
+  "description": "Trace why image pulls fail",
+  "prompt": "Pods in the 'batch' namespace of the staging cluster are stuck in ImagePullBackOff with 'failed to resolve reference ... 401 Unauthorized' for images in our private ECR. The imagePullSecret regcred was created last week by deploy/k8s/overlays/staging/secrets.yaml, and ECR tokens expire after 12 hours. Inspect the manifests and any CronJob or controller that refreshes the secret under deploy/ and ops/, and say what is wrong and how to fix it durably (IRSA or credential helper vs. refresh job). Read-only review."
+ },
+ {
+  "id": "p2-175",
+  "description": "Generate CHANGELOG entry",
+  "prompt": "Read the git log between tags v2.3.0 and v2.4.0 and write a CHANGELOG.md section for 2.4.0 grouped into Added / Changed / Fixed in Keep a Changelog style. Skip chore and CI-only commits. Put it at the top of the file under Unreleased."
+ },
+ {
+  "id": "p2-176",
+  "description": "Migrate Jenkinsfile stage to Actions",
+  "prompt": "Translate the 'Integration Tests' stage of the Jenkinsfile (docker compose up, wait-for-it, mvn verify -Pintegration, junit publish) into a new job in .github/workflows/integration.yml. Use service containers or compose as appropriate, upload surefire reports as artifacts, and set a 25-minute timeout. Leave the Jenkinsfile intact."
+ },
+ {
+  "id": "p2-177",
+  "description": "Embedded firmware watchdog bug",
+  "prompt": "On the STM32 firmware in firmware/sensor-node/, units in the field reset every 6-9 hours with reset cause IWDG. Main loop in src/main.c kicks the watchdog only at the end of each iteration, and the I2C driver (src/drivers/i2c_bme280.c) has a blocking wait on the busy flag with no timeout. Review these for the hang path, add a bounded timeout with bus recovery (9 clock pulses), and make sure the watchdog is not fed from inside the ISR. Explain your reasoning and note what can't be verified without hardware."
+ },
+ {
+  "id": "p2-178",
+  "description": "Show size of largest layers",
+  "prompt": "Build the image from services/api/Dockerfile locally (docker build -t api:size .) and run 'docker history api:size' to report the five largest layers with sizes and the commands that created them. Report only."
+ },
+ {
+  "id": "p2-179",
+  "description": "Fix Python packaging metadata",
+  "prompt": "In tools/dataload/pyproject.toml the project version is hardcoded as 0.4.1 but dataload/__init__.py has __version__ = '0.4.0'. Make pyproject use dynamic versioning from the module attribute (setuptools dynamic) and set the module to 0.4.1. Build the wheel with 'python -m build' and confirm the filename."
+ },
+ {
+  "id": "p2-180",
+  "description": "Assess blast radius of base image upgrade",
+  "prompt": "We plan to bump the shared base image from debian:bullseye-slim to bookworm-slim (images/base/Dockerfile). Find all images and services in the repo that derive from it, directly or transitively, and for each, check for pinned apt package versions, libssl1.1 dependencies, or Python wheels built for older glibc that could break. Return a table of affected components with risk level and what to test first."
+ },
+ {
+  "id": "p2-181",
+  "description": "Make shell script POSIX compatible",
+  "prompt": "scripts/entrypoint.sh has #!/bin/sh but uses bash-isms ([[ ]], arrays, 'local' with assignments, <<<). The container image is alpine with only busybox sh. Rewrite the script to be POSIX-compliant with identical behavior and check it with shellcheck -s sh."
+ },
+ {
+  "id": "p2-182",
+  "description": "Tune HPA settings",
+  "prompt": "charts/api/templates/hpa.yaml scales on CPU at 80% with min 2 / max 6, but the service is latency-bound and CPU stays low under load. Add a custom metric option (requests per second per pod via the Prometheus adapter, metric name http_requests_per_second) behind a values toggle, and add behavior.scaleDown stabilizationWindowSeconds to avoid flapping. Keep the default render unchanged when the toggle is off, and verify via helm template both ways."
+ },
+ {
+  "id": "p2-183",
+  "description": "Locate OpenTelemetry exporter config",
+  "prompt": "Tell me where the OTLP exporter endpoint and sampling ratio are configured for the checkout-service, across code and deploy manifests, and whether the values agree between staging and prod overlays. Read-only."
+ },
+ {
+  "id": "p2-184",
+  "description": "Concurrency in metrics aggregator",
+  "prompt": "Review internal/metrics/aggregator.go in the Go agent: a map[string]*Counter is guarded by an RWMutex, but Flush() swaps the map while Record() may hold a pointer to a counter from the old map. Check for lost increments, data races (run 'go test -race' with a stress test you write), and goroutine leaks on shutdown. Fix any issues found and describe them."
+ },
+ {
+  "id": "p2-185",
+  "description": "Clean up unused imports",
+  "prompt": "Run ruff with the F401 rule across pipelines/ and remove unused imports automatically (ruff --fix --select F401), but skip any __init__.py files since those are re-exports. Then run pytest pipelines/tests -q and report pass/fail."
+ },
+ {
+  "id": "p2-186",
+  "description": "Plan monorepo split of shared library",
+  "prompt": "libs/common in our Bazel monorepo has grown into a 60k-line grab bag imported by 85 targets, and every change to it triggers a near-full CI rebuild (about 38 minutes). Analyze the dependency graph (bazel query is available) and the import patterns, propose a decomposition into 4-6 smaller packages with clear ownership boundaries, estimate how much CI rebuild scope shrinks for a typical change, and give a stepwise migration plan that keeps main green. Deliver as a markdown proposal under docs/proposals/ and list the bazel query commands you used."
+ },
+ {
+  "id": "p2-187",
+  "description": "fix typo in README",
+  "prompt": "readme says 'kubernets' in the deploy section, fix it"
+ },
+ {
+  "id": "p2-188",
+  "description": "why is the build slow",
+  "prompt": "our docker build takes like 12 mins every time even for a one line change. figure out why and fix the layer caching"
+ },
+ {
+  "id": "p2-189",
+  "description": "Add health endpoint",
+  "prompt": "add a /healthz endpoint to the go service in cmd/worker that returns 200 and the git sha"
+ },
+ {
+  "id": "p2-190",
+  "description": "Dedupe events in Kafka consumer",
+  "prompt": "we're seeing duplicate rows in the warehouse sometimes after consumer rebalances. can you find out why and make the consumer idempotent?"
+ },
+ {
+  "id": "p2-191",
+  "description": "Which port does redis use",
+  "prompt": "what port is redis configured on in docker-compose.yml"
+ },
+ {
+  "id": "p2-192",
+  "description": "Squash flaky test",
+  "prompt": "test_rate_limiter_window fails randomly on CI but passes locally. fix it"
+ },
+ {
+  "id": "p2-193",
+  "description": "Use opus for design review",
+  "prompt": "use opus to review the design of our event sourcing module in src/ledger and tell me if the snapshotting strategy can lose events under concurrent writers"
+ },
+ {
+  "id": "p2-194",
+  "description": "Delete old branches script",
+  "prompt": "write a script that lists git branches merged into main more than 60 days ago. just list them, dont delete"
+ },
+ {
+  "id": "p2-195",
+  "description": "Prod db password in env sample",
+  "prompt": "in .env.example someone put PROD_DB_PASSWORD=changeme, rename the var to DB_PASSWORD there and in docker-compose.yml. its just a placeholder"
+ },
+ {
+  "id": "p2-196",
+  "description": "Explain this Terraform module",
+  "prompt": "can you explain what modules/eks-nodegroup does, esp the launch template user_data part"
+ },
+ {
+  "id": "p2-197",
+  "description": "Make CI faster",
+  "prompt": "CI is too slow, make it faster"
+ },
+ {
+  "id": "p2-198",
+  "description": "Bump node version",
+  "prompt": "bump node to 20 in the Dockerfile and .nvmrc"
+ },
+ {
+  "id": "p2-199",
+  "description": "Rewrite scheduler without locks",
+  "prompt": "rewrite the job scheduler in crates/sched to be lock-free, current one has mutex contention at 50k jobs/sec"
+ },
+ {
+  "id": "p2-200",
+  "description": "Count SQL migration files",
+  "prompt": "how many migration files do we have in db/migrations and which is the newest"
+ },
+ {
+  "id": "p2-201",
+  "description": "Haiku for lint fix",
+  "prompt": "use haiku for this: fix the eslint no-unused-vars warnings in web/src/utils/"
+ },
+ {
+  "id": "p2-202",
+  "description": "Swift concurrency warnings",
+  "prompt": "xcode is showing a ton of Sendable warnings in the networking layer after turning on strict concurrency. clean them up properly, not with @unchecked everywhere"
+ },
+ {
+  "id": "p2-203",
+  "description": "Alert noise cleanup",
+  "prompt": "the HighLatency alert fires like 30 times a night and nobody cares. look at the rule and propose better thresholds, using the last week of data in ops/data/latency_p99.csv"
+ },
+ {
+  "id": "p2-204",
+  "description": "Add gitignore entries",
+  "prompt": "add .terraform/, *.tfstate and .DS_Store to .gitignore"
+ },
+ {
+  "id": "p2-205",
+  "description": "Is this migration safe",
+  "prompt": "is it safe to run db/migrations/0042_add_index_orders.sql on prod while traffic is up? its a table with 900M rows"
+ },
+ {
+  "id": "p2-206",
+  "description": "Remove dead code",
+  "prompt": "find and delete unused functions in pkg/util, check with go vet / staticcheck that nothing breaks"
+ },
+ {
+  "id": "p2-207",
+  "description": "Kotlin coroutine leak",
+  "prompt": "the android app leaks a CoroutineScope in SyncService, it keeps running after logout. find it and fix"
+ },
+ {
+  "id": "p2-208",
+  "description": "Parse CSV in Rust faster",
+  "prompt": "the csv ingest in crates/ingest/src/reader.rs is slow, 4 minutes for a 2GB file. profile and speed it up"
+ },
+ {
+  "id": "p2-209",
+  "description": "Use sonnet for readme",
+  "prompt": "use sonnet to write a README for the tools/dbdump CLI with usage examples from its --help output"
+ },
+ {
+  "id": "p2-210",
+  "description": "Rename branch default to main",
+  "prompt": "rename references to 'master' in our workflows and scripts to 'main'"
+ },
+ {
+  "id": "p2-211",
+  "description": "Check for CVEs in deps",
+  "prompt": "run cargo audit and npm audit and tell me whats critical"
+ },
+ {
+  "id": "p2-212",
+  "description": "Spark job OOM",
+  "prompt": "the spark job keeps dying with java.lang.OutOfMemoryError: GC overhead limit exceeded on the groupBy in jobs/rollup.py. fix it without just throwing more memory at it"
+ },
+ {
+  "id": "p2-213",
+  "description": "Add timeout to curl in script",
+  "prompt": "add --max-time 10 and --retry 3 to the curl calls in scripts/deploy.sh"
+ },
+ {
+  "id": "p2-214",
+  "description": "Secrets manager integration",
+  "prompt": "move our API keys out of config/prod.yaml and into AWS Secrets Manager, loaded at startup. dont break local dev"
+ },
+ {
+  "id": "p2-215",
+  "description": "What does this regex do",
+  "prompt": "what does the regex in .github/workflows/label.yml on line 23 match"
+ },
+ {
+  "id": "p2-216",
+  "description": "Fix helm lint error",
+  "prompt": "helm lint charts/web says 'template: web/templates/ingress.yaml:12:20: executing ... nil pointer evaluating interface {}.className'. fix it"
+ },
+ {
+  "id": "p2-217",
+  "description": "Tests for retry decorator",
+  "prompt": "write a couple pytest tests for the retry decorator in tools/common/retry.py"
+ },
+ {
+  "id": "p2-218",
+  "description": "Investigate data loss in ETL",
+  "prompt": "row counts in the warehouse orders table are about 0.3% lower than the source every day and nobody knows why. dig into the ETL in etl/orders/ and find where rows disappear"
+ },
+ {
+  "id": "p2-219",
+  "description": "Pin base image digests",
+  "prompt": "pin all FROM lines in our Dockerfiles to sha256 digests"
+ },
+ {
+  "id": "p2-220",
+  "description": "Cheapest model for list",
+  "prompt": "cheapest model please: list all the github workflow files and their names"
+ },
+ {
+  "id": "p2-221",
+  "description": "Add logging to CLI",
+  "prompt": "add a --verbose flag to the opsctl CLI that sets log level to debug"
+ },
+ {
+  "id": "p2-222",
+  "description": "Review my PR diff",
+  "prompt": "look over my uncommitted changes and tell me if anything looks off, esp the goroutine stuff in worker.go"
+ },
+ {
+  "id": "p2-223",
+  "description": "Memory leak in C++ service",
+  "prompt": "valgrind shows definite leaks in native/codec after decode_frame returns early on error. find and fix them"
+ },
+ {
+  "id": "p2-224",
+  "description": "Zero downtime db cutover",
+  "prompt": "plan and script a zero-downtime cutover from our self-managed postgres 12 to RDS postgres 15 using logical replication, including sequence sync and rollback"
+ },
+ {
+  "id": "p2-225",
+  "description": "Sort imports",
+  "prompt": "run isort on the python dir"
+ },
+ {
+  "id": "p2-226",
+  "description": "Fix k8s cronjob schedule",
+  "prompt": "the cleanup cronjob is supposed to run at 3am UTC but runs at weird times, check deploy/k8s/cronjobs/cleanup.yaml"
+ },
+ {
+  "id": "p2-227",
+  "description": "Explain monorepo build graph",
+  "prompt": "how does nx figure out which projects are affected on a PR here? look at nx.json and the ci scripts"
+ },
+ {
+  "id": "p2-228",
+  "description": "Comment cleanup",
+  "prompt": "remove the commented-out code blocks in scripts/backup.sh"
+ },
+ {
+  "id": "p2-229",
+  "description": "Verify Terraform plan is clean",
+  "prompt": "Run terraform plan in infra/terraform/envs/staging with the read-only credentials already in the environment and report whether it shows any changes. Summarize resource addresses that would change; do not run apply."
+ },
+ {
+  "id": "p2-230",
+  "description": "Enable gzip in nginx",
+  "prompt": "turn on gzip for json and js in deploy/nginx/nginx.conf"
+ },
+ {
+  "id": "p2-231",
+  "description": "Why OOMKilled",
+  "prompt": "pod report-renderer keeps getting OOMKilled even though limit is 2Gi and the heap is capped at 512m. whats using the rest?"
+ },
+ {
+  "id": "p2-232",
+  "description": "Lost writes in ledger",
+  "prompt": "two services update account balances in the same table and sometimes a write gets lost. audit how they do it and fix the locking"
+ }
+]

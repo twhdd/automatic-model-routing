@@ -1,0 +1,1605 @@
+[
+ {
+  "id": 1,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "-2.5 typo"
+  ],
+  "us": 2460.9
+ },
+ {
+  "id": 2,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 1065.1
+ },
+ {
+  "id": 3,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "no simple-task evidence → moderate"
+  ],
+  "us": 47.8
+ },
+ {
+  "id": 4,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-1.5 tiny-scope"
+  ],
+  "us": 151.1
+ },
+ {
+  "id": 5,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 31.6
+ },
+ {
+  "id": 6,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-1.5 tiny-scope"
+  ],
+  "us": 33.6
+ },
+ {
+  "id": 7,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 19.1
+ },
+ {
+  "id": 8,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 14
+ },
+ {
+  "id": 9,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 18.1
+ },
+ {
+  "id": 10,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 formatting"
+  ],
+  "us": 12.5
+ },
+ {
+  "id": 11,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "no simple-task evidence → moderate"
+  ],
+  "us": 17
+ },
+ {
+  "id": 12,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 10.2
+ },
+ {
+  "id": 13,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 rename"
+  ],
+  "us": 16.1
+ },
+ {
+  "id": 14,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 11.5
+ },
+ {
+  "id": 15,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 20.2
+ },
+ {
+  "id": 16,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 14.7
+ },
+ {
+  "id": 17,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 formatting"
+  ],
+  "us": 16.7
+ },
+ {
+  "id": 18,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9.3
+ },
+ {
+  "id": 19,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9.6
+ },
+ {
+  "id": 20,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "-1.5 comment-docs"
+  ],
+  "us": 20.7
+ },
+ {
+  "id": 21,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 13.2
+ },
+ {
+  "id": 22,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 formatting"
+  ],
+  "us": 11.5
+ },
+ {
+  "id": 23,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 build-feature"
+  ],
+  "us": 16.7
+ },
+ {
+  "id": 24,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 16.7
+ },
+ {
+  "id": 25,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 integration"
+  ],
+  "us": 11.1
+ },
+ {
+  "id": 26,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 6,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 build-feature",
+   "+1.5 integration",
+   "+1.5 tests",
+   "+1.5 database",
+   "no complex signal → capped at moderate"
+  ],
+  "us": 29.8
+ },
+ {
+  "id": 27,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 tests"
+  ],
+  "us": 10.3
+ },
+ {
+  "id": 28,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "-2 formatting"
+  ],
+  "us": 30.4
+ },
+ {
+  "id": 29,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 12.1
+ },
+ {
+  "id": 30,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 28.6
+ },
+ {
+  "id": 31,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 13.5
+ },
+ {
+  "id": 32,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 build-feature"
+  ],
+  "us": 20.9
+ },
+ {
+  "id": 33,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 database"
+  ],
+  "us": 15
+ },
+ {
+  "id": 34,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 24.7
+ },
+ {
+  "id": 35,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 10.7
+ },
+ {
+  "id": 36,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 3,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 build-feature",
+   "+1.5 integration"
+  ],
+  "us": 23.8
+ },
+ {
+  "id": 37,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9.5
+ },
+ {
+  "id": 38,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 21.8
+ },
+ {
+  "id": 39,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 6.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 distributed",
+   "+1.5 database",
+   "+1 uncertainty"
+  ],
+  "us": 32
+ },
+ {
+  "id": 40,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 19.5
+ },
+ {
+  "id": 41,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 8.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 security-critical",
+   "+3 security",
+   "+1.5 integration"
+  ],
+  "us": 31.6
+ },
+ {
+  "id": 42,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 13.4
+ },
+ {
+  "id": 43,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 data-risk",
+   "+1.5 database"
+  ],
+  "us": 33
+ },
+ {
+  "id": 44,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 15.3
+ },
+ {
+  "id": 45,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 5.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 distributed",
+   "+1.5 database"
+  ],
+  "us": 35.1
+ },
+ {
+  "id": 46,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 database"
+  ],
+  "us": 16.3
+ },
+ {
+  "id": 47,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "+1.5 integration"
+  ],
+  "us": 28.9
+ },
+ {
+  "id": 48,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 concurrency"
+  ],
+  "us": 14.3
+ },
+ {
+  "id": 49,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 architecture"
+  ],
+  "us": 12.8
+ },
+ {
+  "id": 50,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "moderate",
+  "score": 3,
+  "ambiguous": true,
+  "noEvidence": false,
+  "signals": [
+   "+3 data-risk",
+   "near complex threshold → complex"
+  ],
+  "us": 37.4
+ },
+ {
+  "id": 51,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 architecture"
+  ],
+  "us": 14.5
+ },
+ {
+  "id": 52,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 8,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 architecture",
+   "+4 distributed"
+  ],
+  "us": 25.5
+ },
+ {
+  "id": 53,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 10.8
+ },
+ {
+  "id": 54,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 distributed"
+  ],
+  "us": 22.9
+ },
+ {
+  "id": 55,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 13.9
+ },
+ {
+  "id": 56,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 integration"
+  ],
+  "us": 20.1
+ },
+ {
+  "id": 57,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 bugfix"
+  ],
+  "us": 13.8
+ },
+ {
+  "id": 58,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 5.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 hard-debugging",
+   "+1.5 integration"
+  ],
+  "us": 10.3
+ },
+ {
+  "id": 59,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 19.7
+ },
+ {
+  "id": 60,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 hard-debugging",
+   "+1 uncertainty"
+  ],
+  "us": 25.8
+ },
+ {
+  "id": 61,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.6
+ },
+ {
+  "id": 62,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1 uncertainty"
+  ],
+  "us": 12.8
+ },
+ {
+  "id": 63,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 build-feature"
+  ],
+  "us": 18.8
+ },
+ {
+  "id": 64,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 6.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 concurrency",
+   "+1.5 integration",
+   "+1 uncertainty"
+  ],
+  "us": 10.3
+ },
+ {
+  "id": 65,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9
+ },
+ {
+  "id": 66,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 8.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "+4 hard-debugging",
+   "+1.5 database"
+  ],
+  "us": 28.1
+ },
+ {
+  "id": 67,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 5.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 hard-debugging",
+   "+1.5 tests"
+  ],
+  "us": 10.6
+ },
+ {
+  "id": 68,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 21.6
+ },
+ {
+  "id": 69,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 22.9
+ },
+ {
+  "id": 70,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 7,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 security-critical",
+   "+3 security"
+  ],
+  "us": 24.7
+ },
+ {
+  "id": 71,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 14
+ },
+ {
+  "id": 72,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.6
+ },
+ {
+  "id": 73,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 concurrency"
+  ],
+  "us": 26.1
+ },
+ {
+  "id": 74,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 data-risk",
+   "+1.5 database"
+  ],
+  "us": 20
+ },
+ {
+  "id": 75,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "-2.5 typo"
+  ],
+  "us": 14.8
+ },
+ {
+  "id": 76,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 11.7
+ },
+ {
+  "id": 77,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 16.4
+ },
+ {
+  "id": 78,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 16
+ },
+ {
+  "id": 79,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 database"
+  ],
+  "us": 22.2
+ },
+ {
+  "id": 80,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.5
+ },
+ {
+  "id": 81,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 database"
+  ],
+  "us": 22.1
+ },
+ {
+  "id": 82,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 3,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 integration",
+   "+1.5 database"
+  ],
+  "us": 18.8
+ },
+ {
+  "id": 83,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 27.7
+ },
+ {
+  "id": 84,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9.8
+ },
+ {
+  "id": 85,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 12.6
+ },
+ {
+  "id": 86,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 20.4
+ },
+ {
+  "id": 87,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-1.5 tiny-scope"
+  ],
+  "us": 15.3
+ },
+ {
+  "id": 88,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "moderate",
+  "score": 3,
+  "ambiguous": true,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "near complex threshold → complex"
+  ],
+  "us": 11.3
+ },
+ {
+  "id": 89,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 2.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 multi-module",
+   "+1.5 integration",
+   "-2 rename"
+  ],
+  "us": 23
+ },
+ {
+  "id": 90,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 6,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "+3 multi-module"
+  ],
+  "us": 24.5
+ },
+ {
+  "id": 91,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 7.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 data-risk",
+   "+1.5 integration",
+   "+1.5 database",
+   "+1.5 4-files"
+  ],
+  "us": 25.2
+ },
+ {
+  "id": 92,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "moderate",
+  "score": 3,
+  "ambiguous": true,
+  "noEvidence": false,
+  "signals": [
+   "+3 multi-module",
+   "near complex threshold → complex"
+  ],
+  "us": 18.4
+ },
+ {
+  "id": 93,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 10-files"
+  ],
+  "us": 20.9
+ },
+ {
+  "id": 94,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 18.4
+ },
+ {
+  "id": 95,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 7.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "+3 data-risk",
+   "+1.5 integration"
+  ],
+  "us": 32
+ },
+ {
+  "id": 96,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 12.5
+ },
+ {
+  "id": 97,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 6.6
+ },
+ {
+  "id": 98,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8
+ },
+ {
+  "id": 99,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.9
+ },
+ {
+  "id": 100,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.3
+ },
+ {
+  "id": 101,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.5
+ },
+ {
+  "id": 102,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 9.3
+ },
+ {
+  "id": 103,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 7.4
+ },
+ {
+  "id": 104,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 7.6
+ },
+ {
+  "id": 105,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 6.4
+ },
+ {
+  "id": 106,
+  "split": "dev",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 formatting"
+  ],
+  "us": 7.2
+ },
+ {
+  "id": 107,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.9
+ },
+ {
+  "id": 108,
+  "split": "holdout",
+  "tier": "simple",
+  "baseTier": "simple",
+  "score": -2,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "-2 rename"
+  ],
+  "us": 8.5
+ },
+ {
+  "id": 109,
+  "split": "dev",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 data-risk",
+   "+1.5 database"
+  ],
+  "us": 24.2
+ },
+ {
+  "id": 110,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 bugfix"
+  ],
+  "us": 6.8
+ },
+ {
+  "id": 111,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 tests"
+  ],
+  "us": 16.5
+ },
+ {
+  "id": 112,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 8.2
+ },
+ {
+  "id": 113,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+4 concurrency"
+  ],
+  "us": 30.7
+ },
+ {
+  "id": 114,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 5.7
+ },
+ {
+  "id": 115,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 10.8
+ },
+ {
+  "id": 116,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": true,
+  "signals": [
+   "no simple-task evidence → moderate"
+  ],
+  "us": 10.2
+ },
+ {
+  "id": 117,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1.5 tests"
+  ],
+  "us": 9.6
+ },
+ {
+  "id": 118,
+  "split": "dev",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 1,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+1 uncertainty"
+  ],
+  "us": 12.5
+ },
+ {
+  "id": 119,
+  "split": "holdout",
+  "tier": "moderate",
+  "baseTier": "moderate",
+  "score": 0,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "cosmetic edit: risk words halved, risk guards off",
+   "no simple-task evidence → moderate"
+  ],
+  "us": 12.1
+ },
+ {
+  "id": 120,
+  "split": "holdout",
+  "tier": "complex",
+  "baseTier": "complex",
+  "score": 4.5,
+  "ambiguous": false,
+  "noEvidence": false,
+  "signals": [
+   "+3 security",
+   "+1.5 integration"
+  ],
+  "us": 15.3
+ }
+]

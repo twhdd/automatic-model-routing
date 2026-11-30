@@ -20,6 +20,13 @@
       "description": "Pick the model of subagents the Agent tool starts without an explicit model.",
       "default": true
     },
+    "routeAgentTypes": {
+      "type": "string",
+      "multiple": true,
+      "title": "Agent types to route",
+      "description": "Subagent types whose model the router may choose (e.g. general-purpose, Explore, plugin:agent). \"*\" routes every type, which can override a model an agent's definition pins. Other types, teammates and workflow agents always keep their own or the parent's model.",
+      "default": ["general-purpose"]
+    },
     "routeMainLoop": {
       "type": "boolean",
       "title": "Route the main session (per request)",
@@ -64,8 +71,8 @@
     },
     "useModelClassifier": {
       "type": "boolean",
-      "title": "Ask a small model about unclear tasks",
-      "description": "When the keyword score is ambiguous or finds no evidence, ask the simple-tier model (about 280 tokens, 1.5 s). It can raise a tier, never lower it.",
+      "title": "Let a small model classify each task (judge-first)",
+      "description": "Ask the simple-tier model to classify every routed task (about 700 tokens, about 1.7 s, low effort, 5 s timeout). Its tier stands, up or down, except where a high-risk keyword sets a floor. If it fails or times out, the keyword classifier decides. Off: keywords only.",
       "default": true
     },
     "logLevel": {

@@ -2,7 +2,8 @@
 // modules in ../src. Every routing hook fails open: on any error the request
 // continues exactly as the engine would have run it.
 //
-// Events used (verified in the 2.1.317 type declarations):
+// Events used (verified in the 2.1.317 type declarations; agent.spawn's
+// subagentType, fork, isTeammate, workflow and parentModel re-checked in 2.1.318):
 //   agent.spawn   rewrite `model` of a subagent about to start
 //   turn.start    read the main-session prompt; decide once per turn
 //   turn.step     rewrite `model` of each main-session request (opt-in)
@@ -13,12 +14,12 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, TurnStepChunk } from 'claude-code'
 
 import type { RouterSession } from '../types'
-import { classify, maxTier, type Classification } from '../src/classifier'
+import { applyJudge, classify, safetyFloor, type Classification } from '../src/classifier'
 import { isAllowedModel, parseConfig, readAllowlist, type RouterConfig } from '../src/config'
-import { JUDGE_SYSTEM, judgePrompt, parseJudge } from '../src/llm'
+import { judgeError, judgeRequest, parseJudge } from '../src/llm'
 import { appendEntry, attachOutcome, formatHistory, historyKey, redact, type RouteLogEntry } from '../src/logger'
 import { parseRouteArgs, ROUTE_HELP } from '../src/override'
-import { route, sameModel, type Decision } from '../src/router'
+import { route, sameModel, spawnSkipReason, type Decision } from '../src/router'
 
 const sessionState = atom(
   { plugin: 'automatic-model-router', key: 'session' } as const,
@@ -46,35 +47,38 @@ async function classifyTask(
   $: EngineInterface,
   config: RouterConfig,
   text: string,
-  opts: { forceJudge?: boolean; skipJudge?: boolean; signal?: AbortSignal } = {},
+  opts: { forceJudge?: boolean; skipJudge?: boolean; signal?: AbortSignal; subagentType?: string } = {},
 ): Promise<Judged> {
   const c = classify(text, config.thresholds)
-  // The small-model judgement runs only where the heuristic is weakest (no
-  // evidence at all, or a score near a threshold), one at a time. It is a
-  // direct completion, not a turn, so it never re-enters the router. It can
-  // only raise the tier above the heuristic's base tier, never lower it.
-  // Each task gets its own call, so parallel subagents are all judged. It is
-  // skipped when the model is already decided (override, explicit model).
-  const wanted = opts.forceJudge || (!opts.skipJudge && config.useModelClassifier && (c.ambiguous || c.noEvidence))
+  // Judge-first: the small model classifies every task whose model is not
+  // already decided (override, explicit model), and its tier stands, up or
+  // down, raised only to a keyword safety floor. Each task gets its own call,
+  // so parallel subagents are judged independently. It is a direct
+  // completion, not a turn, so it never re-enters the router. If it fails,
+  // times out or answers out of format, the keyword classification stands
+  // and the log says so: a fallback never looks like a judge verdict.
+  const wanted = opts.forceJudge || (!opts.skipJudge && config.useModelClassifier)
   if (!wanted) return { c }
-  const model = config.models.simple
+  const fallback = (error: string): Classification => ({ ...c, signals: [...c.signals, `judge ${error} → keyword tier ${c.tier}`] })
+  const req = judgeRequest(text, config.models.simple, { subagentType: opts.subagentType })
+  const model = req.model
   const started = Date.now()
   try {
-    const r = await $.model.complete(
-      { model, system: JUDGE_SYSTEM, prompt: judgePrompt(text), maxTokens: 5, timeoutMs: 15000 },
-      opts.signal ? { signal: opts.signal } : undefined,
-    )
+    const r = await $.model.complete(req, opts.signal ? { signal: opts.signal } : undefined)
     const usage = { inputTokens: r.usage.input_tokens, outputTokens: r.usage.output_tokens, latencyMs: Date.now() - started }
-    if (!r.isAnswered) return { c, judge: { model, error: `no answer (${r.reason})`, ...usage } }
-    const label = parseJudge(r.text)
-    if (!label) return { c, judge: { model, error: 'unreadable answer', ...usage } }
-    const tier = maxTier(c.baseTier, label)
-    return {
-      c: { ...c, tier, signals: [...c.signals, `judge: ${label} → ${tier}`] },
-      judge: { model, label, ...usage },
+    if (!r.isAnswered) {
+      const error = judgeError(r.reason, !!opts.signal?.aborted, req.timeoutMs)
+      return { c: fallback(error), judge: { model, error, fallback: true, ...usage } }
     }
+    const verdict = parseJudge(r.text)
+    if (!verdict) return { c: fallback('malformed reply'), judge: { model, error: 'malformed reply', fallback: true, ...usage } }
+    const floor = safetyFloor(text)
+    const judged = applyJudge(c, verdict.tier, floor, verdict.reason)
+    const raised = judged.tier !== verdict.tier ? `${floor.tier} (${floor.rules.join(', ')})` : undefined
+    return { c: judged, judge: { model, label: verdict.tier, why: verdict.reason, ...(raised ? { floor: raised } : {}), ...usage } }
   } catch (err) {
-    return { c, judge: { model, error: `failed: ${String(err).slice(0, 80)}`, latencyMs: Date.now() - started } }
+    const error = `failed: ${String(err).slice(0, 80)}`
+    return { c: fallback(error), judge: { model, error, fallback: true, latencyMs: Date.now() - started } }
   }
 }
 
@@ -162,7 +166,7 @@ export const register: Register = (on, options) => {
         }
         await update($, sessionState, s => ({ ...s, override: cmd.model }))
         return {
-          text: `Model override: ${cmd.model} for subagents${config.routeMainLoop ? ' and main-session requests' : ' (main-session routing is off in config)'}. It replaces automatic routing, including a model an Agent call names. /route auto to undo.`,
+          text: `Model override: ${cmd.model} for subagents of the routed agent types (${config.routeAgentTypes.join(', ') || 'none'})${config.routeMainLoop ? ' and main-session requests' : ' (main-session routing is off in config)'}. It replaces automatic routing, including a model an Agent call names. /route auto to undo.`,
         }
       }
       case 'auto':
@@ -208,8 +212,10 @@ export const register: Register = (on, options) => {
             `Automatic model router: ${!config.enabled ? 'DISABLED in config' : s.paused ? 'PAUSED (/route on)' : 'active'}`,
             `Mode: ${s.override ? `manual override → ${s.override}` : 'automatic'}`,
             `Scope: subagents ${config.routeSubagents ? 'on' : 'off'}, main session ${config.routeMainLoop ? 'on (per request)' : 'off'}`,
+            `Agent types routed: ${config.routeAgentTypes.length ? config.routeAgentTypes.join(', ') : 'none'} (others, teammates and workflow agents keep their own or the parent's model)`,
+            `Parent cap: ${config.tierOrderConsistent ? 'on (no subagent above its parent without evidence)' : 'off (tier models out of order)'}`,
             `Tiers: simple → ${m.simple}, moderate → ${m.moderate}, complex → ${m.complex}; fallback ${config.defaultModel} (${config.fallback})`,
-            `Thresholds: moderate ≥ ${config.thresholds.moderate}, complex ≥ ${config.thresholds.complex}; small-model judge ${config.useModelClassifier ? 'on' : 'off'}; logging ${config.logLevel}`,
+            `Thresholds: moderate ≥ ${config.thresholds.moderate}, complex ≥ ${config.thresholds.complex}; judge ${config.useModelClassifier ? 'on (judge-first: every routed task, keyword floors, keyword fallback)' : 'off (keywords only)'}; logging ${config.logLevel}`,
             `Allowlist (availableModels): ${runtime.allowlist ? runtime.allowlist.join(', ') : 'none set'}`,
             ...(warnings.length ? ['Config issues:', ...warnings.map(w => `  - ${w}`)] : []),
           ].join('\n'),
@@ -219,18 +225,29 @@ export const register: Register = (on, options) => {
   })
 
   on('agent.spawn', async ($, e, next) => {
-    // Forks always inherit; a resumed run keeps its model.
-    if (!config.enabled || !config.routeSubagents || e.resume || e.subagentType === 'fork') return next(e)
+    if (!config.enabled || !config.routeSubagents) return next(e)
+    // Resumed runs, forks, teammates, workflow agents and agent types outside
+    // routeAgentTypes keep the model their definition or parent gives them:
+    // the spawn goes on untouched (`model` stays as the call left it).
+    if (spawnSkipReason(e, config.routeAgentTypes)) return next(e)
     const s = await read($, sessionState)
     if (s.paused) return next(e)
 
     const { c, judge } = await classifyTask($, config, `${e.description}\n${e.prompt}`, {
       skipJudge: !!s.override || !!e.model,
       signal: next.signal,
+      subagentType: e.subagentType || 'general-purpose',
     })
     // Interrupted while classifying: hand the spawn back untouched, no log.
     if (next.signal.aborted) return next(e)
-    const d = route({ classification: c, config, override: s.override, requestedModel: e.model, allowlist: runtime.allowlist })
+    const d = route({
+      classification: c,
+      config,
+      override: s.override,
+      requestedModel: e.model,
+      parentModel: e.parentModel,
+      allowlist: runtime.allowlist,
+    })
     announce($, config, 'subagent', d)
 
     let reason = d.reason

@@ -8,8 +8,19 @@ export type FallbackMode = 'default' | 'passthrough'
 export interface RouterConfig {
   enabled: boolean
   routeSubagents: boolean
+  /**
+   * Agent types (`agent.spawn`'s `subagentType`) whose model the router may
+   * choose; `*` means every eligible type. Types outside it keep the model
+   * their definition or the parent gives them.
+   */
+  routeAgentTypes: readonly string[]
   routeMainLoop: boolean
   models: Record<Tier, string>
+  /**
+   * Whether the tier models rise in capability (simple ≤ moderate ≤ complex).
+   * The parent-model cap relies on that order and is skipped when it fails.
+   */
+  tierOrderConsistent: boolean
   defaultModel: string
   thresholds: { moderate: number; complex: number }
   useModelClassifier: boolean
@@ -20,8 +31,10 @@ export interface RouterConfig {
 export const DEFAULT_CONFIG: RouterConfig = {
   enabled: true,
   routeSubagents: true,
+  routeAgentTypes: ['general-purpose'],
   routeMainLoop: false,
   models: { simple: 'haiku', moderate: 'sonnet', complex: 'opus' },
+  tierOrderConsistent: true,
   defaultModel: 'sonnet',
   thresholds: { moderate: 1, complex: 4 },
   useModelClassifier: true,
@@ -112,6 +125,45 @@ function model(v: unknown, d: string, key: string, w: string[]): string {
   return d
 }
 
+// An agent type as `subagentType` spells it (`general-purpose`, `Explore`,
+// `plugin:agent`), or `*`.
+const AGENT_TYPE = /^(\*|[A-Za-z0-9][\w.:-]{0,127})$/
+
+function agentTypes(v: unknown, d: readonly string[], key: string, w: string[]): readonly string[] {
+  if (v === undefined) return d
+  // A list, or one comma-separated string (as a hand-edited setting may hold it).
+  const raw = Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : undefined
+  if (!raw) {
+    w.push(`${key}: expected a list of agent types, using ${d.join(', ')}`)
+    return d
+  }
+  const list: string[] = []
+  for (const x of raw) {
+    const s = typeof x === 'string' ? x.trim() : ''
+    if (s === '' && typeof x === 'string') continue
+    if (AGENT_TYPE.test(s)) {
+      if (!list.includes(s)) list.push(s)
+    } else {
+      w.push(`${key}: "${String(x).slice(0, 40)}" is not an agent type name; ignored`)
+    }
+  }
+  return list
+}
+
+/**
+ * Whether the tier models rise in capability. Unknown ids (no family name)
+ * can't be compared and don't count against the order.
+ */
+export function tierOrderConsistent(models: Record<Tier, string>): boolean {
+  const ranks = [models.simple, models.moderate, models.complex].map(modelRank)
+  for (let i = 1; i < ranks.length; i++) {
+    const a = ranks[i - 1]
+    const b = ranks[i]
+    if (a !== undefined && b !== undefined && a > b) return false
+  }
+  return true
+}
+
 /** Builds a validated config from the plugin's userConfig options. Never throws. */
 export function parseConfig(options: Readonly<Record<string, unknown>> = {}): ParsedConfig {
   const w: string[] = []
@@ -125,15 +177,22 @@ export function parseConfig(options: Readonly<Record<string, unknown>> = {}): Pa
     thresholds.moderate = d.thresholds.moderate
     thresholds.complex = d.thresholds.complex
   }
+  const models = {
+    simple: model(options.simpleModel, d.models.simple, 'simpleModel', w),
+    moderate: model(options.moderateModel, d.models.moderate, 'moderateModel', w),
+    complex: model(options.complexModel, d.models.complex, 'complexModel', w),
+  }
+  const ordered = tierOrderConsistent(models)
+  if (!ordered) {
+    w.push('simpleModel / moderateModel / complexModel are not in rising capability order; the parent-model cap is off')
+  }
   const config: RouterConfig = {
     enabled: bool(options.enabled, d.enabled, 'enabled', w),
     routeSubagents: bool(options.routeSubagents, d.routeSubagents, 'routeSubagents', w),
+    routeAgentTypes: agentTypes(options.routeAgentTypes, d.routeAgentTypes, 'routeAgentTypes', w),
     routeMainLoop: bool(options.routeMainLoop, d.routeMainLoop, 'routeMainLoop', w),
-    models: {
-      simple: model(options.simpleModel, d.models.simple, 'simpleModel', w),
-      moderate: model(options.moderateModel, d.models.moderate, 'moderateModel', w),
-      complex: model(options.complexModel, d.models.complex, 'complexModel', w),
-    },
+    models,
+    tierOrderConsistent: ordered,
     defaultModel: model(options.defaultModel, d.defaultModel, 'defaultModel', w),
     thresholds,
     useModelClassifier: bool(options.useModelClassifier, d.useModelClassifier, 'useModelClassifier', w),

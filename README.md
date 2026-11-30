@@ -10,7 +10,13 @@ A Claude Code mod (function-hooks plugin) that sends each task to the cheapest C
 
 It routes **subagents** by default. It can also route **main-session requests**, which is opt-in. When unsure it picks the higher tier, and it never downgrades a complex task.
 
-> **Measured limits.** The keyword classifier alone missed most plain-language complex tasks in testing (50% exact on held-out prompts), so the small-model judge (`useModelClassifier`) is on by default (67% with it). Because tier models are absolute, in a **Haiku** session the router can send tasks *up* to Sonnet and cost more. See [TESTING_REPORT.md](TESTING_REPORT.md).
+> **Measured (Phase 2, [PHASE2_REPORT.md](PHASE2_REPORT.md)).** Judge-first classification was measured on a 168-task held-out set, written by separate model authors and labeled by two blind reviewers (κ 0.89).
+> - **Accuracy:** 84% exact, against 53% for the previous keyword+judge hybrid.
+> - **Simple recall:** 79%. No complex task went to simple.
+> - **Estimated spend:** 93% of running every subagent on Sonnet. The previous hybrid was 118%.
+> - **The judge:** about $0.0001 and 1.6 s (median) per routed task.
+>
+> **Limits.** The task set is synthetic. Whether the cheaper models then *complete* the tasks wasn't measured: check `/route history` in real use.
 
 Built and verified against Claude Code **2.1.317 / 2.1.318**. The Mods API is early access and may change between releases.
 
@@ -158,17 +164,22 @@ Every option appears as a row in the config menu. It can also be set in `~/.clau
 |---|---|---|
 | `enabled` | `true` | Master switch |
 | `routeSubagents` | `true` | Choose the model for subagents started without an explicit model |
+| `routeAgentTypes` | `["general-purpose"]` | Agent types (`subagent_type`) the router may route. Other types keep the model their definition pins, or the parent's. `"*"` routes every type; see the limitation below. Teammates, workflow agents, forks and resumed agents are never routed |
 | `routeMainLoop` | `false` | Choose the model for each main-session request (see cost note below) |
 | `simpleModel` / `moderateModel` / `complexModel` | `haiku` / `sonnet` / `opus` | Alias or full model id per tier |
 | `defaultModel` | `sonnet` | Fallback when a tier's model is invalid or not allowed |
 | `moderateThreshold` / `complexThreshold` | `1` / `4` | Classifier score thresholds (complex must be above moderate) |
-| `useModelClassifier` | `true` | When the keyword score is ambiguous **or has no evidence at all**, ask the simple-tier model (one ~280-token call, ~1.5 s) for a label. It can raise the tier, never lower it below the heuristic's base tier. Measured on held-out prompts: see [TESTING_REPORT.md](TESTING_REPORT.md). |
+| `useModelClassifier` | `true` | **Judge-first.** The simple-tier model classifies every routed task: one call of about 700 input and 50 output tokens, about 1.7 s median, `effort: low`, 5 s timeout. Its tier stands, up or down, above the keyword safety floors. On failure, timeout or a malformed reply, the keyword classifier decides. `false`: keywords only. Measured in [PHASE2_REPORT.md](PHASE2_REPORT.md). |
 | `logLevel` | `info` | `off`: nothing. `info`: status line and history. `debug`: also a toast per decision. |
 | `fallback` | `default` | `default`: use `defaultModel`. `passthrough`: leave the engine's own choice. |
 
 Every value is validated. A bad value is replaced by its default and reported in `/route status`. Model names must look like a model name; anything else, such as shell syntax, is rejected. If your settings define an `availableModels` allowlist, the router uses only models on it.
 
 Model identifiers are **aliases by default** (`haiku`, `sonnet`, `opus`). The engine resolves each alias to the current model id, so nothing goes stale.
+
+The three tier models should rise in capability (`simpleModel` ≤ `moderateModel` ≤ `complexModel`). If they don't, `/route status` warns and the parent-model cap (below) is switched off, because it relies on that order.
+
+> **Agent types and pinned models.** Claude Code does not tell plugins whether an agent's definition pins a model (an agent file with `model: opus`, for example). A model the router sets always wins over the definition's. So the router routes only the types in `routeAgentTypes`. The built-in `general-purpose` agent does not pin a model, and an Agent call with no `subagent_type` uses it. Add a type only if its definition does not pin a model. With `"*"`, a pinned definition **is** overridden.
 
 > **Cost note on `routeMainLoop`.** Switching models partway through a conversation means the new model re-reads the whole context without the prompt cache. On long conversations, frequent switches can cost more than they save. That's why main-session routing is off by default. The router keeps one model per turn, never switching inside a turn.
 
@@ -177,24 +188,35 @@ Model identifiers are **aliases by default** (`haiku`, `sonnet`, `opus`). The en
 ## How it works
 
 ```
-                     ┌──────────────┐   tier    ┌──────────┐  model / passthrough
- task text ────────▶ │ classifier   │ ────────▶ │ router   │ ─────────────────────▶ hook rewrites `model`
-                     │ (local score)│           │ (rules)  │
-                     └──────────────┘           └──────────┘
-                            ▲ optional: ambiguous / no evidence ▲ config · override · allowlist
-                            └ $.model.complete (simple model)   │
+                     ┌────────────────────┐  tier  ┌──────────┐  model / passthrough
+ task text ────────▶ │ judge (Haiku, JSON)│ ─────▶ │ router   │ ─────────────────────▶ hook rewrites `model`
+                     │ ≥ keyword floor    │        │ (rules)  │
+                     └────────────────────┘        └──────────┘
+                      on failure / timeout /           ▲ config · override · allowlist · parent
+                      malformed: keyword classifier    │
 ```
 
 | Module | File | Role |
 |---|---|---|
-| classifier | [src/classifier.ts](src/classifier.ts) | Weighted, deterministic score. No model call. |
+| judge | [src/llm.ts](src/llm.ts) | The judge's prompt, request settings and strict JSON parsing |
+| classifier | [src/classifier.ts](src/classifier.ts) | Keyword safety floors, judge + floor combination, and the deterministic keyword classifier used as the fallback |
 | router | [src/router.ts](src/router.ts) | Tier → model, overrides, fallbacks, no-downgrade rules |
 | config | [src/config.ts](src/config.ts) | Defaults, validation, model-name and allowlist checks |
 | override | [src/override.ts](src/override.ts) | `/route` argument parsing |
 | logger | [src/logger.ts](src/logger.ts) | Redaction and history format |
 | hooks | [hooks/register.ts](hooks/register.ts) | Engine wiring only |
 
-**What the classifier looks at.** It combines several kinds of signal, so no single keyword decides:
+**Judge-first classification (default, `useModelClassifier: true`).** Every routed task whose model isn't already decided goes to the simple-tier model (Haiku) once. Tasks are skipped when a `/route` override or an explicit Agent `model` already decides. The judge sees the task text as quoted data, plus the agent type. It is told to classify the *work*, not the wording:
+- Length doesn't decide, and neither do alarming words inside a mechanical edit.
+- Read-only analysis can still be moderate or complex.
+- An explicit request for a model is followed.
+
+It answers strict JSON, `{"tier": "...", "reason": "..."}`. The request uses `effort: "low"`, at most 80 output tokens and a 5-second timeout.
+- **Its tier stands, up or down.** A task with no simple-task keywords can still be simple.
+- **Safety floors.** A few high-precision phrases can raise the judge's tier, never lower it. They are security flaws (injection, XSS/CSRF/SSRF, auth bypass, privilege escalation, path traversal, vulnerabilities, security review), races and deadlocks, data loss or corruption and double charges, and exactly-once, split-brain or distributed locks. These set a complex floor. Broad words such as "auth", "parallel" or "database" are not floors; the judge reads them in context. A floor word inside a cosmetic edit (a typo in the deadlock docs) doesn't bind.
+- **Fallback.** If the judge times out, fails, or answers out of format, the keyword classifier below decides. History marks it `FALLBACK to keywords: <why>`, so a fallback never looks like a judge verdict.
+
+**What the keyword classifier looks at** (fallback, or the only classifier with `useModelClassifier: false`). It combines several kinds of signal, so no single keyword decides:
 - **risk areas:** security, concurrency, data/migrations
 - **reasoning demand:** architecture, algorithms
 - **uncertainty:** intermittent, "why does…", investigate
@@ -209,12 +231,30 @@ On top of the score, guard rules apply:
 - A score within a point under the complex threshold, with some complex evidence, is raised to complex.
 - A cosmetic edit (typo, wording, comments, docs) halves risk words, so "fix the typo in the auth error message" stays simple.
 
+**Which subagents are routed.** Only a spawn whose agent type is in `routeAgentTypes` (a spawn with no type counts as `general-purpose`), and never a resumed agent, a fork (the engine's `fork` flag), a teammate (`isTeammate`) or a workflow agent (`workflow`). Every other spawn goes on untouched and is not classified, so it costs no judge call.
+
 **Routing rules, in order:**
 1. Disabled or paused → unchanged.
-2. Manual override (`/route <model>`) → that model, if valid and allowed.
+2. Manual override (`/route <model>`) → that model, if valid and allowed (for routed agent types). Authoritative under any parent model: never capped or raised.
 3. The caller named a model explicitly (the Agent tool's `model`) → kept.
 4. Tier model. If it's invalid or not allowed, use `defaultModel`. If that also fails, leave the request unchanged.
-5. A complex task is never moved below the complex-tier model, or below the model already in use.
+5. A complex task is never moved below the complex-tier model, below the model already in use, or below a subagent's parent model.
+6. **Parent cap (subagents).** A subagent goes above its parent's model only as far as *positive evidence* supports. Positive evidence is the classifier's rule hits, or the judge's label. The two safety defaults don't count: "no evidence → moderate" and the half-point raise to moderate.
+   - With no evidence, the subagent stays on its parent's model. "No evidence" means the judge gave no verdict (it timed out, failed or answered out of format) *and* no keyword signal matched. In a Haiku session, "Reply with OK" then stays on Haiku instead of moving up to Sonnet. When the judge answers, its verdict is the evidence: "simple" sends the task to Haiku under any parent.
+   - With moderate evidence, it can go up to the moderate tier's model.
+   - With complex evidence, Opus.
+
+   The cap never applies to overrides or explicit models. It is skipped when the parent's model family is unknown, or the tier models are out of order.
+
+**Cost policy.** The router's purpose is to cut API cost. It does that by running each routed subagent on the cheapest tier its task supports. The parent's model is not a floor: an Opus session still sends simple work to Haiku and moderate work to Sonnet. Only genuinely complex work stays on Opus, and rule 5 makes sure it is never moved below Opus or below the parent's model. Default tiers, routed `general-purpose` subagent:
+
+| Parent model | Simple task | Moderate task | Complex task | No positive evidence (no judge verdict, no keyword signal) |
+|---|---|---|---|---|
+| Haiku | Haiku | Sonnet | Opus | stays Haiku (rule 6) |
+| Sonnet | Haiku | Sonnet | Opus | Sonnet |
+| Opus | Haiku | Sonnet | Opus | Sonnet |
+
+A `/route haiku`, `/route sonnet` or `/route opus` override replaces every cell. A model the Agent call names explicitly is kept, and agent types the router doesn't route keep their definition's or parent's model.
 
 **Fail-open.** If any routing hook throws, the request continues exactly as Claude Code would have run it.
 
@@ -235,6 +275,10 @@ Checked against the 2.1.317 type declarations and confirmed where noted.
 | Choose the model for subagents | ✅ Supported, **confirmed in a real run** | `agent.spawn`, rewrite `model` |
 | Choose the model for main-session requests | ✅ Supported, opt-in, **confirmed in a real run** | `turn.start` (decide) + `turn.step` (rewrite `model` per request) |
 | Respect an explicit model in an Agent call | ✅ | `agent.spawn` passes `model` through when set |
+| Respect a model pinned in an agent definition | ✅ for types outside `routeAgentTypes` (the default lists only `general-purpose`) | Those spawns go on with `model` unset, so the engine applies the definition's model, then the parent's |
+| Detect whether an agent definition pins a model | ❌ No API | `agent.spawn` carries only the Agent call's `model`; `agent.offer` and `agent.list` carry no model |
+| Keep subagents at or below the parent model without evidence | ✅ | `agent.spawn`'s `parentModel` (checked in the 2.1.318 types) |
+| Route teammates and workflow agents | ❌ by design | `isTeammate` / `workflow` spawns are left alone |
 | Manual override, pause | ✅ | `/route` via `$.command.register` + `command.run`; state in `$.state` |
 | Settings in the config menu | ✅ | `userConfig` in `plugin.json` |
 | History across sessions, outcome and tokens | ✅ | `$.store`; `turn.complete` reports end reason, answering model and tokens |
@@ -269,10 +313,13 @@ npx tsc -p .
 
 `npx tsc -p .` needs `.claude-plugin/types/`, which the engine writes the first time it loads the mod from this folder.
 
-**Simulated (automated, 82 tests).** The engine beneath the plugin is stubbed; no model is called.
+**Simulated (automated, 169 tests).** The engine beneath the plugin is stubbed; no model is called.
 - `tests/unit.test.ts`: classifier, config validation, router, `/route` parsing, redaction, history format.
+- `tests/p0.test.ts`: which agent types are routed (default, allowlisted, `"*"`, teammates, workflow agents, forks, definitions pinned to Opus or Haiku, overrides) and the parent-model cap (Haiku, Sonnet and Opus parents with and without evidence, explicit models and overrides not capped, downgrade protection, out-of-order tiers), and the cost policy: every parent model (Haiku, Sonnet, Opus) × every task level (simple, moderate, complex), no-evidence tasks, no downgrade of complex work when Opus is unavailable, `/route haiku|sonnet|opus` authoritative under every parent, explicit Agent models and excluded spawns left alone. The stub engine resolves a spawn's model the way Claude Code documents it: the hook's model, else the definition's, else the parent's.
 - `tests/integration.test.ts`: the real hooks module under Claude Code's own test host: subagent routing per tier, explicit model and forks left alone, override, off/on, history, opt-in main-session routing, invalid config, disabled config.
 - `tests/regression.test.ts`: one test per bug found in QA, the tuning corpus (`tests/corpus.ts`), and the Phase 1 held-out set (`tests/holdout.ts`).
+- `tests/judge-first.test.ts`: Phase 2 judge-first behaviour through the real hooks: the judge places tasks in all three tiers and can lower or raise the keyword tier; safety floors (and their cosmetic-edit exception); explicit models, overrides and unrouted types skip the judge; timeout, failure, malformed and unknown-tier replies fall back to keywords and are logged as a fallback; the request settings; the parent policy; parallel and concurrent spawns judged independently.
+- `audit/phase2/`: the Phase 2 benchmark (dataset, blind labels, judge-variant runner, evaluator, raw results). Real model calls; see [PHASE2_REPORT.md](PHASE2_REPORT.md).
 
 `tests/holdout2.ts` is a second held-out set. It is used only for measurement and must never be tuned on.
 
