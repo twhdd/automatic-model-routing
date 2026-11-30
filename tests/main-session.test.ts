@@ -140,6 +140,11 @@ describe('main decision', () => {
   })
   test('override wins and skips everything', () =>
     expect(planMain(facts({ text: 'no, wrong', override: 'sonnet' }))).toMatchObject({ judge: false, outcome: { skipped: 'override', decision: { model: 'sonnet' } } }))
+  test('a pushback while breakage is pending escalates instead of retrying the model that broke', () => {
+    const o = planMain(facts({ text: "that didn't work", previousTier: 'simple', previousModel: 'claude-haiku-5-5', breakagePending: true }))
+    expect(o).toMatchObject({ judge: false, outcome: { escalation: 'pushback', decision: { model: 'sonnet' } } })
+    expect(o).not.toMatchObject({ outcome: { retry: true } })
+  })
   test('follow-up inherits the previous tier without the judge', () =>
     expect(planMain(facts({ text: 'yes, do it', previousTier: 'complex', previousModel: 'claude-opus-5-5' })))
       .toMatchObject({ judge: false, outcome: { skipped: 'follow-up', tier: 'complex', followUp: true, decision: { model: 'opus' } } }))
@@ -189,6 +194,9 @@ describe('main decision: after the judge', () => {
     expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', true)).toMatchObject({ escalation: 'pushback', retry: true, decision: { model: 'haiku' } })
     expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5', previousPushback: true }), 'simple', true)).toMatchObject({ escalation: 'pushback', decision: { model: 'sonnet' } })
     expect(afterJudge(facts({ previousModel: 'claude-opus-5-5' }), 'simple', true).escalation).toBeUndefined()
+    // pending breakage means the previous model just broke: escalate, don't retry it
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5', breakagePending: true }), 'simple', true)).toMatchObject({ escalation: 'pushback', decision: { model: 'sonnet' } })
+    expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5', breakagePending: true }), 'simple', true).retry).toBeUndefined()
     expect(afterJudge(facts({ previousModel: 'claude-haiku-5-5' }), 'moderate', false)).toMatchObject({ tier: 'moderate', decision: { model: 'sonnet' } })
   })
 })

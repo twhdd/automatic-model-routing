@@ -569,7 +569,8 @@ export const register: Register = (on, options) => {
         }))
         if (main.turnText !== undefined) main.lastText = main.turnText
         if (main.turnTier !== undefined) main.lastTier = main.turnTier
-        main.lastPushback = main.turnPushback
+        // Only a turn that evaluated a message decides the streak; a continuation keeps it.
+        if (main.turnText !== undefined) main.lastPushback = main.turnPushback
         main.lastModel = e.usage?.model ?? main.turnEscalated.get(e.turnId) ?? main.turnModel ?? main.lastModel
         // A break the escalated model never got to answer carries to the next turn.
         main.breakagePending = main.brokeUnanswered

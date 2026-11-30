@@ -140,6 +140,16 @@ test('a clean turn between pushbacks resets the retry', { options: ON }, async (
   expect(eng.steps).toEqual(['sonnet', 'sonnet', 'sonnet', 'sonnet'])
 })
 
+test('a continuation turn between pushbacks does not reset the retry', { options: ON }, async ($, on) => {
+  const eng = engine(on)
+  await $.session.start(START)
+  await turn($, eng, 't1', 'Rename the helper to parseDate')
+  await turn($, eng, 't2', "that didn't work")
+  await turn($, eng, 't3', '')
+  await turn($, eng, 't4', 'still wrong, try again')
+  expect(eng.steps[3]).toBe('sonnet')
+})
+
 test('the judge sees the previous message: none on the first turn, the last message after', { options: ON }, async ($, on) => {
   const eng = engine(on, byText({ 'event bus': { tier: 'complex' }, 'keep ordering': { tier: 'complex' } }))
   await $.session.start(START)

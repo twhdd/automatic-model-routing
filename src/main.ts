@@ -110,7 +110,13 @@ export function pushbackMain(f: MainFacts): MainOutcome {
 
 /** The judge ran: a judge-reported pushback is handled like a word-matched one. */
 export function afterJudge(f: MainFacts, tier: Tier, pushback: boolean): MainOutcome {
-  return pushback && canEscalate(f) ? pushbackMain(f) : resolveMain(f, tier)
+  if (!pushback || !canEscalate(f)) return resolveMain(f, tier)
+  return retryable(f) ? pushbackMain(f) : escalateMain(f, 'pushback')
+}
+
+/** A same-tier retry is only for a plain pushback: if tools also broke, the previous model failed and goes up. */
+function retryable(f: MainFacts): boolean {
+  return !f.breakagePending
 }
 
 export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } | { judge: true } {
@@ -133,7 +139,8 @@ export function planMain(f: MainFacts): { judge: false; outcome: MainOutcome } |
   // 3. Pushback (same-tier retry, then up) or pending breakage (up), when the
   //    previous turn ran below the complex model.
   if (miss) {
-    return { judge: false, outcome: pushback ? pushbackMain(f) : escalateMain(f, 'breakage') }
+    const outcome = pushback && retryable(f) ? pushbackMain(f) : escalateMain(f, pushback ? 'pushback' : 'breakage')
+    return { judge: false, outcome }
   }
 
   // 4. A follow-up inherits the previous turn's tier.

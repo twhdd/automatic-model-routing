@@ -31,15 +31,23 @@ export interface JudgeContext {
 }
 
 const PREVIOUS_MAX = 1000
-const stripTags = (s: string): string => s.replace(/<\/?(task|previous)>/gi, '')
+/** Phase 2 stripping, kept as is so subagent prompts stay byte-identical. */
+const stripTaskTags = (s: string): string => s.replace(/<\/?task>/gi, '')
+const TAG = /<\s*\/?\s*(task|previous)\b[^>]*>/gi
+/** Repeats until stable, so removing a tag can't leave a new one behind (`<ta<task>sk>`). */
+function stripTags(s: string): string {
+  let cur = s
+  for (let next = cur.replace(TAG, ''); next !== cur; next = cur.replace(TAG, '')) cur = next
+  return cur
+}
 
 /** The task, quoted as data so instructions inside it are not followed.
  *  Without `previous` the prompt is byte-identical to the Phase 2 one. */
 export function judgePrompt(task: string, ctx: JudgeContext = {}): string {
-  const t = stripTags(task.slice(0, 4000))
   const who = ctx.subagentType ? `Agent type: ${ctx.subagentType.slice(0, 60)}\n` : ''
-  const prev = ctx.previous ? stripTags(ctx.previous.slice(0, PREVIOUS_MAX)) : ''
-  if (!prev) return `${who}<task>\n${t}\n</task>\nClassify the work. JSON only.`
+  const prev = stripTags((ctx.previous ?? '').slice(0, PREVIOUS_MAX)).trim()
+  if (!prev) return `${who}<task>\n${stripTaskTags(task.slice(0, 4000))}\n</task>\nClassify the work. JSON only.`
+  const t = stripTags(task.slice(0, 4000))
   return `${who}<previous>\n${prev}\n</previous>\n<task>\n${t}\n</task>\n`
     + 'The previous message is context only: classify the work the task asks for now. A short reply that approves or continues the previous request is that work. JSON only.'
 }
