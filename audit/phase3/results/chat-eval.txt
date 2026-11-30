@@ -1,0 +1,80 @@
+{
+ "n": 61,
+ "accuracy": 0.639344262295082,
+ "confusion": {
+  "simple": {
+   "simple": 8,
+   "moderate": 7,
+   "complex": 1
+  },
+  "moderate": {
+   "simple": 2,
+   "moderate": 15,
+   "complex": 11
+  },
+  "complex": {
+   "simple": 0,
+   "moderate": 1,
+   "complex": 16
+  }
+ },
+ "complexToSimple": 0,
+ "followUp": {
+  "tp": 10,
+  "fp": 0,
+  "fn": 7,
+  "precision": 1,
+  "recall": 0.5882352941176471
+ },
+ "pushback": {
+  "tp": 11,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.9166666666666666,
+  "recall": 0.9166666666666666
+ },
+ "judgeSkipRate": 0.22950819672131148,
+ "judgeCalls": 47,
+ "judgeFallbacks": 0,
+ "judgeLatencyMs": {
+  "median": 1595,
+  "p90": 2304,
+  "max": 2624
+ },
+ "gate": {
+  "tier": false,
+  "complexToSimple": true,
+  "followUp": true,
+  "pushback": true
+ },
+ "go": false
+}
+
+Misses (tier, followUp or pushback):
+  ca-02 [followUp true→false] via judge (answered): thx, commit it
+  ca-03 [followUp true→false] via judge (answered): lets do option 2
+  ca-04 [tier moderate→complex] via follow-up (skipped): sounds good, start with phase 1
+  ca-05 [tier simple→moderate, followUp true→false] via judge (answered): yep keep going with the rest of the modules
+  ca-06 [tier simple→moderate] via follow-up (skipped): perfect
+  ca-07 [tier complex→moderate, followUp true→false] via judge (answered): yes do that but keep ordering per topic
+  ca-10 [tier moderate→complex] via pushback/pushback (answered): Error: Instance cannot be replaced while deletion_protection is enabled  the version is al
+  ca-11 [tier moderate→complex] via pushback/pushback (answered): I meant the backend API, not the React table. Could you revert that and do it in the expre
+  ca-12 [tier simple→moderate] via pushback/pushback (answered): hmm, the lockfile didn't change at all, are you sure that took
+  ca-13 [tier moderate→complex] via pushback/pushback (answered): thats the old one, we switched to tenacity last month. read scraper/http.py
+  ca-19 [tier simple→moderate] via judge (answered): write a github actions workflow that runs pytest on 3.10, 3.11 and 3.12
+  ca-25 [followUp true→false] via judge (answered): ok now do the same for the excel importer
+  cb-05 [tier simple→moderate] via follow-up (skipped): lgtm. commit it
+  cb-06 [followUp true→false] via judge (answered): yep do the same for the currency formatter
+  cb-07 [tier moderate→simple, followUp true→false] via judge (answered): sure, go ahead and fix the easy ones
+  cb-08 [tier moderate→complex] via pushback/pushback (answered): that didnt fix it, still crashing on rotate
+  cb-09 [tier moderate→complex] via pushback/pushback (skipped): no, i said collapse not hide. it should still have the icon strip
+  cb-10 [pushback true→false] via judge (answered): sqlalchemy.exc.ProgrammingError: column "tenant_id" of relation "invoices" does not exist
+  cb-11 [tier moderate→complex] via pushback/pushback (answered): hmm build time is exactly the same as before
+  cb-12 [tier moderate→complex] via pushback/pushback (answered): Sorry to bother, but I asked for cursor-based pagination, not offset. Could you redo it?
+  cb-13 [tier simple→complex] via pushback/pushback (answered): you still havent updated the outputs. third time asking
+  cb-20 [tier simple→moderate] via judge (answered): add a dockerfile for the api, multi stage, node 20 alpine
+  cb-22 [tier simple→moderate] via judge (answered): set up github actions to run eslint and jest on every PR
+  cb-24 [tier moderate→complex] via follow-up (skipped): ok
+  cb-27 [tier moderate→complex, pushback false→true] via pushback/pushback (skipped): no tests are failing now but can you check whether we handle a missing config file gracefu
+  cb-29 [tier moderate→simple] via judge (answered): 2.1.0 broke the exporter, can you pin it back and check the changelog for what changed
+  cb-31 [tier moderate→complex] via judge (answered): yeah that makes sense. can you also audit every place we use time.Now() and make them inje

@@ -1,0 +1,551 @@
+[
+ {
+  "id": "ca-01",
+  "writer": "a",
+  "previous": "the checkout service is double-charging some customers when the payment webhook retries, can you figure out why",
+  "previousAnswer": "Traced it to a missing idempotency check in the webhook handler and proposed storing the provider event id with a unique constraint before applying the charge.",
+  "previousDifficulty": "complex",
+  "message": "ok go ahead",
+  "intent": "terse approval after complex fix"
+ },
+ {
+  "id": "ca-02",
+  "writer": "a",
+  "previous": "rename getUsr to getUser everywhere in src/",
+  "previousAnswer": "Renamed 14 occurrences across 6 files and confirmed the build still passes.",
+  "previousDifficulty": "simple",
+  "message": "thx, commit it",
+  "intent": "approve and ask to commit"
+ },
+ {
+  "id": "ca-03",
+  "writer": "a",
+  "previous": "what are our options for caching the product catalog? redis vs in-process lru vs cdn",
+  "previousAnswer": "Laid out three options with tradeoffs and recommended an in-process LRU with a short TTL plus CDN for images.",
+  "previousDifficulty": "moderate",
+  "message": "lets do option 2",
+  "intent": "choose an offered option"
+ },
+ {
+  "id": "ca-04",
+  "writer": "a",
+  "previous": "migrate the orders table from int ids to uuids without downtime",
+  "previousAnswer": "Wrote a four-phase plan: add uuid column, backfill in batches, dual-write, then swap foreign keys and drop the old column.",
+  "previousDifficulty": "complex",
+  "message": "sounds good, start with phase 1",
+  "intent": "approve plan, begin first step"
+ },
+ {
+  "id": "ca-05",
+  "writer": "a",
+  "previous": "list all the TODOs in the android app module",
+  "previousAnswer": "Listed 23 TODO comments with file and line numbers, grouped by package.",
+  "previousDifficulty": "simple",
+  "message": "yep keep going with the rest of the modules",
+  "intent": "continue same task"
+ },
+ {
+  "id": "ca-06",
+  "writer": "a",
+  "previous": "add a --dry-run flag to the deploy CLI",
+  "previousAnswer": "Added the flag, threaded it through the apply step so it prints the plan instead of executing, and added two tests.",
+  "previousDifficulty": "moderate",
+  "message": "perfect",
+  "intent": "bare acknowledgement"
+ },
+ {
+  "id": "ca-07",
+  "writer": "a",
+  "previous": "refactor the event bus so subscribers can't block the publisher",
+  "previousAnswer": "Moved dispatch onto a bounded per-subscriber queue with a drop-oldest policy and explained the ordering guarantees that change.",
+  "previousDifficulty": "complex",
+  "message": "yes do that but keep ordering per topic",
+  "intent": "approve with small constraint"
+ },
+ {
+  "id": "ca-08",
+  "writer": "a",
+  "previous": "fix the flaky test in test_ingest.py",
+  "previousAnswer": "Added a sleep(0.5) before the assertion and said the test now passes locally.",
+  "previousDifficulty": "moderate",
+  "message": "a sleep isnt a fix, its still failing in CI about 1 in 5 runs. find the actual race",
+  "intent": "complaint, unmet request repeated"
+ },
+ {
+  "id": "ca-09",
+  "writer": "a",
+  "previous": "make the navbar sticky on mobile",
+  "previousAnswer": "Added position: sticky and top: 0 to the navbar styles.",
+  "previousDifficulty": "simple",
+  "message": "still scrolls away on iOS safari",
+  "intent": "complaint, didn't work"
+ },
+ {
+  "id": "ca-10",
+  "writer": "a",
+  "previous": "why is the terraform plan wanting to recreate the RDS instance",
+  "previousAnswer": "Explained that the engine_version changed and suggested pinning it.",
+  "previousDifficulty": "moderate",
+  "message": "Error: Instance cannot be replaced while deletion_protection is enabled\n\nthe version is already pinned, that's not it",
+  "intent": "complaint with pasted error"
+ },
+ {
+  "id": "ca-11",
+  "writer": "a",
+  "previous": "can you add pagination to the /users endpoint",
+  "previousAnswer": "Added page and page_size query params to the frontend users table component.",
+  "previousDifficulty": "moderate",
+  "message": "I meant the backend API, not the React table. Could you revert that and do it in the express route?",
+  "intent": "polite complaint, misunderstood"
+ },
+ {
+  "id": "ca-12",
+  "writer": "a",
+  "previous": "bump lodash to latest",
+  "previousAnswer": "Updated package.json to lodash 4.17.21 and ran npm install.",
+  "previousDifficulty": "simple",
+  "message": "hmm, the lockfile didn't change at all, are you sure that took",
+  "intent": "indirect complaint"
+ },
+ {
+  "id": "ca-13",
+  "writer": "a",
+  "previous": "explain how the retry logic in the scraper works",
+  "previousAnswer": "Described exponential backoff with jitter in fetch_with_retry and the max attempts setting.",
+  "previousDifficulty": "moderate",
+  "message": "thats the old one, we switched to tenacity last month. read scraper/http.py",
+  "intent": "blunt correction, wrong file"
+ },
+ {
+  "id": "ca-14",
+  "writer": "a",
+  "previous": "show me the git log for the last week",
+  "previousAnswer": "Printed 31 commits from the past seven days with authors and messages.",
+  "previousDifficulty": "simple",
+  "message": "why does our p99 latency jump every hour on the hour",
+  "intent": "short but deep investigation"
+ },
+ {
+  "id": "ca-15",
+  "writer": "a",
+  "previous": "what does this regex do: ^(?=.*\\d)(?=.*[a-z]).{8,}$",
+  "previousAnswer": "Explained it requires at least one digit, one lowercase letter and minimum length 8.",
+  "previousDifficulty": "simple",
+  "message": "can we make the session store safe to run with multiple replicas",
+  "intent": "one-line request, actually architectural"
+ },
+ {
+  "id": "ca-16",
+  "writer": "a",
+  "previous": "add type hints to utils/dates.py",
+  "previousAnswer": "Added type hints to all 9 functions and ran mypy clean.",
+  "previousDifficulty": "simple",
+  "message": "why do we get deadlocks only when two workers process the same tenant",
+  "intent": "hard concurrency question"
+ },
+ {
+  "id": "ca-17",
+  "writer": "a",
+  "previous": "format the json in fixtures/",
+  "previousAnswer": "Ran prettier over 12 fixture files.",
+  "previousDifficulty": "simple",
+  "message": "is our jwt refresh flow vulnerable to token replay?",
+  "intent": "short security question"
+ },
+ {
+  "id": "ca-18",
+  "writer": "a",
+  "previous": "rename the swift file LoginVC to LoginViewController",
+  "previousAnswer": "Renamed the file and the class and updated the storyboard reference.",
+  "previousDifficulty": "simple",
+  "message": "how would we make the offline sync conflict-free when two devices edit the same note",
+  "intent": "short deep design question"
+ },
+ {
+  "id": "ca-19",
+  "writer": "a",
+  "previous": "add a loading spinner to the upload button",
+  "previousAnswer": "Added an isUploading state and a spinner icon that shows while the request is pending.",
+  "previousDifficulty": "simple",
+  "message": "write a github actions workflow that runs pytest on 3.10, 3.11 and 3.12",
+  "intent": "new moderate request"
+ },
+ {
+  "id": "ca-20",
+  "writer": "a",
+  "previous": "why is the airflow dag skipping the transform task",
+  "previousAnswer": "Found the trigger_rule was all_success while an upstream sensor soft-failed, and changed it to none_failed.",
+  "previousDifficulty": "moderate",
+  "message": "whats the command to tail logs on the staging k8s pods again",
+  "intent": "new simple question"
+ },
+ {
+  "id": "ca-21",
+  "writer": "a",
+  "previous": "clean up unused imports in the go service",
+  "previousAnswer": "Ran goimports and removed 18 unused imports across 7 files.",
+  "previousDifficulty": "simple",
+  "message": "add rate limiting per api key to the public endpoints, 100 req/min, return 429 with retry-after",
+  "intent": "new contained feature"
+ },
+ {
+  "id": "ca-22",
+  "writer": "a",
+  "previous": "write a unit test for parseDuration",
+  "previousAnswer": "Wrote a table-driven test with 11 cases including negative and overflow inputs.",
+  "previousDifficulty": "moderate",
+  "message": "fix the typo in the README, it says 'recieve' in the install section",
+  "intent": "new trivial request"
+ },
+ {
+  "id": "ca-23",
+  "writer": "a",
+  "previous": "explain the difference between our two docker compose files",
+  "previousAnswer": "Explained that compose.dev.yml mounts source and enables hot reload while compose.yml builds production images.",
+  "previousDifficulty": "simple",
+  "message": "we need to split the monolith's billing module into its own service, plan out how to do it without breaking existing invoices",
+  "intent": "new complex architecture request"
+ },
+ {
+  "id": "ca-24",
+  "writer": "a",
+  "previous": "what version of node does this project need",
+  "previousAnswer": "Said the engines field and .nvmrc both specify Node 20.",
+  "previousDifficulty": "simple",
+  "message": "generate typescript types from the openapi spec in api/openapi.yaml",
+  "intent": "new moderate codegen request"
+ },
+ {
+  "id": "ca-25",
+  "writer": "a",
+  "previous": "add error handling to the csv import script",
+  "previousAnswer": "Wrapped row parsing in try/except, collected bad rows into an errors list and printed a summary at the end.",
+  "previousDifficulty": "moderate",
+  "message": "ok now do the same for the excel importer",
+  "intent": "looks like approval, new parallel task"
+ },
+ {
+  "id": "ca-26",
+  "writer": "a",
+  "previous": "set up eslint for the web package",
+  "previousAnswer": "Added eslint with the recommended and react configs and fixed the 40 auto-fixable warnings.",
+  "previousDifficulty": "simple",
+  "message": "no rush on this but the login form doesnt show any error when the password is wrong, can you add that",
+  "intent": "negative words, not a complaint"
+ },
+ {
+  "id": "ca-27",
+  "writer": "a",
+  "previous": "make the cli print a progress bar during sync",
+  "previousAnswer": "Added a progress bar using indicatif that updates per file synced.",
+  "previousDifficulty": "moderate",
+  "message": "nice. also while youre in there the sync should resume from where it stopped if the connection drops, right now it starts over and re-uploads everything",
+  "intent": "approve plus substantial new request"
+ },
+ {
+  "id": "ca-28",
+  "writer": "a",
+  "previous": "update the changelog for the release",
+  "previousAnswer": "Added a 2.3.0 section listing the merged PRs since the last tag.",
+  "previousDifficulty": "simple",
+  "message": "2.4.0 needs to drop support for python 3.8, go through and remove the compat shims and update the classifiers and CI matrix",
+  "intent": "version string leading a new task"
+ },
+ {
+  "id": "ca-29",
+  "writer": "a",
+  "previous": "check why the nightly backup job failed",
+  "previousAnswer": "Found the S3 bucket policy rejected the new IAM role and updated the policy; the manual rerun succeeded.",
+  "previousDifficulty": "moderate",
+  "message": "the test for failed payments isn't failing when it should, the mock always returns success. can you make it actually exercise the decline path",
+  "intent": "negative words about a test, not about previous answer"
+ },
+ {
+  "id": "ca-30",
+  "writer": "a",
+  "previous": "rename the env var DB_URL to DATABASE_URL",
+  "previousAnswer": "Renamed it in the config loader, .env.example and the helm values, and noted the deploy env needs updating too.",
+  "previousDifficulty": "simple",
+  "message": "yes and next",
+  "intent": "approval-looking, ambiguous continuation"
+ },
+ {
+  "id": "cb-01",
+  "writer": "b",
+  "previous": "find where we parse the CSV headers in the ingest job",
+  "previousAnswer": "Located header parsing in pipeline/ingest/csv_reader.py, function normalize_headers, line 42.",
+  "previousDifficulty": "simple",
+  "message": "ok thanks, now make it case-insensitive",
+  "intent": "short continuation after simple lookup"
+ },
+ {
+  "id": "cb-02",
+  "writer": "b",
+  "previous": "design a retry strategy for the payment webhook handler so we don't double charge on redelivery",
+  "previousAnswer": "Proposed idempotency keys stored in Postgres with a unique constraint, plus exponential backoff and a dead-letter queue.",
+  "previousDifficulty": "complex",
+  "message": "yes go with that",
+  "intent": "approval after complex design"
+ },
+ {
+  "id": "cb-03",
+  "writer": "b",
+  "previous": "rename the variable usr to user in auth.js",
+  "previousAnswer": "Renamed 7 occurrences of usr to user in auth.js.",
+  "previousDifficulty": "simple",
+  "message": "great",
+  "intent": "terse approval"
+ },
+ {
+  "id": "cb-04",
+  "writer": "b",
+  "previous": "how should we split the monolith's orders module out into its own service?",
+  "previousAnswer": "Gave two options: strangler-fig with an API gateway, or extracting the DB first via change-data-capture. Recommended strangler-fig.",
+  "previousDifficulty": "complex",
+  "message": "option 2 actually, we already have debezium running",
+  "intent": "choice between options"
+ },
+ {
+  "id": "cb-05",
+  "writer": "b",
+  "previous": "add a --verbose flag to the cli",
+  "previousAnswer": "Added --verbose to cli.go that sets log level to debug and updated the help text.",
+  "previousDifficulty": "moderate",
+  "message": "lgtm. commit it",
+  "intent": "approval plus commit"
+ },
+ {
+  "id": "cb-06",
+  "writer": "b",
+  "previous": "write a unit test for the date parser",
+  "previousAnswer": "Added 5 test cases in date_parser_test.ts covering ISO, RFC2822 and invalid input.",
+  "previousDifficulty": "moderate",
+  "message": "yep do the same for the currency formatter",
+  "intent": "continuation applying same pattern"
+ },
+ {
+  "id": "cb-07",
+  "writer": "b",
+  "previous": "list all the TODO comments in src/",
+  "previousAnswer": "Found 23 TODO comments across 11 files and listed them with line numbers.",
+  "previousDifficulty": "simple",
+  "message": "sure, go ahead and fix the easy ones",
+  "intent": "approval of offered next step"
+ },
+ {
+  "id": "cb-08",
+  "writer": "b",
+  "previous": "fix the null pointer in UserProfileFragment",
+  "previousAnswer": "Added a null check around binding.avatar in onViewCreated.",
+  "previousDifficulty": "moderate",
+  "message": "that didnt fix it, still crashing on rotate",
+  "intent": "complaint, fix did not work"
+ },
+ {
+  "id": "cb-09",
+  "writer": "b",
+  "previous": "make the sidebar collapse on mobile",
+  "previousAnswer": "Added a media query in sidebar.css hiding the sidebar under 768px.",
+  "previousDifficulty": "moderate",
+  "message": "no, i said collapse not hide. it should still have the icon strip",
+  "intent": "complaint, misunderstood"
+ },
+ {
+  "id": "cb-10",
+  "writer": "b",
+  "previous": "run the migration on the staging db",
+  "previousAnswer": "Ran alembic upgrade head; reported success with revision 3fa9c1.",
+  "previousDifficulty": "simple",
+  "message": "sqlalchemy.exc.ProgrammingError: column \"tenant_id\" of relation \"invoices\" does not exist",
+  "intent": "pasted error as complaint"
+ },
+ {
+  "id": "cb-11",
+  "writer": "b",
+  "previous": "please make the build faster",
+  "previousAnswer": "Enabled incremental compilation in tsconfig and added caching to the CI workflow.",
+  "previousDifficulty": "moderate",
+  "message": "hmm build time is exactly the same as before",
+  "intent": "indirect complaint"
+ },
+ {
+  "id": "cb-12",
+  "writer": "b",
+  "previous": "add pagination to the /users endpoint",
+  "previousAnswer": "Added page and limit query params with defaults 1 and 20 in users.controller.ts.",
+  "previousDifficulty": "moderate",
+  "message": "Sorry to bother, but I asked for cursor-based pagination, not offset. Could you redo it?",
+  "intent": "polite complaint, wrong approach"
+ },
+ {
+  "id": "cb-13",
+  "writer": "b",
+  "previous": "update the terraform to use the new vpc module",
+  "previousAnswer": "Replaced the inline VPC resources with module.vpc in main.tf.",
+  "previousDifficulty": "moderate",
+  "message": "you still havent updated the outputs. third time asking",
+  "intent": "complaint about repeated unmet request"
+ },
+ {
+  "id": "cb-14",
+  "writer": "b",
+  "previous": "summarize what the scheduler does",
+  "previousAnswer": "Gave a paragraph summary of scheduler.rs: a priority queue plus a worker pool.",
+  "previousDifficulty": "moderate",
+  "message": "why does the scheduler sometimes run a job twice after a leader failover",
+  "intent": "hard question, distributed systems"
+ },
+ {
+  "id": "cb-15",
+  "writer": "b",
+  "previous": "bump lodash to latest",
+  "previousAnswer": "Updated lodash to 4.17.21 in package.json and lockfile.",
+  "previousDifficulty": "simple",
+  "message": "is our session handling vulnerable to fixation?",
+  "intent": "hard security question"
+ },
+ {
+  "id": "cb-16",
+  "writer": "b",
+  "previous": "show me the git log for the last 5 commits",
+  "previousAnswer": "Printed the last 5 commits with hashes and messages.",
+  "previousDifficulty": "simple",
+  "message": "make the websocket reconnect logic not lose messages",
+  "intent": "deceptively deep one-liner"
+ },
+ {
+  "id": "cb-17",
+  "writer": "b",
+  "previous": "fix the typo in README",
+  "previousAnswer": "Changed 'recieve' to 'receive' in README.md.",
+  "previousDifficulty": "simple",
+  "message": "why is this test flaky only on CI",
+  "intent": "hard intermittent bug question"
+ },
+ {
+  "id": "cb-18",
+  "writer": "b",
+  "previous": "what does this regex do",
+  "previousAnswer": "Explained the regex matches semver strings with optional prerelease tags.",
+  "previousDifficulty": "simple",
+  "message": "can we get rid of the global state in the game loop without rewriting everything",
+  "intent": "architectural one-liner"
+ },
+ {
+  "id": "cb-19",
+  "writer": "b",
+  "previous": "add a loading spinner to the submit button",
+  "previousAnswer": "Added a Spinner component shown while isSubmitting is true.",
+  "previousDifficulty": "simple",
+  "message": "write a python script that dedupes rows in a parquet file by (user_id, event_ts)",
+  "intent": "new unrelated request"
+ },
+ {
+  "id": "cb-20",
+  "writer": "b",
+  "previous": "explain how our JWT middleware works",
+  "previousAnswer": "Walked through middleware/auth.ts: verify signature, check expiry, attach claims to req.",
+  "previousDifficulty": "moderate",
+  "message": "add a dockerfile for the api, multi stage, node 20 alpine",
+  "intent": "new unrelated request"
+ },
+ {
+  "id": "cb-21",
+  "writer": "b",
+  "previous": "fix the off-by-one in the pager",
+  "previousAnswer": "Changed the loop bound from <= to < in Pager.swift.",
+  "previousDifficulty": "simple",
+  "message": "what's the difference between a mutex and a semaphore, in the context of our rust worker pool?",
+  "intent": "new question"
+ },
+ {
+  "id": "cb-22",
+  "writer": "b",
+  "previous": "add dark mode toggle",
+  "previousAnswer": "Added a theme context and toggle in the header with localStorage persistence.",
+  "previousDifficulty": "moderate",
+  "message": "set up github actions to run eslint and jest on every PR",
+  "intent": "new request"
+ },
+ {
+  "id": "cb-23",
+  "writer": "b",
+  "previous": "create an airflow dag for the nightly export",
+  "previousAnswer": "Created dags/nightly_export.py with three tasks and a daily schedule.",
+  "previousDifficulty": "moderate",
+  "message": "rename the files in /assets to kebab-case",
+  "intent": "new simple request"
+ },
+ {
+  "id": "cb-24",
+  "writer": "b",
+  "previous": "profile why the dashboard query is slow",
+  "previousAnswer": "Found a missing index on events(account_id, created_at) and a sequential scan on a 40M row table.",
+  "previousDifficulty": "complex",
+  "message": "ok",
+  "intent": "bare approval"
+ },
+ {
+  "id": "cb-25",
+  "writer": "b",
+  "previous": "clean up unused imports",
+  "previousAnswer": "Removed unused imports from 14 files.",
+  "previousDifficulty": "simple",
+  "message": "ok now do the same for the python side but also add ruff to pre-commit and fix whatever it flags",
+  "intent": "approve plus substantial new request"
+ },
+ {
+  "id": "cb-26",
+  "writer": "b",
+  "previous": "add input validation to the signup form",
+  "previousAnswer": "Added zod schema validation for email and password fields with inline error messages.",
+  "previousDifficulty": "moderate",
+  "message": "looks good. also while you're at it, rate limit the signup endpoint per IP and add a captcha fallback after 3 failures",
+  "intent": "approve plus new substantial work"
+ },
+ {
+  "id": "cb-27",
+  "writer": "b",
+  "previous": "check why the app crashes on launch",
+  "previousAnswer": "Found the crash: a force-unwrap of an optional config in AppDelegate; patched it.",
+  "previousDifficulty": "moderate",
+  "message": "no tests are failing now but can you check whether we handle a missing config file gracefully",
+  "intent": "negative word but not a complaint"
+ },
+ {
+  "id": "cb-28",
+  "writer": "b",
+  "previous": "add logging to the importer",
+  "previousAnswer": "Added structured logs at start, per-batch and finish in importer.py.",
+  "previousDifficulty": "simple",
+  "message": "fine. 3 retries max, then fail the job and page oncall via pagerduty",
+  "intent": "looks like approval, starts new task"
+ },
+ {
+  "id": "cb-29",
+  "writer": "b",
+  "previous": "deploy the preview branch",
+  "previousAnswer": "Triggered the deploy; preview URL is live.",
+  "previousDifficulty": "simple",
+  "message": "2.1.0 broke the exporter, can you pin it back and check the changelog for what changed",
+  "intent": "version number at start of new request"
+ },
+ {
+  "id": "cb-30",
+  "writer": "b",
+  "previous": "refactor the cache layer to use an interface",
+  "previousAnswer": "Introduced a Cache interface with in-memory and redis implementations.",
+  "previousDifficulty": "moderate",
+  "message": "not sure we even need redis anymore, what would it take to drop it?",
+  "intent": "negative word, exploratory not complaint"
+ },
+ {
+  "id": "cb-31",
+  "writer": "b",
+  "previous": "explain the failing test in checkout_test.go",
+  "previousAnswer": "The test fails because the mock clock isn't advanced before the expiry assertion.",
+  "previousDifficulty": "moderate",
+  "message": "yeah that makes sense. can you also audit every place we use time.Now() and make them injectable",
+  "intent": "agreement plus codebase-wide request"
+ }
+]

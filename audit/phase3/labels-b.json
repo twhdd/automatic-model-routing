@@ -1,0 +1,429 @@
+[
+ {
+  "id": "ca-01",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "payment duplicate-charge fix, approval"
+ },
+ {
+  "id": "ca-02",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "commit"
+ },
+ {
+  "id": "ca-03",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement chosen cache option"
+ },
+ {
+  "id": "ca-04",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "add nullable uuid column, first low-risk phase"
+ },
+ {
+  "id": "ca-05",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "repeat TODO listing"
+ },
+ {
+  "id": "ca-06",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "approval, no work"
+ },
+ {
+  "id": "ca-07",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "concurrency queue refactor with ordering"
+ },
+ {
+  "id": "ca-08",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "find real race in flaky test"
+ },
+ {
+  "id": "ca-09",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "iOS safari sticky quirk"
+ },
+ {
+  "id": "ca-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "diagnose terraform replacement cause"
+ },
+ {
+  "id": "ca-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "implement express pagination, revert"
+ },
+ {
+  "id": "ca-12",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "check lockfile / rerun install"
+ },
+ {
+  "id": "ca-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "read file and explain new retry logic"
+ },
+ {
+  "id": "ca-14",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "intermittent hourly latency diagnosis"
+ },
+ {
+  "id": "ca-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "distributed session consistency"
+ },
+ {
+  "id": "ca-16",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "deadlock diagnosis"
+ },
+ {
+  "id": "ca-17",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "security review of token replay"
+ },
+ {
+  "id": "ca-18",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "conflict-free sync design"
+ },
+ {
+  "id": "ca-19",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "boilerplate CI matrix workflow"
+ },
+ {
+  "id": "ca-20",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "factual command lookup"
+ },
+ {
+  "id": "ca-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "bounded rate limiting feature"
+ },
+ {
+  "id": "ca-22",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "typo fix"
+ },
+ {
+  "id": "ca-23",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "service extraction plan with data safety"
+ },
+ {
+  "id": "ca-24",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "run type generator"
+ },
+ {
+  "id": "ca-25",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "repeat error handling for another importer"
+ },
+ {
+  "id": "ca-26",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "small form error feature"
+ },
+ {
+  "id": "ca-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "resumable sync logic"
+ },
+ {
+  "id": "ca-28",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "multi-file deprecation cleanup"
+ },
+ {
+  "id": "ca-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "fix test mock to exercise decline path"
+ },
+ {
+  "id": "ca-30",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "continue rename follow-through"
+ },
+ {
+  "id": "cb-01",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "small edit to located function"
+ },
+ {
+  "id": "cb-02",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "idempotent payment webhook implementation"
+ },
+ {
+  "id": "cb-03",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement"
+ },
+ {
+  "id": "cb-04",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "CDC-based service extraction"
+ },
+ {
+  "id": "cb-05",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "commit"
+ },
+ {
+  "id": "cb-06",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "write tests for another module"
+ },
+ {
+  "id": "cb-07",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "fix easy TODOs"
+ },
+ {
+  "id": "cb-08",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "lifecycle crash on rotate"
+ },
+ {
+  "id": "cb-09",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "css collapsed icon strip"
+ },
+ {
+  "id": "cb-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "migration schema mismatch diagnosis"
+ },
+ {
+  "id": "cb-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "build perf investigation"
+ },
+ {
+  "id": "cb-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "redo as cursor pagination"
+ },
+ {
+  "id": "cb-13",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "update outputs"
+ },
+ {
+  "id": "cb-14",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "duplicate job on leader failover"
+ },
+ {
+  "id": "cb-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "security vulnerability review"
+ },
+ {
+  "id": "cb-16",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "reliable delivery on reconnect"
+ },
+ {
+  "id": "cb-17",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "CI-only flakiness diagnosis"
+ },
+ {
+  "id": "cb-18",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "local refactor of global state"
+ },
+ {
+  "id": "cb-19",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "script with some logic"
+ },
+ {
+  "id": "cb-20",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "standard dockerfile"
+ },
+ {
+  "id": "cb-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain concept in repo context"
+ },
+ {
+  "id": "cb-22",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "standard CI workflow"
+ },
+ {
+  "id": "cb-23",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "mechanical rename"
+ },
+ {
+  "id": "cb-24",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "approve applying index fix"
+ },
+ {
+  "id": "cb-25",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "python cleanup plus lint setup"
+ },
+ {
+  "id": "cb-26",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "rate limit and captcha fallback"
+ },
+ {
+  "id": "cb-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "review config error handling"
+ },
+ {
+  "id": "cb-28",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "retry and alerting policy"
+ },
+ {
+  "id": "cb-29",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "pin version and read changelog"
+ },
+ {
+  "id": "cb-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "assess removing redis"
+ },
+ {
+  "id": "cb-31",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "codebase-wide time injection"
+ }
+]

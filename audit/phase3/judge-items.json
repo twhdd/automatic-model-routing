@@ -1,0 +1,190 @@
+[
+ {
+  "id": "ca-02",
+  "text": "thx, commit it"
+ },
+ {
+  "id": "ca-03",
+  "text": "lets do option 2"
+ },
+ {
+  "id": "ca-05",
+  "text": "yep keep going with the rest of the modules"
+ },
+ {
+  "id": "ca-07",
+  "text": "yes do that but keep ordering per topic"
+ },
+ {
+  "id": "ca-09",
+  "text": "still scrolls away on iOS safari"
+ },
+ {
+  "id": "ca-10",
+  "text": "Error: Instance cannot be replaced while deletion_protection is enabled\n\nthe version is already pinned, that's not it"
+ },
+ {
+  "id": "ca-11",
+  "text": "I meant the backend API, not the React table. Could you revert that and do it in the express route?"
+ },
+ {
+  "id": "ca-12",
+  "text": "hmm, the lockfile didn't change at all, are you sure that took"
+ },
+ {
+  "id": "ca-13",
+  "text": "thats the old one, we switched to tenacity last month. read scraper/http.py"
+ },
+ {
+  "id": "ca-14",
+  "text": "why does our p99 latency jump every hour on the hour"
+ },
+ {
+  "id": "ca-15",
+  "text": "can we make the session store safe to run with multiple replicas"
+ },
+ {
+  "id": "ca-17",
+  "text": "is our jwt refresh flow vulnerable to token replay?"
+ },
+ {
+  "id": "ca-18",
+  "text": "how would we make the offline sync conflict-free when two devices edit the same note"
+ },
+ {
+  "id": "ca-19",
+  "text": "write a github actions workflow that runs pytest on 3.10, 3.11 and 3.12"
+ },
+ {
+  "id": "ca-20",
+  "text": "whats the command to tail logs on the staging k8s pods again"
+ },
+ {
+  "id": "ca-21",
+  "text": "add rate limiting per api key to the public endpoints, 100 req/min, return 429 with retry-after"
+ },
+ {
+  "id": "ca-22",
+  "text": "fix the typo in the README, it says 'recieve' in the install section"
+ },
+ {
+  "id": "ca-23",
+  "text": "we need to split the monolith's billing module into its own service, plan out how to do it without breaking existing invoices"
+ },
+ {
+  "id": "ca-24",
+  "text": "generate typescript types from the openapi spec in api/openapi.yaml"
+ },
+ {
+  "id": "ca-25",
+  "text": "ok now do the same for the excel importer"
+ },
+ {
+  "id": "ca-26",
+  "text": "no rush on this but the login form doesnt show any error when the password is wrong, can you add that"
+ },
+ {
+  "id": "ca-27",
+  "text": "nice. also while youre in there the sync should resume from where it stopped if the connection drops, right now it starts over and re-uploads everything"
+ },
+ {
+  "id": "ca-28",
+  "text": "2.4.0 needs to drop support for python 3.8, go through and remove the compat shims and update the classifiers and CI matrix"
+ },
+ {
+  "id": "ca-29",
+  "text": "the test for failed payments isn't failing when it should, the mock always returns success. can you make it actually exercise the decline path"
+ },
+ {
+  "id": "cb-06",
+  "text": "yep do the same for the currency formatter"
+ },
+ {
+  "id": "cb-07",
+  "text": "sure, go ahead and fix the easy ones"
+ },
+ {
+  "id": "cb-08",
+  "text": "that didnt fix it, still crashing on rotate"
+ },
+ {
+  "id": "cb-10",
+  "text": "sqlalchemy.exc.ProgrammingError: column \"tenant_id\" of relation \"invoices\" does not exist"
+ },
+ {
+  "id": "cb-11",
+  "text": "hmm build time is exactly the same as before"
+ },
+ {
+  "id": "cb-12",
+  "text": "Sorry to bother, but I asked for cursor-based pagination, not offset. Could you redo it?"
+ },
+ {
+  "id": "cb-13",
+  "text": "you still havent updated the outputs. third time asking"
+ },
+ {
+  "id": "cb-14",
+  "text": "why does the scheduler sometimes run a job twice after a leader failover"
+ },
+ {
+  "id": "cb-15",
+  "text": "is our session handling vulnerable to fixation?"
+ },
+ {
+  "id": "cb-16",
+  "text": "make the websocket reconnect logic not lose messages"
+ },
+ {
+  "id": "cb-17",
+  "text": "why is this test flaky only on CI"
+ },
+ {
+  "id": "cb-18",
+  "text": "can we get rid of the global state in the game loop without rewriting everything"
+ },
+ {
+  "id": "cb-19",
+  "text": "write a python script that dedupes rows in a parquet file by (user_id, event_ts)"
+ },
+ {
+  "id": "cb-20",
+  "text": "add a dockerfile for the api, multi stage, node 20 alpine"
+ },
+ {
+  "id": "cb-21",
+  "text": "what's the difference between a mutex and a semaphore, in the context of our rust worker pool?"
+ },
+ {
+  "id": "cb-22",
+  "text": "set up github actions to run eslint and jest on every PR"
+ },
+ {
+  "id": "cb-23",
+  "text": "rename the files in /assets to kebab-case"
+ },
+ {
+  "id": "cb-25",
+  "text": "ok now do the same for the python side but also add ruff to pre-commit and fix whatever it flags"
+ },
+ {
+  "id": "cb-26",
+  "text": "looks good. also while you're at it, rate limit the signup endpoint per IP and add a captcha fallback after 3 failures"
+ },
+ {
+  "id": "cb-28",
+  "text": "fine. 3 retries max, then fail the job and page oncall via pagerduty"
+ },
+ {
+  "id": "cb-29",
+  "text": "2.1.0 broke the exporter, can you pin it back and check the changelog for what changed"
+ },
+ {
+  "id": "cb-30",
+  "text": "not sure we even need redis anymore, what would it take to drop it?"
+ },
+ {
+  "id": "cb-31",
+  "text": "yeah that makes sense. can you also audit every place we use time.Now() and make them injectable"
+ }
+]
