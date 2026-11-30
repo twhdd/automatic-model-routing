@@ -1,0 +1,368 @@
+[
+ {
+  "id": "da-01",
+  "previous": "our kafka consumer sometimes processes the same payment event twice after a rebalance, can you figure out why",
+  "previousAnswer": "Traced it to offsets being committed after the async handler resolves, so a rebalance mid-handler replays the batch, and proposed an idempotency key table plus commit-before-ack ordering.",
+  "message": "ok do that"
+ },
+ {
+  "id": "da-02",
+  "previous": "plan the migration from the old users table to the split accounts/profiles schema without downtime",
+  "previousAnswer": "Laid out a five-step expand/backfill/dual-write/switch-reads/contract plan with a reversible backfill script and rollback points.",
+  "message": "yes go ahead but keep the old table around for a week dont drop it in the last step"
+ },
+ {
+  "id": "da-03",
+  "previous": "the ring buffer in the uart isr drops bytes under load on the stm32, whats going on",
+  "previousAnswer": "Found a race between the ISR updating head and the main loop reading a stale tail without a memory barrier, and suggested volatile indices plus a critical section around the wrap check.",
+  "message": "makes sense, apply it"
+ },
+ {
+  "id": "da-04",
+  "previous": "review the refresh token rotation in our auth service for anything sketchy",
+  "previousAnswer": "Identified that reused refresh tokens are not detected, so a stolen token stays valid in parallel, and proposed token families with revoke-on-reuse.",
+  "message": "yep implement the token family thing, same db though no redis"
+ },
+ {
+  "id": "da-05",
+  "previous": "why does the multiplayer lobby desync when two players join in the same tick",
+  "previousAnswer": "Explained that the server assigns slot ids from a non-atomic counter read on two threads and proposed moving slot assignment into the single-threaded tick loop.",
+  "message": "cool continue"
+ },
+ {
+  "id": "da-06",
+  "previous": "the terraform state for prod and staging got tangled when someone imported resources, can you untangle it",
+  "previousAnswer": "Produced a sequence of terraform state mv and import commands to split the shared state into two workspaces, with a plan check after each step.",
+  "message": "looks right. run it on staging first and show me the plan output"
+ },
+ {
+  "id": "da-07",
+  "previous": "rename fetchUsr to fetchUser everywhere",
+  "previousAnswer": "Renamed the function and its 14 call sites across the web app.",
+  "message": "thx"
+ },
+ {
+  "id": "da-08",
+  "previous": "fix the typo in the cli help text, it says 'recieve'",
+  "previousAnswer": "Corrected the spelling in the help string of the sync command.",
+  "message": "commit it"
+ },
+ {
+  "id": "da-09",
+  "previous": "bump the node version in the ci workflow to 22",
+  "previousAnswer": "Updated node-version in the GitHub Actions workflow file from 20 to 22.",
+  "message": "perfect"
+ },
+ {
+  "id": "da-10",
+  "previous": "list all the env vars the api reads",
+  "previousAnswer": "Listed the 11 environment variables read in config.py with their defaults.",
+  "message": "great ty, thats all i needed"
+ },
+ {
+  "id": "da-11",
+  "previous": "sort the imports in train.py",
+  "previousAnswer": "Reordered the imports in train.py into stdlib, third-party and local groups.",
+  "message": "nice, push"
+ },
+ {
+  "id": "da-12",
+  "previous": "add pagination to the /orders endpoint",
+  "previousAnswer": "Offered two options, offset/limit or cursor-based on created_at, and sketched both.",
+  "message": "go with cursor, default page size 50"
+ },
+ {
+  "id": "da-13",
+  "previous": "add a dark mode toggle to the settings screen in the flutter app",
+  "previousAnswer": "Implemented a ThemeMode provider and a toggle tile, and asked whether the choice should persist across restarts.",
+  "message": "yes persist it, shared prefs is fine"
+ },
+ {
+  "id": "da-14",
+  "previous": "make the csv export in the reporting pipeline also write parquet",
+  "previousAnswer": "Added a parquet writer alongside csv and asked whether to partition by date or write a single file.",
+  "message": "partition by date pls, rest is good"
+ },
+ {
+  "id": "da-15",
+  "previous": "add a --dry-run flag to the deploy script",
+  "previousAnswer": "Added the flag so the script prints each step instead of executing it, with two output format suggestions.",
+  "message": "the second format, and make it exit 0 even if a step would fail"
+ },
+ {
+  "id": "da-16",
+  "previous": "center the logo in the navbar",
+  "previousAnswer": "Added justify-content center to the navbar flex container.",
+  "message": "still not centered on mobile"
+ },
+ {
+  "id": "da-17",
+  "previous": "why are the unit tests for the scheduler flaky in ci",
+  "previousAnswer": "Said the flakiness came from a hardcoded timezone and pinned TZ=UTC in the test setup.",
+  "message": "nah thats not it, they failed again 3 times out of 10 with utc set"
+ },
+ {
+  "id": "da-18",
+  "previous": "add retry with backoff to the s3 upload in the ingestion job",
+  "previousAnswer": "Wrapped the upload call in a retry loop with exponential backoff up to 5 attempts.",
+  "message": "i said only retry on throttling errors not everything, this retries 403s too"
+ },
+ {
+  "id": "da-19",
+  "previous": "make the android build use the release signing config",
+  "previousAnswer": "Updated build.gradle to reference the release signingConfig in the release buildType.",
+  "message": "didnt work, apk is still debug signed"
+ },
+ {
+  "id": "da-20",
+  "previous": "fix the memory leak in the websocket handler",
+  "previousAnswer": "Removed a listener in the close handler that was registered on connect.",
+  "message": "heap still grows like before after 1h of load test. again pls actually find it"
+ },
+ {
+  "id": "da-21",
+  "previous": "what does the billing module do",
+  "previousAnswer": "Summarized how the billing module computes invoices and applies proration.",
+  "message": "ok. no tests cover the proration part at all, can you write some"
+ },
+ {
+  "id": "da-22",
+  "previous": "add a progress bar to the cli downloader",
+  "previousAnswer": "Added a progress bar using the terminal width and updated it per chunk.",
+  "message": "works. unrelated but the install script also fails on windows, it cant find bash"
+ },
+ {
+  "id": "da-23",
+  "previous": "add an index on orders.customer_id",
+  "previousAnswer": "Wrote a migration creating the index concurrently.",
+  "message": "is it safe to run that during peak traffic on a 400gb table"
+ },
+ {
+  "id": "da-24",
+  "previous": "bump react to 19",
+  "previousAnswer": "Updated react and react-dom to 19 and fixed two deprecated API usages.",
+  "message": "why would useEffect fire twice now only in some components"
+ },
+ {
+  "id": "da-25",
+  "previous": "show me the gradient clipping config",
+  "previousAnswer": "Pointed to max_grad_norm=1.0 in the training yaml.",
+  "message": "why does loss go nan only when i turn on mixed precision and grad accumulation together"
+ },
+ {
+  "id": "da-26",
+  "previous": "change the cache ttl to 10 min",
+  "previousAnswer": "Changed the redis cache TTL constant from 300 to 600 seconds.",
+  "message": "is it ok to read the cached balance then write based on it or can two workers clobber each other"
+ },
+ {
+  "id": "da-27",
+  "previous": "commit the lint fixes",
+  "previousAnswer": "Committed the eslint autofixes with a chore message.",
+  "message": "add a .editorconfig with 2 space indent"
+ },
+ {
+  "id": "da-28",
+  "previous": "thanks thats it for the api stuff",
+  "previousAnswer": "Acknowledged and summarized the finished API changes.",
+  "message": "now the game loop, physics runs at frame rate and things tunnel through walls at low fps. needs fixed timestep"
+ },
+ {
+  "id": "da-29",
+  "previous": "explain the docker compose setup",
+  "previousAnswer": "Walked through the four services, their networks and volumes.",
+  "message": "write a github action that builds the image and pushes to ghcr on tag"
+ },
+ {
+  "id": "da-30",
+  "previous": "format the readme table",
+  "previousAnswer": "Aligned the markdown table columns in the README.",
+  "message": "can u add swipe to delete on the notes list in the ios app"
+ },
+ {
+  "id": "da-31",
+  "previous": "merge the two airflow dags into one",
+  "previousAnswer": "Combined the extract and load DAGs into a single DAG with a task dependency between them.",
+  "message": "different thing, the nightly dedupe job deletes rows sometimes that arent dupes, need to figure out which"
+ },
+ {
+  "id": "db-01",
+  "previous": "our nightly airflow dag sometimes double loads partitions after a retry, can you find why",
+  "previousAnswer": "Traced the duplicate loads to a non-idempotent insert in the load task that reruns after a scheduler heartbeat timeout, and proposed a merge-on-partition-key fix with a staging table.",
+  "message": "ok do that but keep the old table around for a week"
+ },
+ {
+  "id": "db-02",
+  "previous": "is it ok to rotate the jwt signing key without logging everyone out",
+  "previousAnswer": "Explained a dual-key rollout using kid headers where the verifier accepts both old and new keys during a grace window, with the main risk being cached JWKS in clients.",
+  "message": "yes go ahead"
+ },
+ {
+  "id": "db-03",
+  "previous": "the lock-free ring buffer on the esp32 drops samples when the isr fires during a wrap",
+  "previousAnswer": "Identified a missing memory barrier between the head index update and the data write, and sketched a fix using acquire/release ordering plus a sequence counter.",
+  "message": "sounds right, implement it and add a stress test"
+ },
+ {
+  "id": "db-04",
+  "previous": "migrate the users table to add tenant_id without downtime, 80M rows",
+  "previousAnswer": "Laid out a four-step plan: add nullable column, backfill in batches, add a concurrent index, then enforce the constraint with a validated check.",
+  "message": "lets do it, batch size 5k though not 50k"
+ },
+ {
+  "id": "db-05",
+  "previous": "why does our k8s rollout stall at 2 of 5 pods",
+  "previousAnswer": "Found that the readiness probe depends on a downstream cache warmup and a PodDisruptionBudget blocks eviction, so the rollout deadlocks; suggested decoupling the probe and relaxing maxUnavailable.",
+  "message": "ok apply both"
+ },
+ {
+  "id": "db-06",
+  "previous": "the payment webhook handler sometimes charges twice, figure it out",
+  "previousAnswer": "Showed that concurrent webhook retries race past the idempotency check and recommended a unique constraint on the event id with an insert-first pattern.",
+  "message": "yep, and log when we hit the dup so i can watch it"
+ },
+ {
+  "id": "db-07",
+  "previous": "rename getUsr to getUser everywhere",
+  "previousAnswer": "Renamed the function across 14 files and updated the imports.",
+  "message": "thx"
+ },
+ {
+  "id": "db-08",
+  "previous": "list the env vars the cli reads",
+  "previousAnswer": "Listed seven environment variables with their defaults from config.rs.",
+  "message": "perfect"
+ },
+ {
+  "id": "db-09",
+  "previous": "fix the typo in the readme install section",
+  "previousAnswer": "Corrected 'instal' to 'install' in README.md.",
+  "message": "commit it"
+ },
+ {
+  "id": "db-10",
+  "previous": "format the sql migration files with the same indent as the rest",
+  "previousAnswer": "Reformatted the three migration files to two-space indentation.",
+  "message": "nice, push it"
+ },
+ {
+  "id": "db-11",
+  "previous": "whats the port the dev server uses",
+  "previousAnswer": "The dev server listens on port 5173 per vite.config.ts.",
+  "message": "ok cool"
+ },
+ {
+  "id": "db-12",
+  "previous": "add a dark mode toggle to the settings screen in the react native app",
+  "previousAnswer": "Added a toggle backed by a theme context and AsyncStorage persistence, and offered either following the system theme by default or defaulting to light.",
+  "message": "follow system by default, and put the toggle under appearance not general"
+ },
+ {
+  "id": "db-13",
+  "previous": "add retry logic to the s3 upload step in the ci script",
+  "previousAnswer": "Added exponential backoff with jitter and asked whether to cap at 3 or 5 attempts.",
+  "message": "5 is fine"
+ },
+ {
+  "id": "db-14",
+  "previous": "write a pytorch dataloader for the new parquet shards",
+  "previousAnswer": "Wrote an iterable dataset that streams row groups, with an option to shuffle within a buffer or by shard order.",
+  "message": "buffer shuffle. also make the buffer size a flag"
+ },
+ {
+  "id": "db-15",
+  "previous": "add a pause menu to the godot game",
+  "previousAnswer": "Implemented a pause scene that freezes the tree and shows resume and quit buttons, and asked if music should keep playing.",
+  "message": "yeah keep music going, lower the volume a bit"
+ },
+ {
+  "id": "db-16",
+  "previous": "fix the off by one in the pagination helper",
+  "previousAnswer": "Changed the offset calculation to use (page - 1) * size and updated the helper.",
+  "message": "still showing the first item twice on page 2"
+ },
+ {
+  "id": "db-17",
+  "previous": "make the csv export stream instead of loading everything in memory",
+  "previousAnswer": "Refactored the export endpoint to write rows through a generator with chunked responses.",
+  "message": "that didnt work, memory still spikes to 2gb"
+ },
+ {
+  "id": "db-18",
+  "previous": "why do my integration tests flake only on ci",
+  "previousAnswer": "Concluded that tests share a postgres schema and run in parallel workers, so I gave each worker its own schema via a pytest fixture.",
+  "message": "nope same failures, you didnt fix it"
+ },
+ {
+  "id": "db-19",
+  "previous": "make the loading spinner centered",
+  "previousAnswer": "Added flexbox centering to the spinner container.",
+  "message": "its still stuck in the top left"
+ },
+ {
+  "id": "db-20",
+  "previous": "add oauth login with github to the express app",
+  "previousAnswer": "Added passport-github2 routes, session handling, and a callback that creates the user record.",
+  "message": "wrong, i asked for pkce flow not the plain code flow. please do that"
+ },
+ {
+  "id": "db-21",
+  "previous": "add a unit test for the parser",
+  "previousAnswer": "Added a test file covering five parser cases, all passing.",
+  "message": "no tests cover the lexer either, can you add some there too"
+ },
+ {
+  "id": "db-22",
+  "previous": "fix the path join bug in the build script",
+  "previousAnswer": "Replaced string concatenation with path.join so the script works on Linux and macOS.",
+  "message": "it also fails on windows when the project dir has a space, different error though"
+ },
+ {
+  "id": "db-23",
+  "previous": "bump tokio to the latest version",
+  "previousAnswer": "Updated Cargo.toml to tokio 1.40 and the build passes.",
+  "message": "why does tokio::select drop the other branch's future mid await, could that lose data in our reader loop"
+ },
+ {
+  "id": "db-24",
+  "previous": "add an index on orders.created_at",
+  "previousAnswer": "Wrote a migration that creates the index.",
+  "message": "is it safe to run that on prod while writes are going, orders is huge"
+ },
+ {
+  "id": "db-25",
+  "previous": "explain how the retry decorator works",
+  "previousAnswer": "Described how the decorator wraps the call and sleeps with exponential backoff between attempts.",
+  "message": "why would that cause a thundering herd when the db comes back"
+ },
+ {
+  "id": "db-26",
+  "previous": "add a cache layer to the product lookup",
+  "previousAnswer": "Added an in-process LRU cache with a 5 minute ttl around the product lookup function.",
+  "message": "if we run 8 replicas is the cache invalidation still correct or do we serve stale prices"
+ },
+ {
+  "id": "db-27",
+  "previous": "change the button color to blue",
+  "previousAnswer": "Updated the primary button color token to #2563eb.",
+  "message": "separate thing, write a bash script that backs up our postgres db to s3 daily and prunes anything older than 30 days"
+ },
+ {
+  "id": "db-28",
+  "previous": "fix the lint warnings in utils",
+  "previousAnswer": "Removed unused imports and fixed two shadowed variables in utils.ts.",
+  "message": "design the sync engine for our offline first notes app, conflicts between phones and the web client need to merge without losing edits"
+ },
+ {
+  "id": "db-29",
+  "previous": "explain what this regex does",
+  "previousAnswer": "Explained that the regex matches ISO dates with optional timezone offsets.",
+  "message": "add a --verbose flag to the cli that prints each step"
+ },
+ {
+  "id": "db-30",
+  "previous": "add a health check endpoint",
+  "previousAnswer": "Added a /healthz route returning 200 and build version.",
+  "message": "can you port the yolo inference script from pytorch to onnx runtime and check the outputs match within tolerance"
+ }
+]

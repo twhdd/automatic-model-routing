@@ -1,0 +1,87 @@
+{
+ "n": 61,
+ "accuracy": 0.7540983606557377,
+ "confusion": {
+  "simple": {
+   "simple": 14,
+   "moderate": 5,
+   "complex": 0
+  },
+  "moderate": {
+   "simple": 4,
+   "moderate": 15,
+   "complex": 3
+  },
+  "complex": {
+   "simple": 0,
+   "moderate": 3,
+   "complex": 17
+  }
+ },
+ "complexToSimple": 0,
+ "followUp": {
+  "tp": 8,
+  "fp": 0,
+  "fn": 22,
+  "precision": 1,
+  "recall": 0.26666666666666666
+ },
+ "pushback": {
+  "tp": 8,
+  "fp": 2,
+  "fn": 2,
+  "precision": 0.8,
+  "recall": 0.8
+ },
+ "judgeSkipRate": 0.18032786885245902,
+ "judgeCalls": 50,
+ "judgeFallbacks": 7,
+ "judgeLatencyMs": {
+  "median": 1840,
+  "p90": 5002,
+  "max": 5005
+ },
+ "gate": {
+  "tier": false,
+  "complexToSimple": true,
+  "followUp": true,
+  "pushback": false
+ },
+ "go": false
+}
+
+Misses (tier, followUp or pushback):
+  da-02 [followUp true→false] via judge (answered): yes go ahead but keep the old table around for a week dont drop it in the last step
+  da-03 [followUp true→false] via judge (answered): makes sense, apply it
+  da-04 [followUp true→false] via judge (answered): yep implement the token family thing, same db though no redis
+  da-05 [followUp true→false] via judge (answered): cool continue
+  da-06 [followUp true→false] via judge (answered): looks right. run it on staging first and show me the plan output
+  da-07 [followUp true→false] via judge (answered): thx
+  da-08 [followUp true→false] via judge (answered): commit it
+  da-11 [followUp true→false] via judge (answered): nice, push
+  da-12 [followUp true→false] via judge (answered): go with cursor, default page size 50
+  da-14 [followUp true→false] via judge (answered): partition by date pls, rest is good
+  da-15 [tier simple→moderate, followUp true→false] via judge (answered): the second format, and make it exit 0 even if a step would fail
+  da-18 [pushback true→false] via judge (fallback (aborted)): i said only retry on throttling errors not everything, this retries 403s too
+  da-19 [tier moderate→simple] via pushback/pushback (answered): didnt work, apk is still debug signed
+  da-20 [tier complex→moderate, pushback true→false] via judge (fallback (aborted)): heap still grows like before after 1h of load test. again pls actually find it
+  da-25 [tier complex→moderate] via judge (fallback (aborted)): why does loss go nan only when i turn on mixed precision and grad accumulation together
+  db-01 [followUp true→false] via judge (answered): ok do that but keep the old table around for a week
+  db-03 [followUp true→false] via judge (answered): sounds right, implement it and add a stress test
+  db-04 [followUp true→false] via judge (answered): lets do it, batch size 5k though not 50k
+  db-05 [tier moderate→complex] via follow-up (skipped): ok apply both
+  db-06 [followUp true→false] via judge (answered): yep, and log when we hit the dup so i can watch it
+  db-07 [followUp true→false] via judge (answered): thx
+  db-09 [followUp true→false] via judge (answered): commit it
+  db-10 [followUp true→false] via judge (answered): nice, push it
+  db-12 [tier simple→moderate, followUp true→false] via judge (answered): follow system by default, and put the toggle under appearance not general
+  db-13 [tier simple→moderate, followUp true→false] via judge (answered): 5 is fine
+  db-14 [tier simple→moderate, followUp true→false] via judge (answered): buffer shuffle. also make the buffer size a flag
+  db-15 [followUp true→false] via judge (answered): yeah keep music going, lower the volume a bit
+  db-16 [tier moderate→simple] via pushback/pushback (answered): still showing the first item twice on page 2
+  db-20 [tier complex→moderate] via pushback/pushback (skipped): wrong, i asked for pkce flow not the plain code flow. please do that
+  db-21 [tier moderate→simple, pushback false→true] via pushback/pushback (skipped): no tests cover the lexer either, can you add some there too
+  db-22 [tier moderate→simple, pushback false→true] via pushback/pushback (answered): it also fails on windows when the project dir has a space, different error though
+  db-24 [tier moderate→complex] via judge (answered): is it safe to run that on prod while writes are going, orders is huge
+  db-26 [tier moderate→complex] via judge (answered): if we run 8 replicas is the cache invalidation still correct or do we serve stale prices
+  db-29 [tier simple→moderate] via judge (answered): add a --verbose flag to the cli that prints each step

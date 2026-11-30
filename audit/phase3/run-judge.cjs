@@ -29,7 +29,11 @@ for (const f of ['llm.ts', 'config.ts']) {
 const items = JSON.parse(fs.readFileSync(itemsFile, 'utf8'))
 const variants = variantsArg.split(',')
 const jobs = []
-for (const it of items) for (const v of variants) jobs.push({ id: it.id, v, text: it.text ?? `${it.description}\n${it.prompt}` })
+// 9c: an item with `previous` sends it to the main-low judge, as the router does.
+const jobText = (it, v) => v === 'main-low' && it.previous !== undefined
+  ? JSON.stringify({ task: it.text, previous: it.previous })
+  : it.text ?? `${it.description}\n${it.prompt}`
+for (const it of items) for (const v of variants) jobs.push({ id: it.id, v, text: jobText(it, v) })
 const shards = Math.max(1, Number(shardsArg || 4))
 const out = fs.createWriteStream(outFile, { flags: 'a' })
 let finished = 0

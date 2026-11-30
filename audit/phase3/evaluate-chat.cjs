@@ -37,7 +37,7 @@ function facts(it) {
 }
 
 if (mode === 'plan') {
-  const need = items.filter(it => planMain(facts(it)).judge).map(it => ({ id: it.id, text: it.message }))
+  const need = items.filter(it => planMain(facts(it)).judge).map(it => ({ id: it.id, text: it.message, previous: it.previous }))
   fs.writeFileSync(a, JSON.stringify(need, null, 1))
   console.log(`${need.length} of ${items.length} need the judge`)
   process.exit(0)

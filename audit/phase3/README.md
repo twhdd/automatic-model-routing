@@ -61,3 +61,48 @@ Errors are mostly **upward** (19 of 22 tier misses route too high; 3 too low). B
 
 Full table and per-item misses: `results/chat-eval.txt`. `routeMainLoop` stays off.
 Per the plan, nothing is tuned on this set; any change needs a fresh set.
+
+## 9c: fresh chat-style set after the two fixes (2026-11-30) — NO-GO
+
+Re-run of 9b on a **fresh** set, after same-tier retry on pushback (f0ba011) and the judge seeing
+the previous message (e7d8402), plus the review fixes (uncommitted when run: breakage + pushback
+escalates; a continuation turn keeps the retry streak; tag stripping repeats until stable).
+
+- Items: 61 new developer messages with the previous turn (`9c/items.json`; `raw-9c/writer-a.json`
+  Opus 31, `writer-b.json` Sonnet 30; blind writers, no repo/prompt/labels). Overlap with 9b: only
+  the bare message "perfect" (twice).
+- Labels: two blind reviewers (`9c/labels-a.json` Opus, `labels-b.json` Sonnet), same guide and
+  addendum. Agreement: tier 50/61 (82.0%), followUp 55/61, pushback 61/61. 17 items adjudicated
+  with reasons **before any judge call** (`9c/labels-final.json`): 11 tier, 6 followUp
+  (acknowledgements are followUp, as `ca-06` in 9b).
+- Run: same method as 9b (`evaluate-chat.cjs` plan → `run-judge.cjs` variant `main-low`, one at a
+  time → score). The bench `main-low` variant and `run-judge.cjs` now send the previous message to
+  the judge, as the router does (the 9b invocation is unchanged). Build: working tree, uncommitted.
+
+| Gate | Bar | 9b | 9c |
+|---|---|---|---|
+| Tier accuracy | ≥ 80% | 63.9% ✗ | **75.4%** ✗ |
+| Complex → simple | 0 | 0 ✓ | **0** ✓ |
+| Follow-up precision | ≥ 90% | 100% ✓ | **100%** ✓ (recall 26.7%: only the word match sets it) |
+| Pushback precision | ≥ 90% | 91.7% ✓ | **80.0%** ✗ (8 tp, 2 fp; recall 80%) |
+
+Judge skipped on 18% (50 calls). **7 of 50 judge calls hit the 5 s timeout** (keyword fallback);
+latency median 1.8 s, p90 5.0 s. Without the 7 fallbacks, accuracy is 41/54 = 75.9%.
+Different sets, so 9b → 9c is not a like-for-like comparison.
+
+The 15 tier misses are now balanced: **8 too high, 7 too low** (9b: 19 high, 3 low).
+- **Too high (8):** judge on small approve-and-tweak or short questions (7: `db-12`, `db-13`,
+  `db-14`, `da-15`, `db-29`, and two "is it safe / is it correct" questions `db-24`, `db-26`);
+  one inherited follow-up tier (`db-05`).
+- **Too low (7):**
+  - Same-tier retry reran on a model that was already too small (3: `da-19`, `db-16`, `db-20`,
+    previous turn simple/moderate, label one tier up).
+  - Word-matched pushback on messages that are not pushback (2: `db-21` "no tests cover…",
+    `db-22` "fails on windows… different error though"); both skip the judge and also account for
+    the 2 pushback false positives.
+  - Judge timeouts falling back to keywords (2: `da-20`, `da-25`).
+
+`routeMainLoop` stays off. Candidate fixes, none applied (they need the owner's call and a
+fresh set, since this one is now spent): pushback word match too loose; retry has no way to
+learn the previous tier was too low; judge over-spends on small tweaks; 5 s timeout rate.
+Files: `9c/results/chat-judge.jsonl`, `chat-judge.log`, `chat-eval.txt`.
