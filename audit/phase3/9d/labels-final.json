@@ -1,0 +1,449 @@
+[
+ {
+  "id": "ea-01",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "picks proposed small custom debounce hook"
+ },
+ {
+  "id": "ea-02",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "fix didn't work; diagnosing a slow memory leak in parent process"
+ },
+ {
+  "id": "ea-03",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "a question about the previous answer is not an approval, continuation or pick",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-04",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "lint CI action with content already specified: well-specified config, simple",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-05",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "wire a field through serializer and admin list: contained feature",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-06",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "approves with a tweak (cap at 3 attempts); does not say the previous answer was wrong",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-07",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "zero-downtime partition migration of 400M-row table"
+ },
+ {
+  "id": "ea-08",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "fix made it worse; use server ids for stable identity"
+ },
+ {
+  "id": "ea-09",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "setting up a state library is implementing a contained feature",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-10",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "deep why about subtle interrupt/timing behaviour is complex (addendum); a question is not a follow-up",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new script with parsing and aggregation logic"
+ },
+ {
+  "id": "ea-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "wrong component assumed; fix CharacterController tunneling"
+ },
+ {
+  "id": "ea-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new cursor-based pagination on another endpoint"
+ },
+ {
+  "id": "ea-14",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "tweak retention and add logger call"
+ },
+ {
+  "id": "ea-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "security-sensitive token rotation with concurrent-refresh race"
+ },
+ {
+  "id": "ea-16",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-17",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "missed the point; fix lifecycle-aware flow collection"
+ },
+ {
+  "id": "ea-18",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply chosen RWMutex fix to diagnosed race"
+ },
+ {
+  "id": "ea-19",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "unrelated editor settings lookup"
+ },
+ {
+  "id": "ea-20",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "write tests for cache module incl ttl and stampede lock"
+ },
+ {
+  "id": "ea-21",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "approve batched 12M-row backfill with small tweaks"
+ },
+ {
+  "id": "ea-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "didn't work; fix log(0) in custom loss"
+ },
+ {
+  "id": "ea-23",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explaining one design choice is moderate (addendum); a question is not a follow-up",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-24",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "codebase-wide import migration with compat shims for external configs"
+ },
+ {
+  "id": "ea-25",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "unrelated tooling question"
+ },
+ {
+  "id": "ea-26",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "wrong fix; double charge needs lock or idempotency"
+ },
+ {
+  "id": "ea-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new bug with findable cause: path quoting on windows"
+ },
+ {
+  "id": "ea-28",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "approve deferring firebase init and lazy fonts"
+ },
+ {
+  "id": "ea-29",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "rename view and add a filter"
+ },
+ {
+  "id": "ea-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "ea-31",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "lint config tweak with the cause already identified: simple",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-01",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new UI loading state: contained feature",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-02",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "pick hook with tweaked delay"
+ },
+ {
+  "id": "eb-03",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "run proposed index creation"
+ },
+ {
+  "id": "eb-04",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "still hangs; add proper timeouts"
+ },
+ {
+  "id": "eb-05",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-06",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-07",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "wrong file; find NPE in ProfileFragment"
+ },
+ {
+  "id": "eb-08",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "idempotent upserts plus dedupe 40M rows without locking"
+ },
+ {
+  "id": "eb-09",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "simple tar usage question"
+ },
+ {
+  "id": "eb-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "wrong framework; rewrite tests in pytest"
+ },
+ {
+  "id": "eb-11",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "small CI config tweaks"
+ },
+ {
+  "id": "eb-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "data-driven effect system in a bounded area: contained feature (borderline)",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "fix didn't work; further hardware diagnosis"
+ },
+ {
+  "id": "eb-14",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-15",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "production data backfill is complex (guide: migrating or repairing production data)",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-16",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "write openapi spec from controllers"
+ },
+ {
+  "id": "eb-17",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "error still not announced; fix live region"
+ },
+ {
+  "id": "eb-18",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "approval plus a substantial new task (concurrency stress test) is not a follow-up (addendum)",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-19",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "migration broke alias resolution; configure resolver"
+ },
+ {
+  "id": "eb-20",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement an actor-based memory+disk cache: bounded implementation",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-21",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "fixes failed; diagnose persistent NaN"
+ },
+ {
+  "id": "eb-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "dark mode broke charts; theme them"
+ },
+ {
+  "id": "eb-23",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "git command to delete merged branches"
+ },
+ {
+  "id": "eb-24",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "fix JWT security flaws plus cross-route validation"
+ },
+ {
+  "id": "eb-25",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "question, not approval/continuation",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-26",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "missed requirement; switch to KMS variables"
+ },
+ {
+  "id": "eb-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new SQL with grouping and rolling average"
+ },
+ {
+  "id": "eb-28",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "durable saga/compensation design"
+ },
+ {
+  "id": "eb-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "bug with evidence in pause logic: moderate",
+  "adjudicated": true
+ },
+ {
+  "id": "eb-30",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "replace counter with atomic in one file"
+ }
+]

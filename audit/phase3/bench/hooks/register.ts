@@ -32,9 +32,9 @@ function request(variant: string, task: string) {
     case 'alt': return { model: 'haiku', system: ALT_SYSTEM, prompt: altPrompt(task), maxTokens: 8, timeoutMs: 15000 }
     case 'new-low': return judgeRequest(task, 'haiku', ctx) // exactly what the router sends
     case 'main-low': { // the main session: no agent type; 9c sends the previous message too
-      if (!task.startsWith('{"task":')) return judgeRequest(task, 'haiku')
+      if (!task.startsWith('{"task":')) return judgeRequest(task, 'haiku', { main: true })
       const { task: t, previous } = JSON.parse(task) as { task: string; previous?: string }
-      return judgeRequest(t, 'haiku', previous ? { previous } : {})
+      return judgeRequest(t, 'haiku', previous ? { previous, main: true } : { main: true }) // 9d: main = the router's 8 s timeout
     }
     case 'new-def': { const { effort: _e, ...r } = judgeRequest(task, 'haiku', ctx); return { ...r, timeoutMs: 15000 } }
     default: throw new Error(`unknown variant ${variant}`)

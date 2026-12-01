@@ -1,0 +1,76 @@
+{
+ "n": 61,
+ "accuracy": 0.8032786885245902,
+ "confusion": {
+  "simple": {
+   "simple": 12,
+   "moderate": 8,
+   "complex": 0
+  },
+  "moderate": {
+   "simple": 4,
+   "moderate": 24,
+   "complex": 0
+  },
+  "complex": {
+   "simple": 0,
+   "moderate": 0,
+   "complex": 13
+  }
+ },
+ "complexToSimple": 0,
+ "followUp": {
+  "tp": 1,
+  "fp": 0,
+  "fn": 14,
+  "precision": 1,
+  "recall": 0.06666666666666667
+ },
+ "pushback": {
+  "tp": 16,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.9411764705882353,
+  "recall": 0.9411764705882353
+ },
+ "judgeSkipRate": 0.08196721311475409,
+ "judgeCalls": 56,
+ "judgeFallbacks": 0,
+ "judgeLatencyMs": {
+  "median": 1654,
+  "p90": 2706,
+  "max": 3503
+ },
+ "gate": {
+  "tier": true,
+  "complexToSimple": true,
+  "followUp": true,
+  "pushback": true
+ },
+ "go": true
+}
+
+Misses (tier, followUp or pushback):
+  ea-01 [tier simple→moderate, followUp true→false] via judge (answered): go with the custom hook, dont want lodash just for this
+  ea-04 [tier simple→moderate] via judge (answered): thx. unrelated but can u set up a github action that runs golangci-lint on every PR, fail 
+  ea-06 [tier simple→moderate, followUp true→false, pushback false→true] via pushback/pushback (answered): ok but cap it at 3 attempts, 5 is way too many inside a webhook, stripe will time us out
+  ea-09 [followUp true→false] via judge (answered): zustand. set it up
+  ea-14 [followUp true→false] via judge (answered): looks good, change retention to 14 days and have it log what it deleted to syslog via logg
+  ea-18 [followUp true→false] via judge (answered): do the rwmutex, we can shard later if it shows up in profiles
+  ea-21 [followUp true→false] via judge (answered): yes go with that but 5k batches, and add a --dry-run flag that just prints how many rows e
+  ea-23 [tier moderate→simple] via judge (answered): why not just iter_mut here, wouldnt that be simpler?
+  ea-25 [tier simple→moderate] via judge (answered): cool. separate q, whats the cleanest way to generate typescript types from our openapi spe
+  ea-28 [followUp true→false] via judge (answered): yeah do both of those, skip the provider thing for now
+  ea-29 [followUp true→false] via judge (answered): good, call it monthly_active_users_by_plan instead and exclude our internal test accounts 
+  eb-02 [followUp true→false] via judge (answered): go with the hook but make it 250ms
+  eb-03 [tier simple→moderate] via follow-up (skipped): ok do it
+  eb-05 [tier simple→moderate] via judge (answered): will this work with the requirements.txt that has psycopg2 not psycopg2-binary?
+  eb-07 [tier moderate→simple] via pushback/pushback (skipped): that's not the file crash is in ProfileFragment, adapter is fine
+  eb-11 [followUp true→false] via judge (answered): yes but also cache node_modules and drop node 18
+  eb-15 [followUp true→false] via judge (answered): option 2 for the addresses, jsonb column. start with the backfill script
+  eb-19 [pushback true→false] via judge (answered): lint passes for the old rules but now fails on a different rule, import/no-unresolved on e
+  eb-20 [tier moderate→simple, followUp true→false] via judge (answered): the actor one. call it ResponseStore instead
+  eb-23 [followUp true→false] via judge (answered): and delete them all except develop
+  eb-26 [tier simple→moderate] via pushback/pushback (answered): i said kms encryption not aes256, check the variables again
+  eb-29 [tier moderate→simple] via pushback/pushback (skipped): wrong, the menu opens but the game keeps running behind it, nothing is paused
+  eb-30 [tier simple→moderate, followUp true→false] via judge (answered): yeah atomic makes sense, use that. replace it in metrics.go

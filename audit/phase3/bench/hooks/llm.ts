@@ -21,17 +21,41 @@ export const JUDGE_SYSTEM = [
 export const JUDGE_MAX_TOKENS = 80
 export const JUDGE_EFFORT = 'low' as const
 export const JUDGE_TIMEOUT_MS = 5000
+/** Main session only: 9c had 7 of 50 calls time out at 5 s (p90 5.0 s). A late verdict beats a keyword fallback. */
+export const MAIN_JUDGE_TIMEOUT_MS = 8000
 
 export interface JudgeContext {
   /** The Agent call's subagent type, when the task is a subagent's. */
   subagentType?: string
+  /** Main session: your previous message, so a short reply ("yes, do that")
+   *  is judged as the work it continues. Never set for subagents. */
+  previous?: string
+  /** The request is a main-session message: it gets the longer timeout. */
+  main?: boolean
 }
 
-/** The task, quoted as data so instructions inside it are not followed. */
+const PREVIOUS_MAX = 1000
+/** Phase 2 stripping, kept as is so subagent prompts stay byte-identical. */
+const stripTaskTags = (s: string): string => s.replace(/<\/?task>/gi, '')
+const TAG = /<\s*\/?\s*(task|previous)\b[^>]*>/gi
+/** Repeats until stable, so removing a tag can't leave a new one behind (`<ta<task>sk>`). */
+function stripTags(s: string): string {
+  let cur = s
+  for (let next = cur.replace(TAG, ''); next !== cur; next = cur.replace(TAG, '')) cur = next
+  return cur
+}
+
+/** The task, quoted as data so instructions inside it are not followed.
+ *  Without `previous` the prompt is byte-identical to the Phase 2 one. */
 export function judgePrompt(task: string, ctx: JudgeContext = {}): string {
-  const t = task.slice(0, 4000).replace(/<\/?task>/gi, '')
   const who = ctx.subagentType ? `Agent type: ${ctx.subagentType.slice(0, 60)}\n` : ''
-  return `${who}<task>\n${t}\n</task>\nClassify the work. JSON only.`
+  const prev = stripTags((ctx.previous ?? '').slice(0, PREVIOUS_MAX)).trim()
+  if (!prev) return `${who}<task>\n${stripTaskTags(task.slice(0, 4000))}\n</task>\nClassify the work. JSON only.`
+  const t = stripTags(task.slice(0, 4000))
+  return `${who}<previous>\n${prev}\n</previous>\n<task>\n${t}\n</task>\n`
+    + 'The previous message is context only: classify the work the task asks for now. A short reply that approves or continues the previous request is that work. '
+    + 'A small tweak to finished work (rename, adjust a value, change wording) or a short question about whether it is safe or correct is usually simple or moderate. '
+    + 'pushback is true only when the task rejects the previous answer; a new issue, a new request, or a negative word inside a request is not pushback. JSON only.'
 }
 
 /** The whole request, so the hook and the benchmark send the same thing. */
@@ -42,7 +66,7 @@ export function judgeRequest(task: string, model: string, ctx: JudgeContext = {}
     prompt: judgePrompt(task, ctx),
     maxTokens: JUDGE_MAX_TOKENS,
     effort: JUDGE_EFFORT,
-    timeoutMs: JUDGE_TIMEOUT_MS,
+    timeoutMs: ctx.main ? MAIN_JUDGE_TIMEOUT_MS : JUDGE_TIMEOUT_MS,
   }
 }
 

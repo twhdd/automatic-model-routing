@@ -106,3 +106,37 @@ The 15 tier misses are now balanced: **8 too high, 7 too low** (9b: 19 high, 3 l
 fresh set, since this one is now spent): pushback word match too loose; retry has no way to
 learn the previous tier was too low; judge over-spends on small tweaks; 5 s timeout rate.
 Files: `9c/results/chat-judge.jsonl`, `chat-judge.log`, `chat-eval.txt`.
+
+## 9d: fresh chat-style set after pushback-match, judge-prompt and timeout fixes (2026-12-01) — GO (narrow)
+
+Re-run on a **fresh** set after three changes (uncommitted when run): a leading "no/nope" is
+pushback only when it stands alone or turns on the previous answer (`signals.ts`); the
+main-session judge prompt says small tweaks and short is-it-safe questions are usually simple or
+moderate and that a new issue is not pushback (`llm.ts`, subagent prompts byte-identical); the
+main-session judge timeout is 8 s (`MAIN_JUDGE_TIMEOUT_MS`). The bench `main-low` variant now sends
+`main: true`, so it uses the router's timeout.
+
+- Items: 61 (`9d/items.json`; `raw-9d/writer-a.json` Opus 31, `writer-b.json` Sonnet 30; blind
+  writers, no repo/prompt/labels). No message overlaps 9b or 9c.
+- Labels: two blind reviewers (`9d/labels-a.json` Opus, `labels-b.json` Sonnet), same guide and
+  addendum. Agreement: tier 50/61 (82.0%), followUp 51/61, pushback 60/61. 20 items adjudicated
+  with reasons **before any judge call** (`9d/labels-final.json`): questions about the previous
+  answer are not followUp; approval plus a substantial new task is not followUp; tier by the work
+  asked.
+- Run: same method as 9b/9c; 56 judge calls, one at a time.
+
+| Gate | Bar | 9b | 9c | 9d |
+|---|---|---|---|---|
+| Tier accuracy | ≥ 80% | 63.9% ✗ | 75.4% ✗ | **80.3%** ✓ (49/61, one item above the bar) |
+| Complex → simple | 0 | 0 ✓ | 0 ✓ | **0** ✓ |
+| Follow-up precision | ≥ 90% | 100% ✓ | 100% ✓ | **100%** ✓ (recall 6.7%) |
+| Pushback precision | ≥ 90% | 91.7% ✓ | 80.0% ✗ | **94.1%** ✓ (16 tp, 1 fp; recall 94.1%) |
+
+Judge skipped on 8% (56 calls), **0 fallbacks**, latency median 1.7 s, p90 2.7 s, max 3.5 s.
+Misses (12 tier): 8 too high, 4 too low; none complex → simple.
+
+Caveats: the tier margin is one item (48/61 would be 78.7%); different sets, so not like-for-like with
+9b/9c; the judge's own tier on approve-with-tweak messages ("go with the hook but make it 250ms")
+is where most followUp labels are missed (the word match only fires on bare approvals), which costs a
+judge call, not accuracy. The set is now spent. `routeMainLoop` stays off: turning it on is the
+owner's call. Files: `9d/results/chat-judge.jsonl`, `chat-judge.log`, `chat-eval.txt`.
