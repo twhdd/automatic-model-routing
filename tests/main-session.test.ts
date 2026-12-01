@@ -74,6 +74,12 @@ describe('signals', () => {
     expect(isPushback('Notice the login flow', undefined)).toBe(false)               // "no" inside a word
     expect(isPushback('Fix the login bug')).toBe(false)
   })
+  test('a leading "no" that starts a new request is not pushback (9c db-21)', () => {
+    expect(isPushback('no tests cover the lexer either, can you add some there too')).toBe(false)
+    expect(isPushback('no other file uses this helper, can you inline it')).toBe(false)
+    for (const t of ['no', 'No.', 'nope, wrong file', 'no it still fails', 'no that is wrong', 'no you misunderstood', 'no i meant the other one', 'nope same failures, you didnt fix it', 'no again the same error'])
+      expect(isPushback(t)).toBe(true)
+  })
   test('Review Focus 5: pushback beats follow-up; non-English and code are neither', () => {
     expect(isFollowUp('no, the second one')).toBe(false)
     expect(isPushback('no, the second one')).toBe(true)

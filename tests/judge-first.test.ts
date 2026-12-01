@@ -6,7 +6,7 @@
 import { describe, expect, mock, test } from 'claude-code/testing'
 
 import { classify, safetyFloor } from '../src/classifier'
-import { JUDGE_EFFORT, JUDGE_SYSTEM, JUDGE_TIMEOUT_MS, judgeError, judgeRequest, parseJudge } from '../src/llm'
+import { JUDGE_EFFORT, JUDGE_SYSTEM, JUDGE_TIMEOUT_MS, MAIN_JUDGE_TIMEOUT_MS, judgeError, judgeRequest, parseJudge } from '../src/llm'
 
 const HAIKU = 'claude-haiku-5-5'
 const SONNET = 'claude-sonnet-5-5'
@@ -319,6 +319,19 @@ describe('judge context: the previous message (main session)', () => {
     expect(p.match(/<previous>/g)?.length).toBe(1)
     expect(p.match(/<task>/g)?.length).toBe(1)
     expect(p.match(/<\/task>/g)?.length).toBe(1)
+  })
+  test('main-session judge: longer timeout, subagent timeout unchanged (9c: 7 of 50 calls hit 5 s)', () => {
+    expect(judgeRequest('x', 'haiku').timeoutMs).toBe(JUDGE_TIMEOUT_MS)
+    expect(judgeRequest('x', 'haiku', { previous: 'p' }).timeoutMs).toBe(JUDGE_TIMEOUT_MS)
+    expect(judgeRequest('x', 'haiku', { main: true }).timeoutMs).toBe(MAIN_JUDGE_TIMEOUT_MS)
+    expect(MAIN_JUDGE_TIMEOUT_MS).toBeGreaterThan(JUDGE_TIMEOUT_MS)
+  })
+  test('main-session prompt with a previous message guides small tweaks and pushback; the system prompt is untouched', () => {
+    const p = judgeRequest('ok but rename it to fooBar', 'haiku', { previous: 'add a helper', main: true }).prompt
+    expect(p).toMatch(/small tweak/i)
+    expect(p).toMatch(/new issue|new request/i)
+    expect(judgeRequest('x', 'haiku', { main: true }).prompt).toBe(judgeRequest('x', 'haiku').prompt)
+    expect(judgeRequest('x', 'haiku', { previous: 'p', main: true }).system).toBe(JUDGE_SYSTEM)
   })
   test('a whitespace-only previous message keeps the original prompt', () => {
     expect(judgeRequest('do a thing', 'haiku', { previous: '  \n ' }).prompt).toBe(judgeRequest('do a thing', 'haiku').prompt)

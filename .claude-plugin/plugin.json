@@ -74,7 +74,7 @@
     "useModelClassifier": {
       "type": "boolean",
       "title": "Let a small model classify each task (judge-first)",
-      "description": "Ask the simple-tier model to classify every routed task (about 700 tokens, about 1.7 s, low effort, 5 s timeout). Its tier stands, up or down, except where a high-risk keyword sets a floor. If it fails or times out, the keyword classifier decides. Off: keywords only.",
+      "description": "Ask the simple-tier model to classify every routed task (about 700 tokens, about 1.7 s, low effort, 5 s timeout; 8 s for main-session messages). Its tier stands, up or down, except where a high-risk keyword sets a floor. If it fails or times out, the keyword classifier decides. Off: keywords only.",
       "default": true
     },
     "logLevel": {

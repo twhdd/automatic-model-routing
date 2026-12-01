@@ -15,7 +15,10 @@ export function similarity(a: string, b: string): number {
 
 // Pushback at the start of the message.
 const PUSHBACK_START = [
-  /^(no|nope|wrong|incorrect)\b(?!\s+(worries|problem|need|rush|thanks|thank))/,
+  // A bare "no"/"nope" only counts when it stands alone or turns on the previous answer
+  // ("no, ...", "no that...", "no it still..."); "no tests cover X" is a new request.
+  /^(no|nope)(?=\s*([,.!;:]|$)|\s+(that|that'?s|thats|it|it'?s|this|you|you'?re|still|not|wrong|incorrect|i|i'?m|same|again|didn'?t|doesn'?t)\b)/,
+  /^(wrong|incorrect)\b/,
   /^(that'?s|that is|thats|this is|this isn'?t|that isn'?t) (not|wrong|incorrect)\b/,
   /^try (it )?again\b/,
   /^(still|it'?s still) (broken|failing|wrong|not working)\b/,

@@ -21,6 +21,8 @@ export const JUDGE_SYSTEM = [
 export const JUDGE_MAX_TOKENS = 80
 export const JUDGE_EFFORT = 'low' as const
 export const JUDGE_TIMEOUT_MS = 5000
+/** Main session only: 9c had 7 of 50 calls time out at 5 s (p90 5.0 s). A late verdict beats a keyword fallback. */
+export const MAIN_JUDGE_TIMEOUT_MS = 8000
 
 export interface JudgeContext {
   /** The Agent call's subagent type, when the task is a subagent's. */
@@ -28,6 +30,8 @@ export interface JudgeContext {
   /** Main session: your previous message, so a short reply ("yes, do that")
    *  is judged as the work it continues. Never set for subagents. */
   previous?: string
+  /** The request is a main-session message: it gets the longer timeout. */
+  main?: boolean
 }
 
 const PREVIOUS_MAX = 1000
@@ -49,7 +53,9 @@ export function judgePrompt(task: string, ctx: JudgeContext = {}): string {
   if (!prev) return `${who}<task>\n${stripTaskTags(task.slice(0, 4000))}\n</task>\nClassify the work. JSON only.`
   const t = stripTags(task.slice(0, 4000))
   return `${who}<previous>\n${prev}\n</previous>\n<task>\n${t}\n</task>\n`
-    + 'The previous message is context only: classify the work the task asks for now. A short reply that approves or continues the previous request is that work. JSON only.'
+    + 'The previous message is context only: classify the work the task asks for now. A short reply that approves or continues the previous request is that work. '
+    + 'A small tweak to finished work (rename, adjust a value, change wording) or a short question about whether it is safe or correct is usually simple or moderate. '
+    + 'pushback is true only when the task rejects the previous answer; a new issue, a new request, or a negative word inside a request is not pushback. JSON only.'
 }
 
 /** The whole request, so the hook and the benchmark send the same thing. */
@@ -60,7 +66,7 @@ export function judgeRequest(task: string, model: string, ctx: JudgeContext = {}
     prompt: judgePrompt(task, ctx),
     maxTokens: JUDGE_MAX_TOKENS,
     effort: JUDGE_EFFORT,
-    timeoutMs: JUDGE_TIMEOUT_MS,
+    timeoutMs: ctx.main ? MAIN_JUDGE_TIMEOUT_MS : JUDGE_TIMEOUT_MS,
   }
 }
 

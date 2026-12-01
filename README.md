@@ -169,7 +169,7 @@ Every option appears as a row in the config menu. It can also be set in `~/.clau
 | `simpleModel` / `moderateModel` / `complexModel` | `haiku` / `sonnet` / `opus` | Alias or full model id per tier |
 | `defaultModel` | `sonnet` | Fallback when a tier's model is invalid or not allowed |
 | `moderateThreshold` / `complexThreshold` | `1` / `4` | Classifier score thresholds (complex must be above moderate) |
-| `useModelClassifier` | `true` | **Judge-first.** The simple-tier model classifies every routed task: one call of about 700 input and 50 output tokens, about 1.7 s median, `effort: low`, 5 s timeout. Its tier stands, up or down, above the keyword safety floors. On failure, timeout or a malformed reply, the keyword classifier decides. `false`: keywords only. Measured in [PHASE2_REPORT.md](PHASE2_REPORT.md). |
+| `useModelClassifier` | `true` | **Judge-first.** The simple-tier model classifies every routed task: one call of about 700 input and 50 output tokens, about 1.7 s median, `effort: low`, 5 s timeout (8 s for main-session messages). Its tier stands, up or down, above the keyword safety floors. On failure, timeout or a malformed reply, the keyword classifier decides. `false`: keywords only. Measured in [PHASE2_REPORT.md](PHASE2_REPORT.md). |
 | `logLevel` | `info` | `off`: nothing. `info`: status line and history. `debug`: also a toast per decision. |
 | `fallback` | `default` | `default`: use `defaultModel`. `passthrough`: leave the engine's own choice. |
 | `notify` | `status` | Main session. `status`: the status line shows the current model. `toast`: also a note on each switch. `silent`: nothing on screen, history only. Independent of `logLevel`. |
@@ -221,7 +221,7 @@ The three tier models should rise in capability (`simpleModel` ≤ `moderateMode
 - Read-only analysis can still be moderate or complex.
 - An explicit request for a model is followed.
 
-It answers strict JSON, `{"tier": "...", "reason": "...", "pushback": false}`. `pushback` is true only when the task says the previous answer was wrong; only main-session routing uses it, and a missing value reads as false. The request uses `effort: "low"`, at most 80 output tokens and a 5-second timeout.
+It answers strict JSON, `{"tier": "...", "reason": "...", "pushback": false}`. `pushback` is true only when the task says the previous answer was wrong; only main-session routing uses it, and a missing value reads as false. The request uses `effort: "low"`, at most 80 output tokens and a 5-second timeout (8 seconds for a main-session message).
 - **Its tier stands, up or down.** A task with no simple-task keywords can still be simple.
 - **Safety floors.** A few high-precision phrases can raise the judge's tier, never lower it. They are security flaws (injection, XSS/CSRF/SSRF, auth bypass, privilege escalation, path traversal, vulnerabilities, security review), races and deadlocks, data loss or corruption and double charges, and exactly-once, split-brain or distributed locks. These set a complex floor. Broad words such as "auth", "parallel" or "database" are not floors; the judge reads them in context. A floor word inside a cosmetic edit (a typo in the deadlock docs) doesn't bind.
 - **Fallback.** If the judge times out, fails, or answers out of format, the keyword classifier below decides. History marks it `FALLBACK to keywords: <why>`, so a fallback never looks like a judge verdict.
@@ -347,7 +347,7 @@ npx tsc -p .
 
 `npx tsc -p .` needs `.claude-plugin/types/`, which the engine writes the first time it loads the mod from this folder.
 
-**Simulated (automated, 237 tests).** The engine beneath the plugin is stubbed; no model is called.
+**Simulated (automated, 241 tests).** The engine beneath the plugin is stubbed; no model is called.
 - `tests/unit.test.ts`: classifier, config validation, router, `/route` parsing, redaction, history format.
 - `tests/p0.test.ts`: which agent types are routed (default, allowlisted, `"*"`, teammates, workflow agents, forks, definitions pinned to Opus or Haiku, overrides) and the parent-model cap (Haiku, Sonnet and Opus parents with and without evidence, explicit models and overrides not capped, downgrade protection, out-of-order tiers), and the cost policy: every parent model (Haiku, Sonnet, Opus) × every task level (simple, moderate, complex), no-evidence tasks, no downgrade of complex work when Opus is unavailable, `/route haiku|sonnet|opus` authoritative under every parent, explicit Agent models and excluded spawns left alone. The stub engine resolves a spawn's model the way Claude Code documents it: the hook's model, else the definition's, else the parent's.
 - `tests/integration.test.ts`: the real hooks module under Claude Code's own test host: subagent routing per tier, explicit model and forks left alone, override, off/on, history, opt-in main-session routing, invalid config, disabled config.
