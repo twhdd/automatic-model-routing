@@ -9,6 +9,7 @@ export type RouteCommand =
   | { kind: 'on' }
   | { kind: 'status' }
   | { kind: 'history'; count: number }
+  | { kind: 'stats'; baseline?: string }
   | { kind: 'clear-history' }
   | { kind: 'explain'; text: string; forceJudge: boolean }
   | { kind: 'help' }
@@ -21,6 +22,7 @@ export const ROUTE_HELP = [
   '/route off | on              pause or resume routing for this session',
   '/route explain [--judge] <task>   show how a task would be routed (--judge also asks the small model)',
   '/route history [n]           last n routing decisions in this project (default 15)',
+  '/route stats [model]         spend estimate from the history, compared with running it all on [model] (default: the session model)',
   '/route clear-history         forget this project\'s stored history',
 ].join('\n')
 
@@ -40,6 +42,14 @@ export function parseRouteArgs(args: string): RouteCommand {
       const n = arg === undefined ? 15 : Number(arg)
       if (!Number.isInteger(n) || n < 1 || n > 200) return { kind: 'error', message: 'history count must be 1-200' }
       return { kind: 'history', count: n }
+    }
+    case 'stats': {
+      if (parts.length > 2) return { kind: 'error', message: 'stats takes at most one model name' }
+      if (arg === undefined) return { kind: 'stats' }
+      if (!isWellFormedModel(arg)) {
+        return { kind: 'error', message: `"${String(arg).slice(0, 40)}" is not a Claude model name (use haiku, sonnet, opus, or a full id containing "claude")` }
+      }
+      return { kind: 'stats', baseline: arg }
     }
     case 'explain': {
       let rest = trimmed.slice(head.length).trim()

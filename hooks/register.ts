@@ -24,6 +24,7 @@ import { afterJudge, canEscalate, escalateMain, planMain, tierOfModel, type Main
 import { parseRouteArgs, ROUTE_HELP } from '../src/override'
 import { route, sameModel, spawnSkipReason, type Decision } from '../src/router'
 import { breakage, type BreakageState } from '../src/signals'
+import { summarizeHistory } from '../src/stats'
 
 const sessionState = atom(
   { plugin: 'automatic-model-router', key: 'session' } as const,
@@ -317,6 +318,17 @@ export const register: Register = (on, options) => {
         return { text: 'Routing resumed.' }
       case 'history':
         return { text: formatHistory(await $.store.get(runtime.historyKey), cmd.count) }
+      case 'stats': {
+        let baseline = cmd.baseline
+        if (!baseline) {
+          try { baseline = await $.session.model() } catch { baseline = undefined }
+        }
+        try {
+          return { text: summarizeHistory(await $.store.get(runtime.historyKey), config.prices, baseline) }
+        } catch {
+          return { text: 'Could not read the routing history to estimate spend.' }
+        }
+      }
       case 'clear-history':
         await $.store.delete(runtime.historyKey)
         return { text: 'Routing history for this project cleared.' }

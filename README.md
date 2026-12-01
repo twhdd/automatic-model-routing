@@ -150,6 +150,7 @@ Once loaded it works on its own. The `/route` command controls it for the curren
 | `/route off` / `/route on` | Pause or resume routing for this session (`on` and `auto` also clear main-session caution) |
 | `/route explain [--judge] <task>` | Show how a task would be routed and why, without running it. `--judge` also asks the small model (one Haiku call). |
 | `/route history [n]` | Last *n* decisions **in this project** (default 15): tier, routed model, automatic or manual, reason, the model that actually answered, tokens, any fallback |
+| `/route stats [model]` | Estimated spend from this project's stored history (up to the newest 200 decisions), by model plus the judge, compared with the same tokens all on *model* (default: the session model, which may itself be a routed one; name `opus` or similar to be sure). An estimate: list prices, no cache-lifetime effects, no 100k-token tier. |
 | `/route clear-history` | Delete this project's stored history |
 
 When main-session routing is on, the status line shows the current model and tier, e.g. `⇢ haiku (simple)`. The `notify` option changes this: `toast` also shows a short note whenever the model switches (`→ haiku: …`, `↑ sonnet: you pushed back`), and `silent` shows nothing (everything is still in `/route history`).
@@ -347,12 +348,13 @@ npx tsc -p .
 
 `npx tsc -p .` needs `.claude-plugin/types/`, which the engine writes the first time it loads the mod from this folder.
 
-**Simulated (automated, 241 tests).** The engine beneath the plugin is stubbed; no model is called.
+**Simulated (automated, 257 tests).** The engine beneath the plugin is stubbed; no model is called.
 - `tests/unit.test.ts`: classifier, config validation, router, `/route` parsing, redaction, history format.
 - `tests/p0.test.ts`: which agent types are routed (default, allowlisted, `"*"`, teammates, workflow agents, forks, definitions pinned to Opus or Haiku, overrides) and the parent-model cap (Haiku, Sonnet and Opus parents with and without evidence, explicit models and overrides not capped, downgrade protection, out-of-order tiers), and the cost policy: every parent model (Haiku, Sonnet, Opus) × every task level (simple, moderate, complex), no-evidence tasks, no downgrade of complex work when Opus is unavailable, `/route haiku|sonnet|opus` authoritative under every parent, explicit Agent models and excluded spawns left alone. The stub engine resolves a spawn's model the way Claude Code documents it: the hook's model, else the definition's, else the parent's.
 - `tests/integration.test.ts`: the real hooks module under Claude Code's own test host: subagent routing per tier, explicit model and forks left alone, override, off/on, history, opt-in main-session routing, invalid config, disabled config.
 - `tests/regression.test.ts`: one test per bug found in QA, the tuning corpus (`tests/corpus.ts`), and the Phase 1 held-out set (`tests/holdout.ts`).
 - `tests/judge-first.test.ts`: Phase 2 judge-first behaviour through the real hooks: the judge places tasks in all three tiers and can lower or raise the keyword tier; safety floors (and their cosmetic-edit exception); explicit models, overrides and unrouted types skip the judge; timeout, failure, malformed and unknown-tier replies fall back to keywords and are logged as a fallback; the request settings; the parent policy; parallel and concurrent spawns judged independently.
+- `tests/stats.test.ts`: `/route stats` pricing: per-model spend from stored tokens, judge calls, the baseline comparison (saved or cost more), unpriced models, malformed entries.
 - `tests/main-session.test.ts`: the main-session modules: the cost estimate against the design's worked examples, config options, follow-up/pushback/breakage word lists, caution, and the per-message decision.
 - `tests/main-session-integration.test.ts`: main-session routing through the real hooks: per-message tiers, the cost check keeping warm Opus, follow-ups without a judge call, the judge seeing the previous message, word-matched and judge-reported pushback (same-tier retry, then up a tier), breakage mid-turn and carried to the next turn, one tier per turn, denials and read-only tools, caution surviving a restart and relaxing, the three `notify` modes, and history fields.
 - `audit/phase2/`: the Phase 2 benchmark (dataset, blind labels, judge-variant runner, evaluator, raw results). Real model calls; see [PHASE2_REPORT.md](PHASE2_REPORT.md).
