@@ -5,6 +5,7 @@ import { describe, expect, test } from 'claude-code/testing'
 
 import { classify } from '../src/classifier'
 import { DEFAULT_CONFIG, isAllowedModel, parseConfig, readAllowlist } from '../src/config'
+import { DEFAULT_PRICES } from '../src/cost'
 import { appendEntry, attachOutcome, formatHistory, redact, type RouteLogEntry } from '../src/logger'
 import { parseRouteArgs } from '../src/override'
 import { route } from '../src/router'
@@ -162,6 +163,10 @@ describe('override command parsing', () => {
     expect(parseRouteArgs('auto')).toEqual({ kind: 'auto' })
     expect(parseRouteArgs('history 5')).toEqual({ kind: 'history', count: 5 })
     expect(parseRouteArgs('history 0').kind).toBe('error')
+    expect(parseRouteArgs('stats')).toEqual({ kind: 'stats' })
+    expect(parseRouteArgs('stats opus')).toEqual({ kind: 'stats', baseline: 'opus' })
+    expect(parseRouteArgs('stats gpt-4').kind).toBe('error')
+    expect(parseRouteArgs('stats opus sonnet').kind).toBe('error')
     expect(parseRouteArgs('opus now please').kind).toBe('error')
     expect(parseRouteArgs('`rm -rf`').kind).toBe('error')
   })
@@ -182,5 +187,34 @@ describe('logger', () => {
     expect(h[199]?.outcome?.reason).toBe('answer')
     expect(formatHistory(h, 3)).toContain('10 in + 0 cache-read + 0 cache-write, 2 out')
     expect(formatHistory([], 3)).toBe('No routing decisions recorded yet.')
+  })
+})
+
+describe('config: main-session options', () => {
+  test('defaults', () => {
+    const { config, warnings } = parseConfig({})
+    expect(config.notify).toBe('status')
+    expect(config.costAwareSwitching).toBe(true)
+    expect(config.switchHorizon).toBe(3)
+    expect(config.cacheTtlMinutes).toBe(60)
+    expect(config.cautionCleanTurns).toBe(5)
+    expect(config.prices).toEqual(DEFAULT_PRICES)
+    expect(config.routeMainLoop).toBe(false)
+    expect(warnings).toEqual([])
+  })
+  test('valid values are taken', () => {
+    const { config } = parseConfig({ notify: 'toast', costAwareSwitching: false, switchHorizon: 5, cacheTtlMinutes: 5, cautionCleanTurns: 2 })
+    expect([config.notify, config.costAwareSwitching, config.switchHorizon, config.cacheTtlMinutes, config.cautionCleanTurns]).toEqual(['toast', false, 5, 5, 2])
+  })
+  test('out-of-range values fall back with a warning', () => {
+    const { config, warnings } = parseConfig({ notify: 'loud', switchHorizon: 0, cacheTtlMinutes: 0, cautionCleanTurns: 99 })
+    expect([config.notify, config.switchHorizon, config.cacheTtlMinutes, config.cautionCleanTurns]).toEqual(['status', 3, 60, 5])
+    expect(warnings.length).toBe(4)
+  })
+  test('priceWeights: valid JSON overrides, invalid warns and keeps defaults', () => {
+    expect(parseConfig({ priceWeights: JSON.stringify({ ...DEFAULT_PRICES, cacheWrite: 2 }) }).config.prices.cacheWrite).toBe(2)
+    const bad = parseConfig({ priceWeights: '{nope' })
+    expect(bad.config.prices).toEqual(DEFAULT_PRICES)
+    expect(bad.warnings.length).toBe(1)
   })
 })

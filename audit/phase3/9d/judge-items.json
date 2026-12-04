@@ -1,0 +1,282 @@
+[
+ {
+  "id": "ea-01",
+  "text": "go with the custom hook, dont want lodash just for this",
+  "previous": "add a debounce to the search input in our react app, its firing a request on every keystroke"
+ },
+ {
+  "id": "ea-02",
+  "text": "still dying. memory climbs exactly the same way, max_tasks_per_child didnt change anything. i checked flower and the child procs are getting recycled fine so its something in the parent",
+  "previous": "our celery workers keep dying with OOM after a few hours, can you find the leak"
+ },
+ {
+  "id": "ea-03",
+  "text": "does this encrypt at rest too or do i need to add the sse config separately",
+  "previous": "write a terraform module for an s3 bucket with versioning and a lifecycle rule to move stuff to glacier after 90 days"
+ },
+ {
+  "id": "ea-04",
+  "text": "thx. unrelated but can u set up a github action that runs golangci-lint on every PR, fail the check if there are new issues",
+  "previous": "rename the `usr` variable to `user` across the auth controller"
+ },
+ {
+  "id": "ea-05",
+  "text": "nothing reads shipped_at yet, wire it into the order serializer and show it in the admin orders list",
+  "previous": "migrate the orders table to add a nullable shipped_at timestamp column"
+ },
+ {
+  "id": "ea-06",
+  "text": "ok but cap it at 3 attempts, 5 is way too many inside a webhook, stripe will time us out",
+  "previous": "add retry with exponential backoff to the outbound calls in our stripe webhook handler"
+ },
+ {
+  "id": "ea-07",
+  "text": "ok thats back to normal. now the bigger thing: events is ~400M rows and growing fast, i want to move it to monthly range partitions without downtime. we cant hold a lock on it for more than a couple seconds. plan the whole thing incl backfill, keeping writes flowing during the copy, and how the app cuts over",
+  "previous": "why is the events dashboard query suddenly taking 40s, it was like 300ms last week"
+ },
+ {
+  "id": "ea-08",
+  "text": "that made it worse lol, now it jumps AND flickers. the items already had ids from the server, you're generating a fresh UUID every time the model is decoded",
+  "previous": "the swiftui list jumps back to the top every time one item updates"
+ },
+ {
+  "id": "ea-09",
+  "text": "zustand. set it up",
+  "previous": "should we use zustand or redux toolkit for the new analytics dashboard state"
+ },
+ {
+  "id": "ea-10",
+  "text": "is masking the irq during the read gonna mess with my 1khz control timer? that one cant jitter more than like 20us",
+  "previous": "add a mutex around the shared ring buffer thats written in the uart isr and read in the main loop"
+ },
+ {
+  "id": "ea-11",
+  "text": "can you write a quick python script that pulls our s3 access logs for the last 7 days and counts 4xx responses per path, spit out a csv sorted by count",
+  "previous": "fix the typo in the README install section"
+ },
+ {
+  "id": "ea-13",
+  "text": "the search endpoint doesnt have any pagination either and it returns like 5k rows sometimes. do the same there but cursor based, results change too often for offsets",
+  "previous": "add pagination to the /api/products endpoint"
+ },
+ {
+  "id": "ea-14",
+  "text": "looks good, change retention to 14 days and have it log what it deleted to syslog via logger",
+  "previous": "write a bash script that gzips logs in /var/log/myapp older than 7 days"
+ },
+ {
+  "id": "ea-15",
+  "text": "ok now we need refresh token rotation with reuse detection, if an already-used refresh token shows up revoke the whole token family. problem is people have multiple tabs open and they all refresh at the same time when the access token expires, i dont want them logging each other out. how do we handle that race",
+  "previous": "add refresh tokens to our jwt auth"
+ },
+ {
+  "id": "ea-16",
+  "text": "does dropna=False exist in pandas 1.0? we're stuck on 1.0.5 in prod",
+  "previous": "why does my pandas groupby silently drop rows where the key is NaN"
+ },
+ {
+  "id": "ea-17",
+  "text": "you missed the point, its already viewModelScope. the problem is the fragment side, i collect the flow with lifecycleScope.launch and it keeps collecting while the app is in the background",
+  "previous": "kotlin: the fetch in my viewmodel keeps running after i leave the screen"
+ },
+ {
+  "id": "ea-18",
+  "text": "do the rwmutex, we can shard later if it shows up in profiles",
+  "previous": "data race in our go rate limiter, tests are flaky under -race"
+ },
+ {
+  "id": "ea-19",
+  "text": "nice that was it. different thing - how do i stop vscode from reformatting yaml files on save, but only yaml",
+  "previous": "we get intermittent 502s from the payments service behind the ALB, only under load"
+ },
+ {
+  "id": "ea-20",
+  "text": "nothing tests the cache layer either and thats where most of our prod bugs come from. add tests there too, mock redis, cover ttl expiry and the stampede lock",
+  "previous": "add unit tests for the price calculator"
+ },
+ {
+  "id": "ea-21",
+  "text": "yes go with that but 5k batches, and add a --dry-run flag that just prints how many rows each batch would touch",
+  "previous": "write a migration that backfills user.display_name from first_name + last_name, its about 12M rows"
+ },
+ {
+  "id": "ea-22",
+  "text": "didnt work, still nan around step 4200. i logged everything and the grads are fine right up until the loss itself goes nan. could it be the torch.log in my custom loss when preds hit exactly 0?",
+  "previous": "training loss goes to nan after about epoch 3, pytorch"
+ },
+ {
+  "id": "ea-23",
+  "text": "why not just iter_mut here, wouldnt that be simpler?",
+  "previous": "rust borrow checker error when i push to a vec while iterating over it"
+ },
+ {
+  "id": "ea-24",
+  "text": "split looks fine. now the hard part: half the codebase does `from utils import x`, and we have a plugin system that loads callables by dotted path from config files sitting on customer installs we cant touch. plan a migration that keeps old paths working with deprecation warnings for 2 releases, then update every internal import",
+  "previous": "split our giant utils.py into smaller modules"
+ },
+ {
+  "id": "ea-25",
+  "text": "cool. separate q, whats the cleanest way to generate typescript types from our openapi spec for the frontend",
+  "previous": "our websocket chat drops messages whenever one of the nodes restarts"
+ },
+ {
+  "id": "ea-26",
+  "text": "thats not it. concurrencyPolicy only stops overlapping runs of the same CronJob. the scheduler is embedded in the app (apscheduler) and both pods fire it. i need a lock or idempotency on the charge itself",
+  "previous": "nightly billing job charged some customers twice since we scaled the api to 2 replicas"
+ },
+ {
+  "id": "ea-27",
+  "text": "thanks. it also breaks on windows when the output path has spaces, the export command just says file not found. separate bug, can you look",
+  "previous": "add a --verbose flag to the cli"
+ },
+ {
+  "id": "ea-28",
+  "text": "yeah do both of those, skip the provider thing for now",
+  "previous": "flutter app takes 4s to first frame on cold start"
+ },
+ {
+  "id": "ea-29",
+  "text": "good, call it monthly_active_users_by_plan instead and exclude our internal test accounts (email like '%@ourco.internal')",
+  "previous": "write a sql view for monthly active users per plan"
+ },
+ {
+  "id": "ea-30",
+  "text": "is it a problem that express.json() runs globally before this? some routes need the parsed body",
+  "previous": "verify github webhook signatures in our express app"
+ },
+ {
+  "id": "ea-31",
+  "text": "same error. its import/order, thats not a formatting rule, eslint-config-prettier doesnt touch it",
+  "previous": "eslint keeps complaining about import order after i ran prettier"
+ },
+ {
+  "id": "eb-01",
+  "text": "thanks. now add a loading skeleton to the dashboard page while the stats fetch",
+  "previous": "rename the useAuth hook file to useSession.ts"
+ },
+ {
+  "id": "eb-02",
+  "text": "go with the hook but make it 250ms",
+  "previous": "how do i debounce the search input in react"
+ },
+ {
+  "id": "eb-05",
+  "text": "will this work with the requirements.txt that has psycopg2 not psycopg2-binary?",
+  "previous": "write a dockerfile for my flask app"
+ },
+ {
+  "id": "eb-06",
+  "text": "what happens to counts if redis fails over to the replica? do we lose the window state",
+  "previous": "design a rate limiter for our public api, we run 12 pods behind a load balancer"
+ },
+ {
+  "id": "eb-08",
+  "text": "ok implement the upsert approach. also there are ~40M rows already duplicated in the warehouse table, need to dedupe those without locking it for hours",
+  "previous": "our etl job double counts rows when it restarts after a failure"
+ },
+ {
+  "id": "eb-09",
+  "text": "how do i extract just one folder from a tar.gz",
+  "previous": "what does the -x flag do in tar"
+ },
+ {
+  "id": "eb-10",
+  "text": "i asked for pytest not jest, this is a python repo",
+  "previous": "write unit tests for the parseInvoice function"
+ },
+ {
+  "id": "eb-11",
+  "text": "yes but also cache node_modules and drop node 18",
+  "previous": "set up github actions to run tests on PRs"
+ },
+ {
+  "id": "eb-12",
+  "text": "none of the card effects are implemented yet, only the base deck. write the effect system so new cards can be added from data files",
+  "previous": "how should i structure state for a multiplayer card game in unity"
+ },
+ {
+  "id": "eb-13",
+  "text": "i tried the external supply and its still resetting",
+  "previous": "why does my arduino reset when the servo moves"
+ },
+ {
+  "id": "eb-14",
+  "text": "nice. any reason you used to_string_pretty instead of the compact one?",
+  "previous": "add a --json flag to my rust cli"
+ },
+ {
+  "id": "eb-15",
+  "text": "option 2 for the addresses, jsonb column. start with the backfill script",
+  "previous": "migrate our mongo users collection to postgres"
+ },
+ {
+  "id": "eb-16",
+  "text": "no api docs exist for the billing endpoints. can you write openapi for them from the controllers",
+  "previous": "explain what this regex does ^(?=.*[A-Z])(?=.*\\d).{8,}$"
+ },
+ {
+  "id": "eb-17",
+  "text": "hm the screen reader still doesnt announce the error message",
+  "previous": "make the login form accessible"
+ },
+ {
+  "id": "eb-18",
+  "text": "sure go ahead, and add a test that hammers it with 20 concurrent workers",
+  "previous": "there is a race condition in our job queue worker, two workers sometimes pick the same job"
+ },
+ {
+  "id": "eb-19",
+  "text": "lint passes for the old rules but now fails on a different rule, import/no-unresolved on every alias import",
+  "previous": "switch the eslint config to flat config"
+ },
+ {
+  "id": "eb-20",
+  "text": "the actor one. call it ResponseStore instead",
+  "previous": "what's a good way to cache api responses in a swiftui app"
+ },
+ {
+  "id": "eb-21",
+  "text": "did all that, loss is still nan, now at epoch 2",
+  "previous": "our pytorch training loss goes nan after epoch 3"
+ },
+ {
+  "id": "eb-22",
+  "text": "that broke the charts, they're all unreadable on dark now",
+  "previous": "add a dark mode toggle"
+ },
+ {
+  "id": "eb-23",
+  "text": "and delete them all except develop",
+  "previous": "how do i list all branches that are merged into main"
+ },
+ {
+  "id": "eb-24",
+  "text": "fix all three. none of the other endpoints validate input either so i guess we need a general approach there too, maybe zod schemas per route",
+  "previous": "review our jwt auth middleware"
+ },
+ {
+  "id": "eb-25",
+  "text": "is the contrast ok for white text on that",
+  "previous": "change the button color to our brand blue #1E56A0"
+ },
+ {
+  "id": "eb-26",
+  "text": "i said kms encryption not aes256, check the variables again",
+  "previous": "write a terraform module for an s3 bucket with versioning"
+ },
+ {
+  "id": "eb-27",
+  "text": "actually different thing: i need to build a dashboard that shows daily active users from our events table, grouped by country, with a 7 day rolling avg. what sql",
+  "previous": "how to read a csv in pandas with a weird delimiter"
+ },
+ {
+  "id": "eb-28",
+  "text": "looks right. now what if payment succeeds but inventory reservation fails? we need a proper compensation story, probably a saga, and it has to survive process restarts",
+  "previous": "refactor the order service so payment and inventory aren't tangled"
+ },
+ {
+  "id": "eb-30",
+  "text": "yeah atomic makes sense, use that. replace it in metrics.go",
+  "previous": "should i use a mutex or channel here for the shared counter"
+ }
+]

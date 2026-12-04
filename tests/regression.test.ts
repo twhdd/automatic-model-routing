@@ -77,10 +77,15 @@ describe('model names (Tests 2-3)', () => {
 })
 
 describe('judge, explain, history keys', () => {
-  test('judge reply parsing', () => {
-    expect(parseJudge('complex')).toBe('complex')
-    expect(parseJudge(' Moderate.')).toBe('moderate')
-    expect(parseJudge('hard')).toBe(undefined)
+  test('judge reply parsing (strict JSON)', () => {
+    expect(parseJudge('{"tier":"complex","reason":"race"}')).toEqual({ tier: 'complex', reason: 'race', pushback: false })
+    expect(parseJudge('```json\n{"tier":"simple","reason":"typo"}\n```')).toEqual({ tier: 'simple', reason: 'typo', pushback: false })
+    expect(parseJudge('{"tier":"moderate"}')).toEqual({ tier: 'moderate', reason: '', pushback: false })
+    expect(parseJudge('complex')).toBe(undefined) // a bare word is out of format
+    expect(parseJudge('I think {"tier":"simple"}')).toBe(undefined) // prose around the JSON
+    expect(parseJudge('{"tier":"hard"}')).toBe(undefined)
+    expect(parseJudge('{"tier":')).toBe(undefined)
+    expect(parseJudge('')).toBe(undefined)
   })
   test('/route explain parsing', () => {
     expect(parseRouteArgs('explain --judge Fix the deadlock')).toEqual({ kind: 'explain', text: 'Fix the deadlock', forceJudge: true })
@@ -96,7 +101,11 @@ describe('judge, explain, history keys', () => {
 
 const START = { cwd: '/proj', surface: 'terminal', isInteractive: true } as const
 
-function engine(on: any, opts: { root?: () => string; allow?: string[]; judge?: string; judgeDelayMs?: number; failModel?: string; deadModel?: string } = {}) {
+// The judge answers in its JSON format; `judge` is the tier it gives (or a
+// function of the prompt), default simple.
+const verdict = (tier: string) => JSON.stringify({ tier, reason: 'test' })
+
+function engine(on: any, opts: { root?: () => string; allow?: string[]; judge?: string | ((prompt: string) => string); judgeDelayMs?: number; failModel?: string; deadModel?: string } = {}) {
   const spawned: (string | undefined)[] = []
   const steps: string[] = []
   const judged: string[] = []
@@ -112,7 +121,8 @@ function engine(on: any, opts: { root?: () => string; allow?: string[]; judge?: 
   on('model.complete', async (_: unknown, e: { prompt: string }) => {
     judged.push(String(e.prompt))
     for (let i = 0; i < (opts.judgeDelayMs ?? 0); i++) await Promise.resolve() // yield, so parallel calls overlap
-    return { value: { isAnswered: true, text: opts.judge ?? 'complex', usage: { input_tokens: 180, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } } }
+    const tier = typeof opts.judge === 'function' ? opts.judge(String(e.prompt)) : (opts.judge ?? 'simple')
+    return { value: { isAnswered: true, text: verdict(tier), usage: { input_tokens: 180, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } } }
   })
   on('agent.spawn', (_: unknown, e: { model?: string }) => {
     spawned.push(e.model)
@@ -202,15 +212,15 @@ test('main session: a routed model that fails before output re-runs unchanged (T
   expect(steps).toEqual(['haiku', 'claude-sonnet-5-5', 'claude-sonnet-5-5'])
 })
 
-test('judge: consulted only for no-evidence/ambiguous tasks when enabled, and can raise (Test 1)', { options: { useModelClassifier: true } }, async ($, on) => {
+test('judge-first: every eligible task is judged, and the judge can raise (Phase 2)', { options: { useModelClassifier: true } }, async ($, on) => {
   const { spawned, judged } = engine(on, { judge: 'complex' })
   await $.session.start(START)
-  await spawn($, 'Users occasionally see each other\'s carts.') // no evidence → judged
-  await spawn($, 'Fix the typo in the README') // clear simple → not judged
-  expect(judged.length).toBe(1)
-  expect(spawned).toEqual(['opus', 'haiku'])
+  await spawn($, 'Users occasionally see each other\'s carts.') // no keyword evidence
+  await spawn($, 'Fix the typo in the README') // clear keyword evidence: judged all the same
+  expect(judged.length).toBe(2)
+  expect(spawned).toEqual(['opus', 'opus'])
   const h = await cmd($, 'history 2')
-  expect(h.text).toContain('judge haiku: complex (180 in / 1 out tokens)')
+  expect(h.text).toContain('judge haiku: complex (test) (180 in / 1 out tokens')
 })
 
 test('judge: off when disabled; /route explain --judge forces one', { options: { useModelClassifier: false } }, async ($, on) => {
@@ -222,14 +232,14 @@ test('judge: off when disabled; /route explain --judge forces one', { options: {
   const x = await cmd($, 'explain --judge Users occasionally see each other\'s carts.')
   expect(judged.length).toBe(1)
   expect(x.text).toContain('Tier: complex')
-  expect(x.text).toContain('no evidence')
+  expect(x.text).toContain('judge: complex (test)')
 })
 
-test('judge cannot lower a tier', { options: { useModelClassifier: true } }, async ($, on) => {
+test('judge-first: the judge can lower a tier (Phase 2; was "cannot lower")', { options: { useModelClassifier: true } }, async ($, on) => {
   const { spawned } = engine(on, { judge: 'simple' })
   await $.session.start(START)
-  await spawn($, 'Users occasionally see each other\'s carts.')
-  expect(spawned).toEqual(['sonnet'])
+  await spawn($, 'Write unit tests for the cart reducer') // keywords alone: moderate
+  expect(spawned).toEqual(['haiku'])
 })
 
 test('history is kept per project (Test 6)', async ($, on) => {
@@ -288,15 +298,16 @@ test('a working routed model is not re-run, and unrouted subagents are untouched
 // ---- Phase 3: concurrency and unnecessary calls ----
 
 test('parallel subagents are each judged and each logged (Phase 3 race)', async ($, on) => {
-  const { spawned, judged } = engine(on, { judge: 'complex', judgeDelayMs: 20 })
+  const { spawned, judged } = engine(on, { judge: p => (p.includes('README') ? 'simple' : 'complex'), judgeDelayMs: 20 })
   await $.session.start(START)
   await Promise.all([
     spawn($, 'Users occasionally see each other\'s carts.'),
     spawn($, 'The totals page shows the wrong number for some customers.'),
     spawn($, 'Fix the typo in the README'),
   ])
-  expect(judged.length).toBe(2) // the typo task has clear evidence: not judged
+  expect(judged.length).toBe(3) // judge-first: every task
   expect(spawned.filter(m => m === 'opus').length).toBe(2)
+  expect(spawned.filter(m => m === 'haiku').length).toBe(1)
   const h = (await cmd($, 'history 10')).text
   expect(h).toContain('(3 of 3;')
   expect(h).toContain('Users occasionally')

@@ -1,0 +1,429 @@
+[
+ {
+  "id": "ea-01",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "small custom hook"
+ },
+ {
+  "id": "ea-02",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "leak diagnosis, prior fix failed"
+ },
+ {
+  "id": "ea-03",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "factual config lookup"
+ },
+ {
+  "id": "ea-04",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new CI workflow"
+ },
+ {
+  "id": "ea-05",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new multi-layer wiring task"
+ },
+ {
+  "id": "ea-06",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "change constant"
+ },
+ {
+  "id": "ea-07",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "zero-downtime partition migration plan"
+ },
+ {
+  "id": "ea-08",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "fix identity bug, prior made worse"
+ },
+ {
+  "id": "ea-09",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "set up store from chosen option"
+ },
+ {
+  "id": "ea-10",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "ISR latency and jitter reasoning"
+ },
+ {
+  "id": "ea-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "script with logic"
+ },
+ {
+  "id": "ea-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "physics fix, prior failed"
+ },
+ {
+  "id": "ea-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "cursor pagination new endpoint"
+ },
+ {
+  "id": "ea-14",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "config change plus logger"
+ },
+ {
+  "id": "ea-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "token rotation race, security"
+ },
+ {
+  "id": "ea-16",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "version fact lookup"
+ },
+ {
+  "id": "ea-17",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "lifecycle collection fix, misunderstood"
+ },
+ {
+  "id": "ea-18",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply chosen mutex fix"
+ },
+ {
+  "id": "ea-19",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "editor setting lookup"
+ },
+ {
+  "id": "ea-20",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "tests with mocks"
+ },
+ {
+  "id": "ea-21",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "approve plus flag tweaks"
+ },
+ {
+  "id": "ea-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "nan debug, prior failed"
+ },
+ {
+  "id": "ea-23",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain borrow tradeoff"
+ },
+ {
+  "id": "ea-24",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "compat migration plan across codebase"
+ },
+ {
+  "id": "ea-25",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "tooling lookup"
+ },
+ {
+  "id": "ea-26",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "double-charge idempotency"
+ },
+ {
+  "id": "ea-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new platform bug"
+ },
+ {
+  "id": "ea-28",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply chosen optimizations"
+ },
+ {
+  "id": "ea-29",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "rename and filter"
+ },
+ {
+  "id": "ea-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "middleware ordering question"
+ },
+ {
+  "id": "ea-31",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "config fix, prior wrong"
+ },
+ {
+  "id": "eb-01",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new UI skeleton"
+ },
+ {
+  "id": "eb-02",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "chosen option, constant tweak"
+ },
+ {
+  "id": "eb-03",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "create proposed index"
+ },
+ {
+  "id": "eb-04",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "timeout fix, prior unmet"
+ },
+ {
+  "id": "eb-05",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "dependency question"
+ },
+ {
+  "id": "eb-06",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "failover consistency of distributed limiter"
+ },
+ {
+  "id": "eb-07",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "wrong file, find real crash"
+ },
+ {
+  "id": "eb-08",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "idempotent ETL plus 40M dedupe"
+ },
+ {
+  "id": "eb-09",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "tar lookup"
+ },
+ {
+  "id": "eb-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "redo tests in pytest"
+ },
+ {
+  "id": "eb-11",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "small workflow tweaks"
+ },
+ {
+  "id": "eb-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "data-driven effect system"
+ },
+ {
+  "id": "eb-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "hardware fix failed"
+ },
+ {
+  "id": "eb-14",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain a choice"
+ },
+ {
+  "id": "eb-15",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "production data migration backfill"
+ },
+ {
+  "id": "eb-16",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "openapi from controllers"
+ },
+ {
+  "id": "eb-17",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "a11y fix not working"
+ },
+ {
+  "id": "eb-18",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "concurrency fix plus test"
+ },
+ {
+  "id": "eb-19",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "new lint failure from change"
+ },
+ {
+  "id": "eb-20",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "choice and rename"
+ },
+ {
+  "id": "eb-21",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "nan persists, prior failed"
+ },
+ {
+  "id": "eb-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "regression in charts"
+ },
+ {
+  "id": "eb-23",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply branch delete"
+ },
+ {
+  "id": "eb-24",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "security fixes plus validation rollout"
+ },
+ {
+  "id": "eb-25",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "contrast check"
+ },
+ {
+  "id": "eb-26",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "variable fix, ignored requirement"
+ },
+ {
+  "id": "eb-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new rolling avg query"
+ },
+ {
+  "id": "eb-28",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "durable saga design"
+ },
+ {
+  "id": "eb-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "pause not working"
+ },
+ {
+  "id": "eb-30",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply atomic in one file"
+ }
+]

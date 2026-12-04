@@ -93,6 +93,15 @@ test('/route history shows decisions with manual vs automatic source', async ($,
   expect(h.text).toContain('[manual]')
 })
 
+test('/route stats runs on a history with no token data, and rejects a non-Claude baseline', async ($, on) => {
+  engine(on)
+  await $.session.start(START)
+  await spawn($, 'Fix the typo in the README heading')
+  const s = await runRoute($, 'stats')
+  expect(s.text).toMatch(/no token data/i)
+  expect((await runRoute($, 'stats gpt-4')).text).toMatch(/not a Claude model/i)
+})
+
 test('main session is not routed by default', async ($, on) => {
   const { steps } = engine(on)
   await $.session.start(START)
@@ -157,3 +166,12 @@ function runRoute($: any, args: string) {
     presentation: { isFullscreen: false, columns: 100 },
   })
 }
+
+test('/route status shows the main-session options', { options: { routeMainLoop: true } }, async ($, on) => {
+  engine(on)
+  await $.session.start(START)
+  const status = (await runRoute($, 'status')).text as string
+  expect(status).toContain('notify: status')
+  expect(status).toContain('cost-aware switching: on')
+  expect(status).toContain('caution: none')
+})

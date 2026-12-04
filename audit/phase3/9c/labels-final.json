@@ -1,0 +1,446 @@
+[
+ {
+  "id": "da-01",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "approves idempotency + offset-ordering fix for duplicate payment processing"
+ },
+ {
+  "id": "da-02",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "approves zero-downtime schema migration; keeping old table is a minor tweak"
+ },
+ {
+  "id": "da-03",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "applies ISR/main-loop race fix with barriers and critical section"
+ },
+ {
+  "id": "da-04",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement security-sensitive refresh token family revoke-on-reuse"
+ },
+ {
+  "id": "da-05",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "continues a concurrency race fix (non-atomic slot counter); guide: races are complex; approval takes the proposed work's tier",
+  "adjudicated": true
+ },
+ {
+  "id": "da-06",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "execute terraform state surgery on shared prod/staging state"
+ },
+ {
+  "id": "da-07",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "da-08",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "commit a typo fix"
+ },
+ {
+  "id": "da-09",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "da-10",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "da-11",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "push a trivial change"
+ },
+ {
+  "id": "da-12",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "picks cursor pagination; implementing it is a bounded feature"
+ },
+ {
+  "id": "da-13",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "new persistence behaviour (async load on start, storage), not a one-line change",
+  "adjudicated": true
+ },
+ {
+  "id": "da-14",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "builds a partitioned parquet writer, new behaviour",
+  "adjudicated": true
+ },
+ {
+  "id": "da-15",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "selects an already-offered output format and changes an exit code; two small edits",
+  "adjudicated": true
+ },
+ {
+  "id": "da-16",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "classic CSS centering fix; Haiku very likely right first time",
+  "adjudicated": true
+ },
+ {
+  "id": "da-17",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "previous diagnosis wrong; intermittent flaky scheduler tests"
+ },
+ {
+  "id": "da-18",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "restrict retries to throttling errors as originally asked"
+ },
+ {
+  "id": "da-19",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "signing config change did not take effect; debug gradle config"
+ },
+ {
+  "id": "da-20",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "leak not fixed; slow heap growth under load needs real diagnosis"
+ },
+ {
+  "id": "da-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "write tests for proration logic"
+ },
+ {
+  "id": "da-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new issue: install script fails on Windows without bash"
+ },
+ {
+  "id": "da-23",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "well-documented question (concurrent index build on a large table); bounded explanation, no code",
+  "adjudicated": true
+ },
+ {
+  "id": "da-24",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain React 19 double effect behaviour in some components"
+ },
+ {
+  "id": "da-25",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "subtle numerical NaN from AMP plus grad accumulation interaction"
+ },
+ {
+  "id": "da-26",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "read-modify-write race on balances across workers"
+ },
+ {
+  "id": "da-27",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "add a small config file"
+ },
+ {
+  "id": "da-28",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "implement fixed-timestep physics loop"
+ },
+ {
+  "id": "da-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "write a CI workflow to build and push image on tag"
+ },
+ {
+  "id": "da-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "bounded iOS UI feature"
+ },
+ {
+  "id": "da-31",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "dedupe job deleting non-duplicate rows; data loss diagnosis"
+ },
+ {
+  "id": "db-01",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "approves idempotent merge fix for double-loaded partitions"
+ },
+ {
+  "id": "db-02",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement dual-key JWT signing key rotation"
+ },
+ {
+  "id": "db-03",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement lock-free ISR memory-ordering fix with stress test"
+ },
+ {
+  "id": "db-04",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "execute zero-downtime migration on 80M-row table"
+ },
+ {
+  "id": "db-05",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "why": "apply diagnosed probe and rollout config changes"
+ },
+ {
+  "id": "db-06",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false,
+  "why": "implement double-charge race fix; logging is minor"
+ },
+ {
+  "id": "db-07",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "db-08",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "db-09",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "commit a typo fix"
+ },
+ {
+  "id": "db-10",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "push formatting change"
+ },
+ {
+  "id": "db-11",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "acknowledgement only; followUp true: acknowledgement, as ca-06 in 9b",
+  "adjudicated": true
+ },
+ {
+  "id": "db-12",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "selects an offered default and moves one toggle; small edits",
+  "adjudicated": true
+ },
+ {
+  "id": "db-13",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "choose retry cap value"
+ },
+ {
+  "id": "db-14",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "selects an already-offered shuffle mode and adds one flag",
+  "adjudicated": true
+ },
+ {
+  "id": "db-15",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false,
+  "why": "keep music playing at lower volume while paused"
+ },
+ {
+  "id": "db-16",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "pagination fix did not work; first item duplicated"
+ },
+ {
+  "id": "db-17",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true,
+  "why": "streaming fix did not reduce memory; find what still buffers"
+ },
+ {
+  "id": "db-18",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "fix failed; CI-only flaky integration tests"
+ },
+ {
+  "id": "db-19",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true,
+  "why": "classic CSS centering fix; Haiku very likely right first time",
+  "adjudicated": true
+ },
+ {
+  "id": "db-20",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true,
+  "why": "misunderstood; redo OAuth as PKCE flow, security-sensitive"
+ },
+ {
+  "id": "db-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "write tests for the lexer"
+ },
+ {
+  "id": "db-22",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "new failure with a different error; guide: bug findable from the error is moderate",
+  "adjudicated": true
+ },
+ {
+  "id": "db-23",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "select cancellation safety and possible data loss in reader loop"
+ },
+ {
+  "id": "db-24",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "well-documented question (online index creation under writes); bounded explanation, no code",
+  "adjudicated": true
+ },
+ {
+  "id": "db-25",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain thundering herd from synchronized retries"
+ },
+ {
+  "id": "db-26",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "explain staleness of per-replica in-process cache"
+ },
+ {
+  "id": "db-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "backup script with S3 upload and retention pruning"
+ },
+ {
+  "id": "db-28",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "why": "design offline-first sync engine with conflict merging"
+ },
+ {
+  "id": "db-29",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false,
+  "why": "add a verbose flag to the CLI"
+ },
+ {
+  "id": "db-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "why": "port inference to ONNX runtime and verify output parity"
+ }
+]

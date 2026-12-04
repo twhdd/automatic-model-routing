@@ -29,8 +29,23 @@ export interface RouteLogEntry {
     /** Set when the routed model failed and the request ran unchanged. */
     fallback?: string
   }
-  /** The small-model judgement, when one was made, and what it cost. */
-  judge?: { label?: string; model: string; inputTokens?: number; outputTokens?: number; latencyMs?: number; error?: string }
+  /**
+   * The small-model judgement, when one was asked for, and what it cost.
+   * `fallback` is set when it gave no usable verdict (timeout, failure,
+   * malformed reply) and the keyword tier was used instead.
+   */
+  judge?: { label?: string; why?: string; floor?: string; model: string; inputTokens?: number; outputTokens?: number; latencyMs?: number; error?: string; fallback?: boolean }
+  /** Main session: why the judge was not asked (follow-up, pushback, floor, …). */
+  skippedJudge?: string
+  /** Main session: the turn was escalated after a miss. */
+  escalation?: string
+  /** Main session: a first pushback reran on the same model instead of moving up. */
+  retry?: boolean
+  /** Main session: caution level when the decision was made. */
+  caution?: number
+  followUp?: boolean
+  /** Main session: the cost check's note, when it kept the warm model. */
+  cost?: string
 }
 
 export const HISTORY_KEY = 'history-v1'
@@ -106,8 +121,19 @@ export function formatEntry(e: RouteLogEntry): string {
       }${o.fallback ? ` [${o.fallback}]` : ''}`
     : ''
   const j = e.judge
-  const judge = j ? `\n    judge ${j.model}: ${j.label ?? j.error ?? 'no label'}${j.inputTokens !== undefined ? ` (${j.inputTokens} in / ${j.outputTokens ?? 0} out tokens)` : ''}` : ''
-  return `${time}  ${e.scope.padEnd(8)} ${tier.padEnd(8)} ${model.padEnd(10)} [${e.source}] ${e.task}\n    ${e.reason}${out}${judge}`
+  const verdict = j?.label
+    ? `${j.label}${j.why ? ` (${j.why})` : ''}${j.floor ? `, raised to safety floor ${j.floor}` : ''}`
+    : `${j?.fallback ? 'FALLBACK to keywords: ' : ''}${j?.error ?? 'no label'}`
+  const judge = j ? `\n    judge ${j.model}: ${verdict}${j.inputTokens !== undefined ? ` (${j.inputTokens} in / ${j.outputTokens ?? 0} out tokens${j.latencyMs !== undefined ? `, ${j.latencyMs} ms` : ''})` : ''}` : ''
+  const notes = [
+    e.skippedJudge ? `judge skipped: ${e.skippedJudge}` : '',
+    e.escalation ? `${e.retry ? 'retried' : 'escalated'}: ${e.escalation}` : '',
+    e.followUp ? 'follow-up' : '',
+    e.caution ? `caution ${e.caution}` : '',
+    e.cost ?? '',
+  ].filter(Boolean)
+  const main = notes.length ? `\n    ${notes.join(' · ')}` : ''
+  return `${time}  ${e.scope.padEnd(8)} ${tier.padEnd(8)} ${model.padEnd(10)} [${e.source}] ${e.task}\n    ${e.reason}${out}${judge}${main}`
 }
 
 export function formatHistory(history: unknown, count: number): string {

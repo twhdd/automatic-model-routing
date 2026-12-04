@@ -16,6 +16,13 @@ export interface Classification {
   ambiguous: boolean
   /** True when no rule matched at all: the tier is only the safe default. */
   noEvidence: boolean
+  /**
+   * The highest tier that positive signals support. It leaves out the two
+   * safety defaults that are not evidence ("no simple-task evidence →
+   * moderate" and the near-threshold raise to moderate), so it can be lower
+   * than `tier`. Used to decide whether a subagent may run above its parent.
+   */
+  evidenceTier: Tier
   signals: string[]
 }
 
@@ -141,7 +148,10 @@ export function classify(text: string, thresholds: Thresholds = { moderate: 1, c
     tier = 'moderate'
     signals.push('risk: sensitive area → at least moderate')
   }
+  // A complex signal is evidence for at least moderate.
+  let evidenceTier: Tier = tier === 'simple' && complexHits > 0 ? 'moderate' : tier
   // SIMPLE needs positive evidence; with no signal at all, take the safer middle tier.
+  // (A safety default, not evidence: evidenceTier stays simple.)
   if (tier === 'simple' && simpleHits === 0) { tier = 'moderate'; signals.push('no simple-task evidence → moderate') }
   if (tier === 'simple' && complexHits > 0) { tier = 'moderate'; signals.push('complex signal present → moderate') }
 
@@ -153,13 +163,76 @@ export function classify(text: string, thresholds: Thresholds = { moderate: 1, c
   // point, so a clear simple task (net negative score) stays simple.
   if (tier === 'moderate' && score < thresholds.complex && thresholds.complex - score <= 1 && complexHits > 0) {
     tier = 'complex'; ambiguous = true; signals.push('near complex threshold → complex')
+    evidenceTier = 'complex' // this raise requires a complex signal
   } else if (tier === 'simple' && thresholds.moderate - score < 0.5) {
     tier = 'moderate'; ambiguous = true; signals.push('near moderate threshold → moderate')
   }
 
   // No signal of any kind: the tier is a default, not a judgement.
   const noEvidence = complexHits === 0 && simpleHits === 0 && !cosmetic && signals.every(s => s.startsWith('no simple'))
-  return { tier, baseTier, score, margin: Math.round(margin * 10) / 10, ambiguous, noEvidence, signals }
+  return { tier, baseTier, score, margin: Math.round(margin * 10) / 10, ambiguous, noEvidence, evidenceTier, signals }
+}
+
+// ------------------------------------------------------------ judge-first
+
+/**
+ * Safety floors: a few high-precision phrases that name clearly high-risk
+ * work. With the judge in charge, these are the only keyword rules that still
+ * bind: the judge may choose any tier at or above the floor, never below it.
+ * Broad words ("auth", "parallel", "database") are not floors: they name a
+ * place far more often than a risk, and the judge reads them in context.
+ *
+ * Two levels. A vulnerability class named in passing (a port that keeps "the
+ * CSRF handling", a grep for injection-prone queries) is often ordinary work,
+ * so it only keeps the task off the cheapest tier; moderate vs complex is the
+ * judge's call. A severe failure mode, or an explicit security review, sets a
+ * complex floor.
+ */
+const FLOORS: { name: string; tier: Tier; re: RegExp }[] = [
+  { name: 'security-severe', tier: 'complex', re: /\b(auth(entication|orization)? bypass|privilege escalation|remote code execution|security (audit|review))\b/i },
+  { name: 'vulnerability-class', tier: 'moderate', re: /\b((sql|command|code|template) injection|xss|csrf|ssrf|path traversal|vulnerabilit(y|ies))\b/i },
+  { name: 'race', tier: 'complex', re: /\b(race conditions?|data races?|deadlocks?|livelocks?)\b/i },
+  { name: 'data-loss', tier: 'complex', re: /\b(data loss|lost (writes|updates)|(data|database|index) corruption|corrupt(ed|s)? (data|records|rows|state)|double[- ](charg|spend|book)\w*)\b/i },
+  { name: 'distributed', tier: 'complex', re: /\b(split[- ]brain|exactly[- ]once|distributed (locks?|transactions?)|leader election)\b/i },
+]
+
+export interface Floor {
+  tier: Tier
+  rules: string[]
+}
+
+/** The lowest tier the task may get, whatever the judge says. */
+export function safetyFloor(text: string): Floor {
+  const t = (text ?? '').slice(0, 20_000).replace(FILE_REF, ' FILE ')
+  // A cosmetic edit names the place, not the work (a typo in a deadlock doc).
+  if (COSMETIC.test(t) && !COSMETIC_OVERRIDE.test(t)) return { tier: 'simple', rules: [] }
+  let tier: Tier = 'simple'
+  const rules: string[] = []
+  for (const f of FLOORS) {
+    if (!f.re.test(t)) continue
+    rules.push(f.name)
+    tier = maxTier(tier, f.tier)
+  }
+  return { tier, rules }
+}
+
+/**
+ * Judge-first: the judge's tier stands, up or down from the keyword tier,
+ * raised only to the safety floor. The result is positive evidence for its
+ * own tier (the parent cap reads `evidenceTier`).
+ */
+export function applyJudge(c: Classification, judged: Tier, floor: Floor, why = ''): Classification {
+  const tier = maxTier(judged, floor.tier)
+  const note = floor.tier !== 'simple' && tier !== judged ? `; floor ${floor.tier} (${floor.rules.join(', ')})` : ''
+  return {
+    ...c,
+    tier,
+    baseTier: tier,
+    ambiguous: false,
+    noEvidence: false,
+    evidenceTier: tier,
+    signals: [...c.signals, `judge: ${judged}${why ? ` (${why})` : ''}${note} → ${tier}`],
+  }
 }
 
 const ORDER: Tier[] = ['simple', 'moderate', 'complex']

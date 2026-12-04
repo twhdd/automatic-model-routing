@@ -20,10 +20,19 @@
       "description": "Pick the model of subagents the Agent tool starts without an explicit model.",
       "default": true
     },
+    "routeAgentTypes": {
+      "type": "string",
+      "multiple": true,
+      "title": "Agent types to route",
+      "description": "Subagent types whose model the router may choose (e.g. general-purpose, Explore, plugin:agent). \"*\" routes every type, which can override a model an agent's definition pins. Other types, teammates and workflow agents always keep their own or the parent's model.",
+      "default": [
+        "general-purpose"
+      ]
+    },
     "routeMainLoop": {
       "type": "boolean",
       "title": "Route the main session (per request)",
-      "description": "Rewrite the model of each main-session request by the prompt's complexity. Switching models re-reads the conversation without the prompt cache, so this is off by default.",
+      "description": "Route each of your own messages to the cheapest model that can handle it: Haiku for simple, Sonnet for moderate, Opus for complex. Moving down a tier happens only when it saves money after the prompt-cache cost (see costAwareSwitching); follow-ups keep the previous tier, pushback reruns on the same model (a second pushback in a row moves up a tier), and failing tools move up a tier. Off by default.",
       "default": false
     },
     "simpleModel": {
@@ -64,8 +73,8 @@
     },
     "useModelClassifier": {
       "type": "boolean",
-      "title": "Ask a small model about unclear tasks",
-      "description": "When the keyword score is ambiguous or finds no evidence, ask the simple-tier model (about 280 tokens, 1.5 s). It can raise a tier, never lower it.",
+      "title": "Let a small model classify each task (judge-first)",
+      "description": "Ask the simple-tier model to classify every routed task (about 700 tokens, about 1.7 s, low effort, 5 s timeout; 8 s for main-session messages). Its tier stands, up or down, except where a high-risk keyword sets a floor. If it fails or times out, the keyword classifier decides. Off: keywords only.",
       "default": true
     },
     "logLevel": {
@@ -88,6 +97,47 @@
         "passthrough"
       ],
       "default": "default"
+    },
+    "notify": {
+      "type": "string",
+      "title": "Show main-session model switches",
+      "description": "status: show the current model in the status line (default); toast: also a short note when the model changes; silent: nothing on screen, history only (/route history).",
+      "options": [
+        "status",
+        "toast",
+        "silent"
+      ],
+      "default": "status"
+    },
+    "costAwareSwitching": {
+      "type": "boolean",
+      "title": "Main session: switch down only when it saves money",
+      "description": "Moving to a cheaper model re-reads the conversation without its prompt cache. When on, the main session moves down a tier only if the estimated cost over the next few turns is lower; moving up always happens. Off: route by tier alone.",
+      "default": true
+    },
+    "switchHorizon": {
+      "type": "number",
+      "title": "Turns the cost check looks ahead",
+      "description": "How many upcoming turns the switch-down cost check counts (1-10, default 3).",
+      "default": 3
+    },
+    "cacheTtlMinutes": {
+      "type": "number",
+      "title": "Prompt-cache lifetime (minutes)",
+      "description": "How long a model's cache is assumed to stay warm (1-1440). 60 for claude.ai subscriptions, 5 for the API default.",
+      "default": 60
+    },
+    "cautionCleanTurns": {
+      "type": "number",
+      "title": "Clean turns before caution relaxes",
+      "description": "After a cheap-model miss (pushback or breakage), simple messages go to the moderate model until this many turns pass without one (1-50, default 5).",
+      "default": 5
+    },
+    "priceWeights": {
+      "type": "string",
+      "title": "Price table override (JSON)",
+      "description": "Optional. JSON {prices:{haiku|sonnet|opus:{input,output,inputAbove100k?,outputAbove100k?}},cacheWrite,cacheRead} in $/MTok, merged over the built-in prices.",
+      "default": ""
     }
   }
 }

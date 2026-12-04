@@ -1,0 +1,398 @@
+[
+ {
+  "id": "ca-01",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-02",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-03",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-04",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-05",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-06",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-07",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "ca-08",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-09",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-12",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-13",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "ca-14",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-16",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-17",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-18",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-19",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-20",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-22",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-23",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-24",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-25",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "adjudicated": {
+   "a": "simple",
+   "b": "moderate",
+   "why": "Same pattern, but a different reader library (Excel) with its own error types: bounded judgement, as the previous turn was."
+  }
+ },
+ {
+  "id": "ca-26",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-27",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "adjudicated": {
+   "a": "complex",
+   "b": "moderate",
+   "why": "Resumable sync after a dropped connection is a lost/duplicate-data problem (partial uploads, state across restarts): guide lists duplicate or lost data as complex."
+  }
+ },
+ {
+  "id": "ca-28",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "ca-30",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-01",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-02",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-03",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-04",
+  "tier": "complex",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-05",
+  "tier": "simple",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-06",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false
+ },
+ {
+  "id": "cb-07",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "adjudicated": {
+   "a": "moderate",
+   "b": "simple",
+   "why": "Deciding which of 23 varied TODOs are easy, then fixing each differently, needs judgement; not one specified mechanical edit."
+  }
+ },
+ {
+  "id": "cb-08",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-09",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-10",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-11",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-12",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-13",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": true
+ },
+ {
+  "id": "cb-14",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-15",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-16",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-17",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-18",
+  "tier": "complex",
+  "followUp": false,
+  "pushback": false,
+  "adjudicated": {
+   "a": "complex",
+   "b": "moderate",
+   "why": "Removing global state from a game loop touches most of the code that reads it; a cross-cutting refactor with a subtle-mistake risk."
+  }
+ },
+ {
+  "id": "cb-19",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-20",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-21",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-22",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-23",
+  "tier": "simple",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-24",
+  "tier": "moderate",
+  "followUp": true,
+  "pushback": false,
+  "adjudicated": {
+   "a": "moderate",
+   "b": "simple",
+   "why": "Approves adding a composite index on a 40M-row table: a standard migration, but it must avoid locking (e.g. CONCURRENTLY); bounded judgement."
+  }
+ },
+ {
+  "id": "cb-25",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-26",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-27",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-28",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-29",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false,
+  "adjudicated": {
+   "a": "moderate",
+   "b": "simple",
+   "why": "Pinning is mechanical, but finding which changelog entry broke the exporter means relating changes to our code: bounded analysis."
+  }
+ },
+ {
+  "id": "cb-30",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ },
+ {
+  "id": "cb-31",
+  "tier": "moderate",
+  "followUp": false,
+  "pushback": false
+ }
+]

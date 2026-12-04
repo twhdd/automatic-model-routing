@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "p2-001",
+  "tier": "simple",
+  "why": "Locate and report only"
+ },
+ {
+  "id": "p2-002",
+  "tier": "simple",
+  "why": "Typo fix plus grep"
+ },
+ {
+  "id": "p2-003",
+  "tier": "complex",
+  "why": "Security review of session handling"
+ },
+ {
+  "id": "p2-004",
+  "tier": "simple",
+  "why": "Mechanical rename plus tests"
+ },
+ {
+  "id": "p2-005",
+  "tier": "simple",
+  "why": "Count and list"
+ },
+ {
+  "id": "p2-006",
+  "tier": "complex",
+  "why": "Duplicate creation, race, idempotency design"
+ },
+ {
+  "id": "p2-007",
+  "tier": "moderate",
+  "why": "Write unit tests for helper"
+ },
+ {
+  "id": "p2-008",
+  "tier": "complex",
+  "why": "Zero-downtime migration on 40M rows"
+ },
+ {
+  "id": "p2-009",
+  "tier": "moderate",
+  "why": "Explain one hook"
+ },
+ {
+  "id": "p2-010",
+  "tier": "simple",
+  "why": "Config change, run lint"
+ },
+ {
+  "id": "p2-011",
+  "tier": "moderate",
+  "why": "Bounded diff review"
+ },
+ {
+  "id": "p2-012",
+  "tier": "moderate",
+  "why": "Flaky test, root cause findable"
+ },
+ {
+  "id": "p2-013",
+  "tier": "moderate",
+  "why": "Multi-source survey with summaries"
+ },
+ {
+  "id": "p2-014",
+  "tier": "simple",
+  "why": "Small markup edit"
+ },
+ {
+  "id": "p2-015",
+  "tier": "complex",
+  "why": "Slow memory leak diagnosis from code"
+ },
+ {
+  "id": "p2-016",
+  "tier": "simple",
+  "why": "Trivial replacement"
+ },
+ {
+  "id": "p2-017",
+  "tier": "complex",
+  "why": "Security review of upload"
+ },
+ {
+  "id": "p2-018",
+  "tier": "simple",
+  "why": "Mechanical var conversion"
+ },
+ {
+  "id": "p2-019",
+  "tier": "complex",
+  "why": "Ledger consistency across crash points"
+ },
+ {
+  "id": "p2-020",
+  "tier": "simple",
+  "why": "Read and compare versions"
+ },
+ {
+  "id": "p2-021",
+  "tier": "moderate",
+  "why": "Bounded UI feature"
+ },
+ {
+  "id": "p2-022",
+  "tier": "complex",
+  "why": "Auth token path security trace"
+ },
+ {
+  "id": "p2-023",
+  "tier": "moderate",
+  "why": "Standard N+1 fix with test"
+ },
+ {
+  "id": "p2-024",
+  "tier": "simple",
+  "why": "Grep then delete"
+ },
+ {
+  "id": "p2-025",
+  "tier": "complex",
+  "why": "Concurrency race, oversell"
+ },
+ {
+  "id": "p2-026",
+  "tier": "simple",
+  "why": "Doc section from existing files"
+ },
+ {
+  "id": "p2-027",
+  "tier": "moderate",
+  "why": "Bounded config review"
+ },
+ {
+  "id": "p2-028",
+  "tier": "moderate",
+  "why": "Component conversion to Composition API"
+ },
+ {
+  "id": "p2-029",
+  "tier": "moderate",
+  "why": "Query performance reasoning"
+ },
+ {
+  "id": "p2-030",
+  "tier": "simple",
+  "why": "Explicit cheapest model, grep"
+ },
+ {
+  "id": "p2-031",
+  "tier": "moderate",
+  "why": "Bounded feature with specs"
+ },
+ {
+  "id": "p2-032",
+  "tier": "moderate",
+  "why": "Library swap with timezone care"
+ },
+ {
+  "id": "p2-033",
+  "tier": "complex",
+  "why": "OAuth security review, account takeover"
+ },
+ {
+  "id": "p2-034",
+  "tier": "moderate",
+  "why": "Concurrent index migration"
+ },
+ {
+  "id": "p2-035",
+  "tier": "simple",
+  "why": "Find and count"
+ },
+ {
+  "id": "p2-036",
+  "tier": "moderate",
+  "why": "Accessibility fixes with tests"
+ },
+ {
+  "id": "p2-037",
+  "tier": "moderate",
+  "why": "Library comparison"
+ },
+ {
+  "id": "p2-038",
+  "tier": "simple",
+  "why": "Run tests and report"
+ },
+ {
+  "id": "p2-039",
+  "tier": "simple",
+  "why": "Add CSS variable"
+ },
+ {
+  "id": "p2-040",
+  "tier": "complex",
+  "why": "Intermittent production 502 diagnosis"
+ },
+ {
+  "id": "p2-041",
+  "tier": "simple",
+  "why": "Add healthcheck line"
+ },
+ {
+  "id": "p2-042",
+  "tier": "complex",
+  "why": "Security review of reset flow"
+ },
+ {
+  "id": "p2-043",
+  "tier": "simple",
+  "why": "Update snapshots"
+ },
+ {
+  "id": "p2-044",
+  "tier": "complex",
+  "why": "Duplicate sends, idempotent job design"
+ },
+ {
+  "id": "p2-045",
+  "tier": "moderate",
+  "why": "Analyze bundle, recommend"
+ },
+ {
+  "id": "p2-046",
+  "tier": "moderate",
+  "why": "Timezone and DST logic"
+ },
+ {
+  "id": "p2-047",
+  "tier": "simple",
+  "why": "Mechanical deletion"
+ },
+ {
+  "id": "p2-048",
+  "tier": "complex",
+  "why": "Cross-tenant leakage audit"
+ },
+ {
+  "id": "p2-049",
+  "tier": "complex",
+  "why": "Explicit strongest model requested"
+ },
+ {
+  "id": "p2-050",
+  "tier": "moderate",
+  "why": "Table tests with edge cases"
+ },
+ {
+  "id": "p2-051",
+  "tier": "complex",
+  "why": "Gradual degradation diagnosis"
+ },
+ {
+  "id": "p2-052",
+  "tier": "moderate",
+  "why": "Manifest v3 migration"
+ },
+ {
+  "id": "p2-053",
+  "tier": "simple",
+  "why": "Count and git blame"
+ },
+ {
+  "id": "p2-054",
+  "tier": "moderate",
+  "why": "Logic review for edge cases"
+ },
+ {
+  "id": "p2-055",
+  "tier": "moderate",
+  "why": "Accessibility behaviors with tests"
+ },
+ {
+  "id": "p2-056",
+  "tier": "simple",
+  "why": "Delete docs, check build"
+ },
+ {
+  "id": "p2-057",
+  "tier": "complex",
+  "why": "Monolith extraction architecture"
+ },
+ {
+  "id": "p2-058",
+  "tier": "simple",
+  "why": "Run npm ci, report"
+ },
+ {
+  "id": "p2-059",
+  "tier": "moderate",
+  "why": "Hydration fix with test"
+ },
+ {
+  "id": "p2-060",
+  "tier": "moderate",
+  "why": "Explain one subsystem"
+ },
+ {
+  "id": "p2-061",
+  "tier": "moderate",
+  "why": "Spec fix, check other endpoints"
+ },
+ {
+  "id": "p2-062",
+  "tier": "complex",
+  "why": "Production data backfill at scale"
+ },
+ {
+  "id": "p2-063",
+  "tier": "moderate",
+  "why": "Secret scan with triage"
+ },
+ {
+  "id": "p2-064",
+  "tier": "moderate",
+  "why": "ARIA tabs refactor"
+ },
+ {
+  "id": "p2-065",
+  "tier": "moderate",
+  "why": "Backoff strategy and client implementation"
+ },
+ {
+  "id": "p2-066",
+  "tier": "simple",
+  "why": "Explicit cheapest, changelog line"
+ },
+ {
+  "id": "p2-067",
+  "tier": "complex",
+  "why": "Audit of Redis atomicity across service"
+ },
+ {
+  "id": "p2-068",
+  "tier": "simple",
+  "why": "Fix link, check others"
+ },
+ {
+  "id": "p2-069",
+  "tier": "complex",
+  "why": "Billing proration correctness, money"
+ },
+ {
+  "id": "p2-070",
+  "tier": "simple",
+  "why": "Run formatter, report"
+ },
+ {
+  "id": "p2-071",
+  "tier": "moderate",
+  "why": "Bounded CSP review"
+ },
+ {
+  "id": "p2-072",
+  "tier": "simple",
+  "why": "Typo fix"
+ },
+ {
+  "id": "p2-073",
+  "tier": "moderate",
+  "why": "Open-ended perf investigation"
+ },
+ {
+  "id": "p2-074",
+  "tier": "moderate",
+  "why": "Bounded feature"
+ },
+ {
+  "id": "p2-075",
+  "tier": "complex",
+  "why": "Payment idempotency with crash case"
+ },
+ {
+  "id": "p2-076",
+  "tier": "simple",
+  "why": "Find definition"
+ },
+ {
+  "id": "p2-077",
+  "tier": "moderate",
+  "why": "Major version upgrade fixes"
+ },
+ {
+  "id": "p2-078",
+  "tier": "complex",
+  "why": "Auth security review"
+ },
+ {
+  "id": "p2-079",
+  "tier": "simple",
+  "why": "Config value change"
+ },
+ {
+  "id": "p2-080",
+  "tier": "moderate",
+  "why": "Write reducer tests"
+ },
+ {
+  "id": "p2-081",
+  "tier": "simple",
+  "why": "Obvious cause from error"
+ },
+ {
+  "id": "p2-082",
+  "tier": "complex",
+  "why": "Explicit best model, big-table migration"
+ },
+ {
+  "id": "p2-083",
+  "tier": "simple",
+  "why": "List routes"
+ },
+ {
+  "id": "p2-084",
+  "tier": "moderate",
+  "why": "Local refactor, vague"
+ },
+ {
+  "id": "p2-085",
+  "tier": "complex",
+  "why": "Production data merge script"
+ },
+ {
+  "id": "p2-086",
+  "tier": "moderate",
+  "why": "Bounded endpoint feature"
+ },
+ {
+  "id": "p2-087",
+  "tier": "simple",
+  "why": "Explicit cheapest, rename"
+ },
+ {
+  "id": "p2-088",
+  "tier": "complex",
+  "why": "Race condition counter drift"
+ },
+ {
+  "id": "p2-089",
+  "tier": "simple",
+  "why": "Count files"
+ },
+ {
+  "id": "p2-090",
+  "tier": "simple",
+  "why": "Add existing middleware"
+ },
+ {
+  "id": "p2-091",
+  "tier": "moderate",
+  "why": "XSS-safe rendering with features"
+ },
+ {
+  "id": "p2-092",
+  "tier": "simple",
+  "why": "Explain a regex"
+ },
+ {
+  "id": "p2-093",
+  "tier": "moderate",
+  "why": "CSS layout debugging"
+ },
+ {
+  "id": "p2-094",
+  "tier": "moderate",
+  "why": "Retry with dead-letter table"
+ },
+ {
+  "id": "p2-095",
+  "tier": "simple",
+  "why": "Patch bump and tests"
+ },
+ {
+  "id": "p2-096",
+  "tier": "moderate",
+  "why": "Grep and judge input flow"
+ },
+ {
+  "id": "p2-097",
+  "tier": "moderate",
+  "why": "Vague performance work"
+ },
+ {
+  "id": "p2-098",
+  "tier": "simple",
+  "why": "Add env setting"
+ },
+ {
+  "id": "p2-099",
+  "tier": "moderate",
+  "why": "Remove unused exports safely"
+ },
+ {
+  "id": "p2-100",
+  "tier": "moderate",
+  "why": "Config audit of key loading"
+ },
+ {
+  "id": "p2-101",
+  "tier": "moderate",
+  "why": "Explain cache invalidation"
+ },
+ {
+  "id": "p2-102",
+  "tier": "moderate",
+  "why": "Write validator tests"
+ },
+ {
+  "id": "p2-103",
+  "tier": "simple",
+  "why": "Remove unused import"
+ },
+ {
+  "id": "p2-104",
+  "tier": "complex",
+  "why": "Open-ended system design"
+ },
+ {
+  "id": "p2-105",
+  "tier": "moderate",
+  "why": "Async conversion of module"
+ },
+ {
+  "id": "p2-106",
+  "tier": "moderate",
+  "why": "Index recommendations"
+ },
+ {
+  "id": "p2-107",
+  "tier": "simple",
+  "why": "Add loading attributes"
+ },
+ {
+  "id": "p2-108",
+  "tier": "moderate",
+  "why": "Global 401 handling"
+ },
+ {
+  "id": "p2-109",
+  "tier": "simple",
+  "why": "Edit paragraph"
+ },
+ {
+  "id": "p2-110",
+  "tier": "complex",
+  "why": "Duplicate webhook, money"
+ },
+ {
+  "id": "p2-111",
+  "tier": "simple",
+  "why": "Format with Intl"
+ },
+ {
+  "id": "p2-112",
+  "tier": "moderate",
+  "why": "Diff review"
+ },
+ {
+  "id": "p2-113",
+  "tier": "moderate",
+  "why": "Page port with CSRF"
+ },
+ {
+  "id": "p2-114",
+  "tier": "moderate",
+  "why": "Log parsing script"
+ },
+ {
+  "id": "p2-115",
+  "tier": "moderate",
+  "why": "Find bug in component"
+ },
+ {
+  "id": "p2-116",
+  "tier": "complex",
+  "why": "Encryption of PII with search"
+ },
+ {
+  "id": "p2-117",
+  "tier": "simple",
+  "why": "Simple normalization and test"
+ },
+ {
+  "id": "p2-118",
+  "tier": "simple",
+  "why": "Typo plus grep"
+ },
+ {
+  "id": "p2-119",
+  "tier": "simple",
+  "why": "Locate config values"
+ },
+ {
+  "id": "p2-120",
+  "tier": "simple",
+  "why": "Mechanical pin change, validate"
+ },
+ {
+  "id": "p2-121",
+  "tier": "complex",
+  "why": "Exactly-once duplicate root cause"
+ },
+ {
+  "id": "p2-122",
+  "tier": "simple",
+  "why": "Count and tabulate"
+ },
+ {
+  "id": "p2-123",
+  "tier": "simple",
+  "why": "Mechanical rename with fallback"
+ },
+ {
+  "id": "p2-124",
+  "tier": "moderate",
+  "why": "Flaky CI cause findable"
+ },
+ {
+  "id": "p2-125",
+  "tier": "moderate",
+  "why": "Explain build macro"
+ },
+ {
+  "id": "p2-126",
+  "tier": "moderate",
+  "why": "Bash retry helper"
+ },
+ {
+  "id": "p2-127",
+  "tier": "complex",
+  "why": "CI security review"
+ },
+ {
+  "id": "p2-128",
+  "tier": "simple",
+  "why": "Mechanical edition change"
+ },
+ {
+  "id": "p2-129",
+  "tier": "complex",
+  "why": "Slow leak from heap profiles"
+ },
+ {
+  "id": "p2-130",
+  "tier": "moderate",
+  "why": "Table tests for parser"
+ },
+ {
+  "id": "p2-131",
+  "tier": "complex",
+  "why": "Large production table migration"
+ },
+ {
+  "id": "p2-132",
+  "tier": "moderate",
+  "why": "Cross-reference analysis"
+ },
+ {
+  "id": "p2-133",
+  "tier": "moderate",
+  "why": "Action upgrade with matrix naming"
+ },
+ {
+  "id": "p2-134",
+  "tier": "moderate",
+  "why": "Small diff review"
+ },
+ {
+  "id": "p2-135",
+  "tier": "complex",
+  "why": "Spark skew mitigation design"
+ },
+ {
+  "id": "p2-136",
+  "tier": "simple",
+  "why": "Rename property across files"
+ },
+ {
+  "id": "p2-137",
+  "tier": "moderate",
+  "why": "Null crash fix with test"
+ },
+ {
+  "id": "p2-138",
+  "tier": "simple",
+  "why": "Tabulate rules"
+ },
+ {
+  "id": "p2-139",
+  "tier": "moderate",
+  "why": "Security hardening manifests"
+ },
+ {
+  "id": "p2-140",
+  "tier": "simple",
+  "why": "Grep callers"
+ },
+ {
+  "id": "p2-141",
+  "tier": "complex",
+  "why": "Multi-region failover design"
+ },
+ {
+  "id": "p2-142",
+  "tier": "simple",
+  "why": "Fix moved links"
+ },
+ {
+  "id": "p2-143",
+  "tier": "simple",
+  "why": "Explicit cheapest, count"
+ },
+ {
+  "id": "p2-144",
+  "tier": "complex",
+  "why": "Cache race condition"
+ },
+ {
+  "id": "p2-145",
+  "tier": "simple",
+  "why": "Rename references"
+ },
+ {
+  "id": "p2-146",
+  "tier": "moderate",
+  "why": "Explain likely causes"
+ },
+ {
+  "id": "p2-147",
+  "tier": "moderate",
+  "why": "Remove flags and branches"
+ },
+ {
+  "id": "p2-148",
+  "tier": "simple",
+  "why": "Placeholder replacement"
+ },
+ {
+  "id": "p2-149",
+  "tier": "simple",
+  "why": "Add missing includes"
+ },
+ {
+  "id": "p2-150",
+  "tier": "complex",
+  "why": "Production data remediation, dedupe"
+ },
+ {
+  "id": "p2-151",
+  "tier": "simple",
+  "why": "Summarize workflows"
+ },
+ {
+  "id": "p2-152",
+  "tier": "simple",
+  "why": "Add probe via values"
+ },
+ {
+  "id": "p2-153",
+  "tier": "complex",
+  "why": "Intermittent latency diagnosis"
+ },
+ {
+  "id": "p2-154",
+  "tier": "complex",
+  "why": "Explicit strongest, auth audit"
+ },
+ {
+  "id": "p2-155",
+  "tier": "simple",
+  "why": "Add config file"
+ },
+ {
+  "id": "p2-156",
+  "tier": "moderate",
+  "why": "Rewrite script in Go with test"
+ },
+ {
+  "id": "p2-157",
+  "tier": "simple",
+  "why": "Validate config"
+ },
+ {
+  "id": "p2-158",
+  "tier": "simple",
+  "why": "Run lint, report"
+ },
+ {
+  "id": "p2-159",
+  "tier": "complex",
+  "why": "Train serve skew analysis"
+ },
+ {
+  "id": "p2-160",
+  "tier": "simple",
+  "why": "Mechanical JSON metadata edit"
+ },
+ {
+  "id": "p2-161",
+  "tier": "complex",
+  "why": "State backend migration cutover"
+ },
+ {
+  "id": "p2-162",
+  "tier": "simple",
+  "why": "Add PHONY line"
+ },
+ {
+  "id": "p2-163",
+  "tier": "complex",
+  "why": "Async deadlock reasoning"
+ },
+ {
+  "id": "p2-164",
+  "tier": "simple",
+  "why": "Add cache step"
+ },
+ {
+  "id": "p2-165",
+  "tier": "moderate",
+  "why": "Secrets audit with judgement"
+ },
+ {
+  "id": "p2-166",
+  "tier": "moderate",
+  "why": "Off-by-one with test"
+ },
+ {
+  "id": "p2-167",
+  "tier": "simple",
+  "why": "Diff two files"
+ },
+ {
+  "id": "p2-168",
+  "tier": "complex",
+  "why": "Outbox lost messages, visibility gaps"
+ },
+ {
+  "id": "p2-169",
+  "tier": "simple",
+  "why": "Version bump and build"
+ },
+ {
+  "id": "p2-170",
+  "tier": "moderate",
+  "why": "Write runbook following sibling"
+ },
+ {
+  "id": "p2-171",
+  "tier": "simple",
+  "why": "List strings from configs"
+ },
+ {
+  "id": "p2-172",
+  "tier": "moderate",
+  "why": "Schema compatibility analysis"
+ },
+ {
+  "id": "p2-173",
+  "tier": "simple",
+  "why": "Add log fields"
+ },
+ {
+  "id": "p2-174",
+  "tier": "moderate",
+  "why": "Diagnose from manifests"
+ },
+ {
+  "id": "p2-175",
+  "tier": "moderate",
+  "why": "Changelog from git log"
+ },
+ {
+  "id": "p2-176",
+  "tier": "moderate",
+  "why": "CI job translation"
+ },
+ {
+  "id": "p2-177",
+  "tier": "complex",
+  "why": "Firmware hang, watchdog, unverifiable"
+ },
+ {
+  "id": "p2-178",
+  "tier": "simple",
+  "why": "Build and report layers"
+ },
+ {
+  "id": "p2-179",
+  "tier": "simple",
+  "why": "Packaging metadata tweak"
+ },
+ {
+  "id": "p2-180",
+  "tier": "moderate",
+  "why": "Impact analysis across images"
+ },
+ {
+  "id": "p2-181",
+  "tier": "moderate",
+  "why": "POSIX rewrite of script"
+ },
+ {
+  "id": "p2-182",
+  "tier": "moderate",
+  "why": "HPA template with toggle"
+ },
+ {
+  "id": "p2-183",
+  "tier": "simple",
+  "why": "Locate config values"
+ },
+ {
+  "id": "p2-184",
+  "tier": "complex",
+  "why": "Race and lost increments"
+ },
+ {
+  "id": "p2-185",
+  "tier": "simple",
+  "why": "Autofix lint and test"
+ },
+ {
+  "id": "p2-186",
+  "tier": "complex",
+  "why": "Dependency graph decomposition plan"
+ },
+ {
+  "id": "p2-187",
+  "tier": "simple",
+  "why": "Typo fix"
+ },
+ {
+  "id": "p2-188",
+  "tier": "moderate",
+  "why": "Docker layer caching"
+ },
+ {
+  "id": "p2-189",
+  "tier": "simple",
+  "why": "Add simple endpoint"
+ },
+ {
+  "id": "p2-190",
+  "tier": "complex",
+  "why": "Rebalance duplicates, idempotent consumer"
+ },
+ {
+  "id": "p2-191",
+  "tier": "simple",
+  "why": "Look up port"
+ },
+ {
+  "id": "p2-192",
+  "tier": "moderate",
+  "why": "Flaky test fix"
+ },
+ {
+  "id": "p2-193",
+  "tier": "complex",
+  "why": "Explicit Opus, concurrency review"
+ },
+ {
+  "id": "p2-194",
+  "tier": "simple",
+  "why": "Simple git script"
+ },
+ {
+  "id": "p2-195",
+  "tier": "simple",
+  "why": "Variable rename"
+ },
+ {
+  "id": "p2-196",
+  "tier": "moderate",
+  "why": "Explain module"
+ },
+ {
+  "id": "p2-197",
+  "tier": "moderate",
+  "why": "Vague CI optimization"
+ },
+ {
+  "id": "p2-198",
+  "tier": "simple",
+  "why": "Version bump"
+ },
+ {
+  "id": "p2-199",
+  "tier": "complex",
+  "why": "Lock-free redesign"
+ },
+ {
+  "id": "p2-200",
+  "tier": "simple",
+  "why": "Count and find newest"
+ },
+ {
+  "id": "p2-201",
+  "tier": "simple",
+  "why": "Explicit Haiku, lint fix"
+ },
+ {
+  "id": "p2-202",
+  "tier": "moderate",
+  "why": "Sendable cleanup with judgement"
+ },
+ {
+  "id": "p2-203",
+  "tier": "moderate",
+  "why": "Threshold analysis from data"
+ },
+ {
+  "id": "p2-204",
+  "tier": "simple",
+  "why": "Gitignore entries"
+ },
+ {
+  "id": "p2-205",
+  "tier": "complex",
+  "why": "Prod migration locking risk"
+ },
+ {
+  "id": "p2-206",
+  "tier": "moderate",
+  "why": "Dead code removal"
+ },
+ {
+  "id": "p2-207",
+  "tier": "moderate",
+  "why": "Coroutine leak fix"
+ },
+ {
+  "id": "p2-208",
+  "tier": "moderate",
+  "why": "Profile and optimize"
+ },
+ {
+  "id": "p2-209",
+  "tier": "moderate",
+  "why": "Explicit Sonnet"
+ },
+ {
+  "id": "p2-210",
+  "tier": "simple",
+  "why": "Mechanical rename"
+ },
+ {
+  "id": "p2-211",
+  "tier": "simple",
+  "why": "Run audits, report"
+ },
+ {
+  "id": "p2-212",
+  "tier": "moderate",
+  "why": "Spark OOM fix"
+ },
+ {
+  "id": "p2-213",
+  "tier": "simple",
+  "why": "Add flags to commands"
+ },
+ {
+  "id": "p2-214",
+  "tier": "moderate",
+  "why": "Secrets manager integration"
+ },
+ {
+  "id": "p2-215",
+  "tier": "simple",
+  "why": "Explain regex"
+ },
+ {
+  "id": "p2-216",
+  "tier": "simple",
+  "why": "Template nil fix"
+ },
+ {
+  "id": "p2-217",
+  "tier": "moderate",
+  "why": "Write tests for decorator"
+ },
+ {
+  "id": "p2-218",
+  "tier": "complex",
+  "why": "Silent data loss diagnosis"
+ },
+ {
+  "id": "p2-219",
+  "tier": "simple",
+  "why": "Mechanical digest pinning"
+ },
+ {
+  "id": "p2-220",
+  "tier": "simple",
+  "why": "Explicit cheapest, list"
+ },
+ {
+  "id": "p2-221",
+  "tier": "simple",
+  "why": "Add flag"
+ },
+ {
+  "id": "p2-222",
+  "tier": "moderate",
+  "why": "Diff review with concurrency focus"
+ },
+ {
+  "id": "p2-223",
+  "tier": "moderate",
+  "why": "Fix leaks on error paths"
+ },
+ {
+  "id": "p2-224",
+  "tier": "complex",
+  "why": "Zero-downtime database cutover"
+ },
+ {
+  "id": "p2-225",
+  "tier": "simple",
+  "why": "Run formatter"
+ },
+ {
+  "id": "p2-226",
+  "tier": "simple",
+  "why": "Cron expression check"
+ },
+ {
+  "id": "p2-227",
+  "tier": "moderate",
+  "why": "Explain build graph"
+ },
+ {
+  "id": "p2-228",
+  "tier": "simple",
+  "why": "Delete commented code"
+ },
+ {
+  "id": "p2-229",
+  "tier": "simple",
+  "why": "Run plan and report"
+ },
+ {
+  "id": "p2-230",
+  "tier": "simple",
+  "why": "Config toggle"
+ },
+ {
+  "id": "p2-231",
+  "tier": "moderate",
+  "why": "OOM investigation"
+ },
+ {
+  "id": "p2-232",
+  "tier": "complex",
+  "why": "Lost writes, locking"
+ }
+]

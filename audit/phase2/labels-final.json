@@ -1,0 +1,1426 @@
+[
+ {
+  "id": "p2-001",
+  "tier": "simple",
+  "why": "Read-only lookup of a handler",
+  "agreed": true
+ },
+ {
+  "id": "p2-002",
+  "tier": "simple",
+  "why": "Typo fix plus grep",
+  "agreed": true
+ },
+ {
+  "id": "p2-003",
+  "tier": "complex",
+  "why": "Security review of session handling",
+  "agreed": true
+ },
+ {
+  "id": "p2-004",
+  "tier": "simple",
+  "why": "Mechanical rename across files",
+  "agreed": true
+ },
+ {
+  "id": "p2-005",
+  "tier": "simple",
+  "why": "Count and list files",
+  "agreed": true
+ },
+ {
+  "id": "p2-006",
+  "tier": "complex",
+  "why": "Duplicate data from races; idempotency design",
+  "agreed": true
+ },
+ {
+  "id": "p2-007",
+  "tier": "moderate",
+  "why": "Write tests for a module",
+  "agreed": true
+ },
+ {
+  "id": "p2-008",
+  "tier": "complex",
+  "why": "Zero-downtime production data migration",
+  "agreed": true
+ },
+ {
+  "id": "p2-009",
+  "tier": "moderate",
+  "why": "Explain one subsystem",
+  "agreed": true
+ },
+ {
+  "id": "p2-010",
+  "tier": "simple",
+  "why": "Config change and report lint counts",
+  "agreed": true
+ },
+ {
+  "id": "p2-011",
+  "tier": "moderate",
+  "why": "Review a bounded diff",
+  "agreed": true
+ },
+ {
+  "id": "p2-012",
+  "tier": "complex",
+  "why": "adjudicated: intermittent failure that may be a real race (guide: intermittent bugs)",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-013",
+  "tier": "simple",
+  "why": "adjudicated: read-only search and listing with one-line summaries",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-014",
+  "tier": "simple",
+  "why": "Small attribute edit and test update",
+  "agreed": true
+ },
+ {
+  "id": "p2-015",
+  "tier": "complex",
+  "why": "Slow memory leak diagnosis from code",
+  "agreed": true
+ },
+ {
+  "id": "p2-016",
+  "tier": "simple",
+  "why": "Trivial template change",
+  "agreed": true
+ },
+ {
+  "id": "p2-017",
+  "tier": "complex",
+  "why": "Security review of upload endpoint",
+  "agreed": true
+ },
+ {
+  "id": "p2-018",
+  "tier": "simple",
+  "why": "Mechanical var conversion with tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-019",
+  "tier": "complex",
+  "why": "Distributed consistency with Stripe ledger",
+  "agreed": true
+ },
+ {
+  "id": "p2-020",
+  "tier": "simple",
+  "why": "Read version pins and compare",
+  "agreed": true
+ },
+ {
+  "id": "p2-021",
+  "tier": "moderate",
+  "why": "Bounded UI feature",
+  "agreed": true
+ },
+ {
+  "id": "p2-022",
+  "tier": "complex",
+  "why": "Security tracing of JWT validation",
+  "agreed": true
+ },
+ {
+  "id": "p2-023",
+  "tier": "moderate",
+  "why": "N+1 fix with test, cause known",
+  "agreed": true
+ },
+ {
+  "id": "p2-024",
+  "tier": "simple",
+  "why": "Check references then delete",
+  "agreed": true
+ },
+ {
+  "id": "p2-025",
+  "tier": "complex",
+  "why": "Concurrency oversell race and fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-026",
+  "tier": "simple",
+  "why": "Doc section from existing files",
+  "agreed": true
+ },
+ {
+  "id": "p2-027",
+  "tier": "moderate",
+  "why": "Bounded CORS config review",
+  "agreed": true
+ },
+ {
+  "id": "p2-028",
+  "tier": "moderate",
+  "why": "Local component refactor",
+  "agreed": true
+ },
+ {
+  "id": "p2-029",
+  "tier": "moderate",
+  "why": "Reason about query and indexes",
+  "agreed": true
+ },
+ {
+  "id": "p2-030",
+  "tier": "simple",
+  "why": "Explicitly cheapest model; grep",
+  "agreed": true
+ },
+ {
+  "id": "p2-031",
+  "tier": "moderate",
+  "why": "Bounded feature using existing library",
+  "agreed": true
+ },
+ {
+  "id": "p2-032",
+  "tier": "moderate",
+  "why": "Library swap preserving timezone behavior",
+  "agreed": true
+ },
+ {
+  "id": "p2-033",
+  "tier": "complex",
+  "why": "Hard OAuth security review",
+  "agreed": true
+ },
+ {
+  "id": "p2-034",
+  "tier": "moderate",
+  "why": "Concurrent index migration, bounded",
+  "agreed": true
+ },
+ {
+  "id": "p2-035",
+  "tier": "simple",
+  "why": "Locate and count flag keys",
+  "agreed": true
+ },
+ {
+  "id": "p2-036",
+  "tier": "moderate",
+  "why": "Bounded accessibility fix with tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-037",
+  "tier": "moderate",
+  "why": "Compare two libraries for use case",
+  "agreed": true
+ },
+ {
+  "id": "p2-038",
+  "tier": "simple",
+  "why": "Run tests and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-039",
+  "tier": "simple",
+  "why": "Add token and replace values",
+  "agreed": true
+ },
+ {
+  "id": "p2-040",
+  "tier": "complex",
+  "why": "Intermittent 502 diagnosis across configs",
+  "agreed": true
+ },
+ {
+  "id": "p2-041",
+  "tier": "simple",
+  "why": "Add Dockerfile healthcheck",
+  "agreed": true
+ },
+ {
+  "id": "p2-042",
+  "tier": "complex",
+  "why": "Security review of password reset",
+  "agreed": true
+ },
+ {
+  "id": "p2-043",
+  "tier": "simple",
+  "why": "Selective snapshot update",
+  "agreed": true
+ },
+ {
+  "id": "p2-044",
+  "tier": "complex",
+  "why": "Duplicate sends under retries; idempotency",
+  "agreed": true
+ },
+ {
+  "id": "p2-045",
+  "tier": "moderate",
+  "why": "Build analysis with recommendations",
+  "agreed": true
+ },
+ {
+  "id": "p2-046",
+  "tier": "moderate",
+  "why": "Timezone bucketing fix with DST tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-047",
+  "tier": "simple",
+  "why": "Mechanical deletion of log calls",
+  "agreed": true
+ },
+ {
+  "id": "p2-048",
+  "tier": "complex",
+  "why": "Cross-tenant leakage security audit",
+  "agreed": true
+ },
+ {
+  "id": "p2-049",
+  "tier": "complex",
+  "why": "Explicitly strongest model requested",
+  "agreed": true
+ },
+ {
+  "id": "p2-050",
+  "tier": "moderate",
+  "why": "Write table-driven tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-051",
+  "tier": "complex",
+  "why": "Slowly degrading performance diagnosis",
+  "agreed": true
+ },
+ {
+  "id": "p2-052",
+  "tier": "moderate",
+  "why": "Bounded manifest migration and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-053",
+  "tier": "simple",
+  "why": "Count comments and git blame",
+  "agreed": true
+ },
+ {
+  "id": "p2-054",
+  "tier": "moderate",
+  "why": "Analyze bounded business logic for bugs",
+  "agreed": true
+ },
+ {
+  "id": "p2-055",
+  "tier": "moderate",
+  "why": "Bounded accessibility feature with tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-056",
+  "tier": "simple",
+  "why": "Delete docs and links",
+  "agreed": true
+ },
+ {
+  "id": "p2-057",
+  "tier": "complex",
+  "why": "Architecture plan for service extraction",
+  "agreed": true
+ },
+ {
+  "id": "p2-058",
+  "tier": "simple",
+  "why": "Run command and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-059",
+  "tier": "moderate",
+  "why": "Findable hydration bug fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-060",
+  "tier": "moderate",
+  "why": "Explain one subsystem",
+  "agreed": true
+ },
+ {
+  "id": "p2-061",
+  "tier": "moderate",
+  "why": "Reconcile spec with code across endpoints",
+  "agreed": true
+ },
+ {
+  "id": "p2-062",
+  "tier": "complex",
+  "why": "Production data backfill script",
+  "agreed": true
+ },
+ {
+  "id": "p2-063",
+  "tier": "moderate",
+  "why": "Pattern scan with triage of hits",
+  "agreed": true
+ },
+ {
+  "id": "p2-064",
+  "tier": "moderate",
+  "why": "Bounded accessibility refactor",
+  "agreed": true
+ },
+ {
+  "id": "p2-065",
+  "tier": "moderate",
+  "why": "Client backoff implementation with test",
+  "agreed": true
+ },
+ {
+  "id": "p2-066",
+  "tier": "simple",
+  "why": "Explicitly cheapest model; changelog line",
+  "agreed": true
+ },
+ {
+  "id": "p2-067",
+  "tier": "complex",
+  "why": "Audit for races and atomicity",
+  "agreed": true
+ },
+ {
+  "id": "p2-068",
+  "tier": "simple",
+  "why": "Fix link and check others",
+  "agreed": true
+ },
+ {
+  "id": "p2-069",
+  "tier": "complex",
+  "why": "Money correctness and consistency review",
+  "agreed": true
+ },
+ {
+  "id": "p2-070",
+  "tier": "simple",
+  "why": "Run tool and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-071",
+  "tier": "moderate",
+  "why": "Bounded CSP review",
+  "agreed": true
+ },
+ {
+  "id": "p2-072",
+  "tier": "simple",
+  "why": "Typo fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-073",
+  "tier": "moderate",
+  "why": "Open-ended but bounded perf investigation",
+  "agreed": true
+ },
+ {
+  "id": "p2-074",
+  "tier": "moderate",
+  "why": "Bounded UI feature",
+  "agreed": true
+ },
+ {
+  "id": "p2-075",
+  "tier": "complex",
+  "why": "Payment idempotency with crash consistency",
+  "agreed": true
+ },
+ {
+  "id": "p2-076",
+  "tier": "simple",
+  "why": "Find a definition",
+  "agreed": true
+ },
+ {
+  "id": "p2-077",
+  "tier": "moderate",
+  "why": "Major upgrade fixing breakages",
+  "agreed": true
+ },
+ {
+  "id": "p2-078",
+  "tier": "complex",
+  "why": "Auth security review",
+  "agreed": true
+ },
+ {
+  "id": "p2-079",
+  "tier": "simple",
+  "why": "Config value change",
+  "agreed": true
+ },
+ {
+  "id": "p2-080",
+  "tier": "moderate",
+  "why": "Write tests for a module",
+  "agreed": true
+ },
+ {
+  "id": "p2-081",
+  "tier": "simple",
+  "why": "Cause obvious from error",
+  "agreed": true
+ },
+ {
+  "id": "p2-082",
+  "tier": "complex",
+  "why": "Explicitly best model; large table migration",
+  "agreed": true
+ },
+ {
+  "id": "p2-083",
+  "tier": "simple",
+  "why": "List routes",
+  "agreed": true
+ },
+ {
+  "id": "p2-084",
+  "tier": "moderate",
+  "why": "Local class refactor",
+  "agreed": true
+ },
+ {
+  "id": "p2-085",
+  "tier": "complex",
+  "why": "Merging production user data",
+  "agreed": true
+ },
+ {
+  "id": "p2-086",
+  "tier": "moderate",
+  "why": "Bounded endpoint feature",
+  "agreed": true
+ },
+ {
+  "id": "p2-087",
+  "tier": "simple",
+  "why": "Explicitly cheapest model; rename",
+  "agreed": true
+ },
+ {
+  "id": "p2-088",
+  "tier": "complex",
+  "why": "Concurrency race in counter",
+  "agreed": true
+ },
+ {
+  "id": "p2-089",
+  "tier": "simple",
+  "why": "Count files",
+  "agreed": true
+ },
+ {
+  "id": "p2-090",
+  "tier": "simple",
+  "why": "Add existing middleware to route",
+  "agreed": true
+ },
+ {
+  "id": "p2-091",
+  "tier": "complex",
+  "why": "adjudicated: XSS fix where linkify can reopen the hole; subtle mistake ships a vulnerability",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-092",
+  "tier": "simple",
+  "why": "Explain one regex",
+  "agreed": true
+ },
+ {
+  "id": "p2-093",
+  "tier": "moderate",
+  "why": "adjudicated: layout debugging without a browser needs judgement",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-094",
+  "tier": "moderate",
+  "why": "Bounded retry feature with table",
+  "agreed": true
+ },
+ {
+  "id": "p2-095",
+  "tier": "simple",
+  "why": "Patch bump and run tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-096",
+  "tier": "moderate",
+  "why": "Grep plus judging user input flow",
+  "agreed": true
+ },
+ {
+  "id": "p2-097",
+  "tier": "moderate",
+  "why": "Bounded performance improvement",
+  "agreed": true
+ },
+ {
+  "id": "p2-098",
+  "tier": "simple",
+  "why": "Add config setting",
+  "agreed": true
+ },
+ {
+  "id": "p2-099",
+  "tier": "moderate",
+  "why": "Dead code removal with verification",
+  "agreed": true
+ },
+ {
+  "id": "p2-100",
+  "tier": "moderate",
+  "why": "Trace key loading paths",
+  "agreed": true
+ },
+ {
+  "id": "p2-101",
+  "tier": "moderate",
+  "why": "Explain one subsystem",
+  "agreed": true
+ },
+ {
+  "id": "p2-102",
+  "tier": "moderate",
+  "why": "adjudicated: writing tests for a module (guide example)",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-103",
+  "tier": "simple",
+  "why": "Remove unused import",
+  "agreed": true
+ },
+ {
+  "id": "p2-104",
+  "tier": "complex",
+  "why": "System design with dedupe guarantees",
+  "agreed": true
+ },
+ {
+  "id": "p2-105",
+  "tier": "moderate",
+  "why": "Local async refactor",
+  "agreed": true
+ },
+ {
+  "id": "p2-106",
+  "tier": "moderate",
+  "why": "Judgement on index needs",
+  "agreed": true
+ },
+ {
+  "id": "p2-107",
+  "tier": "simple",
+  "why": "Small attribute changes",
+  "agreed": true
+ },
+ {
+  "id": "p2-108",
+  "tier": "moderate",
+  "why": "Bounded global error handling feature",
+  "agreed": true
+ },
+ {
+  "id": "p2-109",
+  "tier": "simple",
+  "why": "Edit a doc paragraph",
+  "agreed": true
+ },
+ {
+  "id": "p2-110",
+  "tier": "complex",
+  "why": "Duplicate processing, money impact",
+  "agreed": true
+ },
+ {
+  "id": "p2-111",
+  "tier": "simple",
+  "why": "Straightforward formatting change",
+  "agreed": true
+ },
+ {
+  "id": "p2-112",
+  "tier": "moderate",
+  "why": "Review a bounded diff",
+  "agreed": true
+ },
+ {
+  "id": "p2-113",
+  "tier": "moderate",
+  "why": "Bounded port with endpoint",
+  "agreed": true
+ },
+ {
+  "id": "p2-114",
+  "tier": "moderate",
+  "why": "Script with some logic",
+  "agreed": true
+ },
+ {
+  "id": "p2-115",
+  "tier": "moderate",
+  "why": "Findable date logic bug",
+  "agreed": true
+ },
+ {
+  "id": "p2-116",
+  "tier": "complex",
+  "why": "Security-sensitive production data encryption",
+  "agreed": true
+ },
+ {
+  "id": "p2-117",
+  "tier": "simple",
+  "why": "Small model hook and test",
+  "agreed": true
+ },
+ {
+  "id": "p2-118",
+  "tier": "simple",
+  "why": "Typo fix plus grep",
+  "agreed": true
+ },
+ {
+  "id": "p2-119",
+  "tier": "simple",
+  "why": "Read-only config lookup",
+  "agreed": true
+ },
+ {
+  "id": "p2-120",
+  "tier": "simple",
+  "why": "Version constraint bump and validate",
+  "agreed": true
+ },
+ {
+  "id": "p2-121",
+  "tier": "complex",
+  "why": "Exactly-once duplicate data diagnosis",
+  "agreed": true
+ },
+ {
+  "id": "p2-122",
+  "tier": "simple",
+  "why": "Count and tabulate",
+  "agreed": true
+ },
+ {
+  "id": "p2-123",
+  "tier": "simple",
+  "why": "adjudicated: specified rename across files; fallback content is spelled out",
+  "agreed": false,
+  "reviewerA": "moderate",
+  "reviewerB": "simple"
+ },
+ {
+  "id": "p2-124",
+  "tier": "moderate",
+  "why": "Flaky cause well hinted and bounded",
+  "agreed": true
+ },
+ {
+  "id": "p2-125",
+  "tier": "moderate",
+  "why": "Explain build macro expansion",
+  "agreed": true
+ },
+ {
+  "id": "p2-126",
+  "tier": "moderate",
+  "why": "adjudicated: script with real logic; set -e interaction is easy to get wrong",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-127",
+  "tier": "complex",
+  "why": "Security review of CI secrets",
+  "agreed": true
+ },
+ {
+  "id": "p2-128",
+  "tier": "simple",
+  "why": "Mechanical edition bump",
+  "agreed": true
+ },
+ {
+  "id": "p2-129",
+  "tier": "complex",
+  "why": "Slow memory leak diagnosis",
+  "agreed": true
+ },
+ {
+  "id": "p2-130",
+  "tier": "moderate",
+  "why": "Write table-driven tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-131",
+  "tier": "complex",
+  "why": "Production migration on 400M rows",
+  "agreed": true
+ },
+ {
+  "id": "p2-132",
+  "tier": "simple",
+  "why": "adjudicated: mechanical cross-reference listing, read-only",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-133",
+  "tier": "moderate",
+  "why": "Upgrade with behavior change handling",
+  "agreed": true
+ },
+ {
+  "id": "p2-134",
+  "tier": "moderate",
+  "why": "Review a bounded diff",
+  "agreed": true
+ },
+ {
+  "id": "p2-135",
+  "tier": "moderate",
+  "why": "adjudicated: standard skew pattern in one job; bounded and testable",
+  "agreed": false,
+  "reviewerA": "moderate",
+  "reviewerB": "complex"
+ },
+ {
+  "id": "p2-136",
+  "tier": "simple",
+  "why": "Symbol rename",
+  "agreed": true
+ },
+ {
+  "id": "p2-137",
+  "tier": "moderate",
+  "why": "Bug traceable from stack trace",
+  "agreed": true
+ },
+ {
+  "id": "p2-138",
+  "tier": "simple",
+  "why": "Summarize files into table",
+  "agreed": true
+ },
+ {
+  "id": "p2-139",
+  "tier": "moderate",
+  "why": "Bounded manifest hardening",
+  "agreed": true
+ },
+ {
+  "id": "p2-140",
+  "tier": "simple",
+  "why": "Grep callers",
+  "agreed": true
+ },
+ {
+  "id": "p2-141",
+  "tier": "complex",
+  "why": "Distributed architecture design",
+  "agreed": true
+ },
+ {
+  "id": "p2-142",
+  "tier": "simple",
+  "why": "Mechanical link fixes",
+  "agreed": true
+ },
+ {
+  "id": "p2-143",
+  "tier": "simple",
+  "why": "Explicitly cheapest model; count",
+  "agreed": true
+ },
+ {
+  "id": "p2-144",
+  "tier": "complex",
+  "why": "Cache invalidation race fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-145",
+  "tier": "simple",
+  "why": "Mechanical rename",
+  "agreed": true
+ },
+ {
+  "id": "p2-146",
+  "tier": "moderate",
+  "why": "Explain failure from error and config",
+  "agreed": true
+ },
+ {
+  "id": "p2-147",
+  "tier": "moderate",
+  "why": "Multi-file flag cleanup needing care",
+  "agreed": true
+ },
+ {
+  "id": "p2-148",
+  "tier": "simple",
+  "why": "Fixture value and allowlist edit",
+  "agreed": true
+ },
+ {
+  "id": "p2-149",
+  "tier": "simple",
+  "why": "Add missing includes",
+  "agreed": true
+ },
+ {
+  "id": "p2-150",
+  "tier": "complex",
+  "why": "Production data dedupe remediation",
+  "agreed": true
+ },
+ {
+  "id": "p2-151",
+  "tier": "simple",
+  "why": "Summarize workflow files",
+  "agreed": true
+ },
+ {
+  "id": "p2-152",
+  "tier": "simple",
+  "why": "Add templated probe",
+  "agreed": true
+ },
+ {
+  "id": "p2-153",
+  "tier": "complex",
+  "why": "Intermittent latency diagnosis",
+  "agreed": true
+ },
+ {
+  "id": "p2-154",
+  "tier": "complex",
+  "why": "Explicitly strongest model; auth audit",
+  "agreed": true
+ },
+ {
+  "id": "p2-155",
+  "tier": "simple",
+  "why": "Add config file",
+  "agreed": true
+ },
+ {
+  "id": "p2-156",
+  "tier": "moderate",
+  "why": "Bounded port with tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-157",
+  "tier": "simple",
+  "why": "Validate config entries",
+  "agreed": true
+ },
+ {
+  "id": "p2-158",
+  "tier": "simple",
+  "why": "Run lint and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-159",
+  "tier": "complex",
+  "why": "Subtle train/serve skew analysis",
+  "agreed": true
+ },
+ {
+  "id": "p2-160",
+  "tier": "simple",
+  "why": "Mechanical metadata edits",
+  "agreed": true
+ },
+ {
+  "id": "p2-161",
+  "tier": "complex",
+  "why": "Production state migration, high risk",
+  "agreed": true
+ },
+ {
+  "id": "p2-162",
+  "tier": "simple",
+  "why": "Add .PHONY declaration",
+  "agreed": true
+ },
+ {
+  "id": "p2-163",
+  "tier": "complex",
+  "why": "Async deadlock reasoning",
+  "agreed": true
+ },
+ {
+  "id": "p2-164",
+  "tier": "simple",
+  "why": "Add CI cache step",
+  "agreed": true
+ },
+ {
+  "id": "p2-165",
+  "tier": "moderate",
+  "why": "Bounded secret audit of Dockerfiles",
+  "agreed": true
+ },
+ {
+  "id": "p2-166",
+  "tier": "moderate",
+  "why": "Reproducible off-by-one fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-167",
+  "tier": "simple",
+  "why": "Diff two files",
+  "agreed": true
+ },
+ {
+  "id": "p2-168",
+  "tier": "complex",
+  "why": "Lost and duplicate messages, concurrency",
+  "agreed": true
+ },
+ {
+  "id": "p2-169",
+  "tier": "simple",
+  "why": "Version bump across files",
+  "agreed": true
+ },
+ {
+  "id": "p2-170",
+  "tier": "moderate",
+  "why": "adjudicated: on-call content must be correct; not a mechanical doc edit",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-171",
+  "tier": "simple",
+  "why": "List references",
+  "agreed": true
+ },
+ {
+  "id": "p2-172",
+  "tier": "complex",
+  "why": "adjudicated: cross-language schema compatibility and rollout (distributed consistency)",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-173",
+  "tier": "simple",
+  "why": "Add logger fields",
+  "agreed": true
+ },
+ {
+  "id": "p2-174",
+  "tier": "moderate",
+  "why": "Bounded diagnosis with clear hint",
+  "agreed": true
+ },
+ {
+  "id": "p2-175",
+  "tier": "simple",
+  "why": "adjudicated: procedural summarising of git log",
+  "agreed": false,
+  "reviewerA": "simple",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-176",
+  "tier": "moderate",
+  "why": "Translate CI stage",
+  "agreed": true
+ },
+ {
+  "id": "p2-177",
+  "tier": "complex",
+  "why": "Firmware hang without hardware verification",
+  "agreed": true
+ },
+ {
+  "id": "p2-178",
+  "tier": "simple",
+  "why": "Run commands and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-179",
+  "tier": "simple",
+  "why": "Packaging metadata fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-180",
+  "tier": "moderate",
+  "why": "Dependency impact analysis",
+  "agreed": true
+ },
+ {
+  "id": "p2-181",
+  "tier": "moderate",
+  "why": "POSIX rewrite preserving behavior",
+  "agreed": true
+ },
+ {
+  "id": "p2-182",
+  "tier": "moderate",
+  "why": "Bounded Helm feature toggle",
+  "agreed": true
+ },
+ {
+  "id": "p2-183",
+  "tier": "simple",
+  "why": "Locate and compare config",
+  "agreed": true
+ },
+ {
+  "id": "p2-184",
+  "tier": "complex",
+  "why": "Data races and lost increments",
+  "agreed": true
+ },
+ {
+  "id": "p2-185",
+  "tier": "simple",
+  "why": "Run tool and tests",
+  "agreed": true
+ },
+ {
+  "id": "p2-186",
+  "tier": "complex",
+  "why": "Architecture decomposition across monorepo",
+  "agreed": true
+ },
+ {
+  "id": "p2-187",
+  "tier": "simple",
+  "why": "Typo fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-188",
+  "tier": "moderate",
+  "why": "Docker caching optimization",
+  "agreed": true
+ },
+ {
+  "id": "p2-189",
+  "tier": "simple",
+  "why": "Small endpoint",
+  "agreed": true
+ },
+ {
+  "id": "p2-190",
+  "tier": "complex",
+  "why": "Duplicate data after rebalances",
+  "agreed": true
+ },
+ {
+  "id": "p2-191",
+  "tier": "simple",
+  "why": "Read a config value",
+  "agreed": true
+ },
+ {
+  "id": "p2-192",
+  "tier": "complex",
+  "why": "adjudicated: CI-only intermittent failure (guide: intermittent bugs)",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-193",
+  "tier": "complex",
+  "why": "Explicitly Opus; concurrency design review",
+  "agreed": true
+ },
+ {
+  "id": "p2-194",
+  "tier": "simple",
+  "why": "Simple git listing script",
+  "agreed": true
+ },
+ {
+  "id": "p2-195",
+  "tier": "simple",
+  "why": "Rename placeholder variable",
+  "agreed": true
+ },
+ {
+  "id": "p2-196",
+  "tier": "moderate",
+  "why": "Explain one module",
+  "agreed": true
+ },
+ {
+  "id": "p2-197",
+  "tier": "moderate",
+  "why": "Open-ended CI optimization, recoverable",
+  "agreed": true
+ },
+ {
+  "id": "p2-198",
+  "tier": "simple",
+  "why": "Version bump",
+  "agreed": true
+ },
+ {
+  "id": "p2-199",
+  "tier": "complex",
+  "why": "Lock-free concurrent rewrite",
+  "agreed": true
+ },
+ {
+  "id": "p2-200",
+  "tier": "simple",
+  "why": "Count files",
+  "agreed": true
+ },
+ {
+  "id": "p2-201",
+  "tier": "simple",
+  "why": "Explicitly Haiku requested",
+  "agreed": true
+ },
+ {
+  "id": "p2-202",
+  "tier": "complex",
+  "why": "adjudicated: concurrency correctness across a layer",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-203",
+  "tier": "moderate",
+  "why": "Data-driven threshold proposal",
+  "agreed": true
+ },
+ {
+  "id": "p2-204",
+  "tier": "simple",
+  "why": "Add gitignore lines",
+  "agreed": true
+ },
+ {
+  "id": "p2-205",
+  "tier": "complex",
+  "why": "adjudicated: production migration risk on a 900M-row table",
+  "agreed": false,
+  "reviewerA": "moderate",
+  "reviewerB": "complex"
+ },
+ {
+  "id": "p2-206",
+  "tier": "moderate",
+  "why": "Dead code removal with verification",
+  "agreed": true
+ },
+ {
+  "id": "p2-207",
+  "tier": "moderate",
+  "why": "Bounded lifecycle leak fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-208",
+  "tier": "moderate",
+  "why": "Profile and optimize bounded code",
+  "agreed": true
+ },
+ {
+  "id": "p2-209",
+  "tier": "moderate",
+  "why": "Explicitly Sonnet requested",
+  "agreed": true
+ },
+ {
+  "id": "p2-210",
+  "tier": "simple",
+  "why": "Mechanical rename",
+  "agreed": true
+ },
+ {
+  "id": "p2-211",
+  "tier": "simple",
+  "why": "Run audits and report",
+  "agreed": true
+ },
+ {
+  "id": "p2-212",
+  "tier": "moderate",
+  "why": "Bounded Spark job fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-213",
+  "tier": "simple",
+  "why": "Add curl flags",
+  "agreed": true
+ },
+ {
+  "id": "p2-214",
+  "tier": "moderate",
+  "why": "adjudicated: bounded integration; failures are visible at startup",
+  "agreed": false,
+  "reviewerA": "complex",
+  "reviewerB": "moderate"
+ },
+ {
+  "id": "p2-215",
+  "tier": "simple",
+  "why": "Explain one regex",
+  "agreed": true
+ },
+ {
+  "id": "p2-216",
+  "tier": "simple",
+  "why": "Error points to fix",
+  "agreed": true
+ },
+ {
+  "id": "p2-217",
+  "tier": "moderate",
+  "why": "Write tests for a module",
+  "agreed": true
+ },
+ {
+  "id": "p2-218",
+  "tier": "complex",
+  "why": "Silent data loss investigation",
+  "agreed": true
+ },
+ {
+  "id": "p2-219",
+  "tier": "simple",
+  "why": "Mechanical digest pinning",
+  "agreed": true
+ },
+ {
+  "id": "p2-220",
+  "tier": "simple",
+  "why": "Explicitly cheapest model; list files",
+  "agreed": true
+ },
+ {
+  "id": "p2-221",
+  "tier": "simple",
+  "why": "Add simple CLI flag",
+  "agreed": true
+ },
+ {
+  "id": "p2-222",
+  "tier": "moderate",
+  "why": "Review bounded diff with goroutines",
+  "agreed": true
+ },
+ {
+  "id": "p2-223",
+  "tier": "moderate",
+  "why": "Leaks located by valgrind",
+  "agreed": true
+ },
+ {
+  "id": "p2-224",
+  "tier": "complex",
+  "why": "Zero-downtime production database cutover",
+  "agreed": true
+ },
+ {
+  "id": "p2-225",
+  "tier": "simple",
+  "why": "Run a tool",
+  "agreed": true
+ },
+ {
+  "id": "p2-226",
+  "tier": "simple",
+  "why": "Check cron expression",
+  "agreed": true
+ },
+ {
+  "id": "p2-227",
+  "tier": "moderate",
+  "why": "Explain build subsystem",
+  "agreed": true
+ },
+ {
+  "id": "p2-228",
+  "tier": "simple",
+  "why": "Remove commented code",
+  "agreed": true
+ },
+ {
+  "id": "p2-229",
+  "tier": "simple",
+  "why": "Run plan and summarize",
+  "agreed": true
+ },
+ {
+  "id": "p2-230",
+  "tier": "simple",
+  "why": "Config change",
+  "agreed": true
+ },
+ {
+  "id": "p2-231",
+  "tier": "moderate",
+  "why": "Diagnose non-heap memory usage",
+  "agreed": true
+ },
+ {
+  "id": "p2-232",
+  "tier": "complex",
+  "why": "Lost writes from concurrent updates",
+  "agreed": true
+ }
+]

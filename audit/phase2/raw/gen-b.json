@@ -1,0 +1,577 @@
+[
+ {
+  "description": "Fix typo in workflow name",
+  "prompt": "In .github/workflows/release-docker.yml the job is named 'Buid and push image'. Fix the typo to 'Build and push image' and make sure no other file (README badges, branch protection docs under docs/ci/) references the old misspelled name. Report which files you touched.",
+  "style": "brief"
+ },
+ {
+  "description": "Find Kafka consumer group config",
+  "prompt": "Locate where the consumer group id and auto.offset.reset are set for the orders-enricher service (probably under services/orders-enricher/). Report the file path, line numbers, and the current values. Do not modify anything.",
+  "style": "brief"
+ },
+ {
+  "description": "Bump Terraform AWS provider pin",
+  "prompt": "infra/terraform/modules/vpc/versions.tf pins hashicorp/aws to '~> 4.67'. Change the constraint to '~> 5.31' in every module under infra/terraform/modules/ that pins the same range, then run 'terraform validate' in infra/terraform/envs/dev and report any deprecation or schema errors verbatim. Do not apply anything and do not touch the prod env directory.",
+  "style": "brief"
+ },
+ {
+  "description": "Audit Kafka exactly-once pipeline",
+  "prompt": "The Flink job in pipelines/payments-dedupe/ reads from the 'payments.raw' topic and writes to Postgres via a JDBC sink plus a Kafka output topic. Finance reports roughly 0.02% duplicate settlement rows after broker restarts. Review checkpointing config, the sink's idempotency (look at SettlementSink.java and the upsert SQL), and the transactional.id handling to find how duplicates can arise. Report a ranked list of root-cause hypotheses with file/line evidence and a proposed fix; do not edit code.",
+  "style": "brief"
+ },
+ {
+  "description": "Count Dockerfiles in monorepo",
+  "prompt": "Count how many Dockerfiles exist in the repo (including variants like Dockerfile.dev and *.Dockerfile) and list how many use each distinct base image tag from the FROM lines. Report a small table. Read-only.",
+  "style": "brief"
+ },
+ {
+  "description": "Rename env var across Helm chart",
+  "prompt": "The env var DB_HOST_RO is being renamed to DATABASE_READ_HOST. Update charts/api/templates/deployment.yaml, charts/api/values.yaml, charts/api/values-staging.yaml, and the Go config loader in services/api/internal/config/config.go (struct tag and lookup). Keep the old name as a fallback in the loader with a deprecation log line. Run 'go build ./...' under services/api and 'helm lint charts/api' and report results.",
+  "style": "brief"
+ },
+ {
+  "description": "Debug flaky CI integration test",
+  "prompt": "The job 'integration (postgres)' in .github/workflows/ci.yml fails about 1 run in 8 with 'FATAL: sorry, too many clients already' in tests/integration/test_orders_repo.py. Pytest runs with xdist -n 8 and each worker builds its own SQLAlchemy engine in conftest.py. Find the root cause (pool sizing vs postgres max_connections, engine disposal, fixture scope) and implement a fix. Run the test module locally a few times against the compose db to confirm, and report what changed and the evidence.",
+  "style": "brief"
+ },
+ {
+  "description": "Explain Bazel target layout",
+  "prompt": "Read tools/bazel/macros/go_service.bzl and the BUILD.bazel in services/billing/ and explain in under 300 words how a go_service macro expands into binary, image, and test targets, and where the image tag is derived. Read-only; no edits.",
+  "style": "brief"
+ },
+ {
+  "description": "Add retry to S3 upload step",
+  "prompt": "scripts/publish_artifacts.sh uploads build outputs with a bare 'aws s3 cp' and occasionally fails with 'RequestTimeout'. Wrap the upload in a retry helper (3 attempts, exponential backoff starting at 2s) written in plain bash, preserving 'set -euo pipefail' behavior. Run shellcheck on the file and report any warnings.",
+  "style": "brief"
+ },
+ {
+  "description": "Security review of CI secrets",
+  "prompt": "Review .github/workflows/*.yml for secret-handling risks: use of pull_request_target with checkout of the PR head, secrets echoed into logs, third-party actions pinned to tags rather than SHAs, overly broad 'permissions:' blocks, and artifact uploads that may include .env files. For each finding give the file, line, severity, and a concrete remediation. Do not change any files; return a written report only.",
+  "style": "brief"
+ },
+ {
+  "description": "Update Rust edition in Cargo.toml",
+  "prompt": "Across the Cargo workspace under crates/, change edition = '2018' to edition = '2021' in each member's Cargo.toml and run 'cargo check --workspace'. Report any compile errors that result (do not fix them), plus the list of crates modified.",
+  "style": "brief"
+ },
+ {
+  "description": "Investigate slowly growing memory in Go service",
+  "prompt": "The ingest-gateway Go service (cmd/ingest-gateway) grows from ~300MB to ~2.4GB RSS over about 5 days and then gets OOM-killed by k8s. Heap profiles from pprof are saved in ops/profiles/ingest-gw-day1.pb.gz and ingest-gw-day4.pb.gz. Diff them with 'go tool pprof -base', identify the top retained allocation sites, and trace them to code in internal/session and internal/batcher. Report the suspected leak, evidence, and a minimal patch proposal; don't merge anything.",
+  "style": "brief"
+ },
+ {
+  "description": "Write unit tests for parser",
+  "prompt": "Add table-driven tests for ParseDuration in pkg/timeutil/parse.go covering '1h30m', '90s', '', negative values, overflow ('999999999999h'), and unicode digits. Place them in pkg/timeutil/parse_test.go and run 'go test ./pkg/timeutil/...'. If a test exposes a bug, report it rather than silently changing the expected value.",
+  "style": "brief"
+ },
+ {
+  "description": "Migrate users table add column",
+  "prompt": "We need to add a NOT NULL column 'tenant_region' (varchar(16)) to the production 'users' table in Postgres, which has about 400M rows and serves live traffic. Write the migration plan and the migration files in db/migrations/ (using our golang-migrate format) that avoid long locks: add nullable column, backfill in batches, add a CHECK NOT VALID then VALIDATE, and finally set NOT NULL. Include the batched backfill script with throttling and resumability, and a rollback section. Don't run anything against a database.",
+  "style": "brief"
+ },
+ {
+  "description": "List unused Terraform variables",
+  "prompt": "For each module in infra/terraform/modules/, find variables declared in variables.tf that are never referenced in the module. Produce a list grouped by module. Read-only, do not delete anything.",
+  "style": "brief"
+ },
+ {
+  "description": "Replace deprecated GitHub Action",
+  "prompt": "actions/upload-artifact@v2 is still used in several workflows under .github/workflows/. Update them all to v4, adjusting for the v4 behavior where artifact names must be unique per job (matrix jobs currently reuse the name 'test-results'). Show the final diff summary and flag any download-artifact steps that need matching updates.",
+  "style": "brief"
+ },
+ {
+  "description": "Review small Dockerfile diff",
+  "prompt": "Review the uncommitted changes to services/worker/Dockerfile (run git diff on it). The change moves from a single-stage python:3.11 image to multi-stage with python:3.11-slim. Check for missing runtime libs (libpq), the final USER, layer ordering for cache efficiency, and whether pip caches leak into the final image. Give a short list of concrete issues or an explicit all-clear.",
+  "style": "brief"
+ },
+ {
+  "description": "Fix Spark skew in daily join",
+  "prompt": "The nightly job jobs/sessions_enrich.py joins events (2B rows) to dim_user and one executor takes 40 minutes while the rest finish in 3, because a handful of user_ids (bots, null-like 'anonymous') dominate. Implement a skew mitigation (salting for hot keys or broadcast of the hot-key subset, or AQE skew join settings if suitable) and justify the choice. Keep output schema identical, add a small local pyspark test with synthetic skewed data, and report the config changes.",
+  "style": "brief"
+ },
+ {
+  "description": "Swift: rename view model property",
+  "prompt": "In the iOS app under ios/Atlas/, rename the property isLoadingState on ProfileViewModel to isLoading, and update all call sites including the SwiftUI views and XCTest files. Build with xcodebuild for the Atlas scheme on the simulator if available and report whether it compiled; otherwise grep for remaining references and report.",
+  "style": "brief"
+ },
+ {
+  "description": "Kotlin crash from null intent extra",
+  "prompt": "Crashlytics shows a spike of 'java.lang.NullPointerException: Parameter specified as non-null is null: method DeepLinkRouter.route, parameter uri' in android/app/src/main/java/com/acme/nav/DeepLinkRouter.kt after the push-notification change in NotificationActivity. Trace how the intent data reaches route(), identify the paths where it can be null (cold start from notification action buttons, for instance), and fix it with proper handling plus a unit test. Report the cause.",
+  "style": "brief"
+ },
+ {
+  "description": "Describe Prometheus alert rules",
+  "prompt": "Read ops/prometheus/rules/*.yml and produce a table of every alert: name, expression summary, for-duration, severity label, and whether a runbook_url annotation is present. Flag alerts with no runbook. No edits.",
+  "style": "brief"
+ },
+ {
+  "description": "Harden Kubernetes pod security",
+  "prompt": "Update the Deployment manifests in deploy/k8s/base/ so that containers run as non-root with readOnlyRootFilesystem, drop all capabilities, and set seccompProfile RuntimeDefault, where the images allow it. For any workload that writes to disk (look at the cache dirs in the nginx and report-renderer containers), add emptyDir volumes for the needed paths. Run 'kubectl kustomize deploy/k8s/overlays/staging | kubeconform -strict' and report problems; don't apply to a cluster.",
+  "style": "brief"
+ },
+ {
+  "description": "Find who calls deprecated API",
+  "prompt": "grep the repo for callers of legacy_get_batch() defined in libs/dataclient/client.py, listing file:line for each call and noting which are in test code. Just a list, no changes.",
+  "style": "brief"
+ },
+ {
+  "description": "Design multi-region failover for queue",
+  "prompt": "We run a single-region RabbitMQ cluster for order events (us-east-1) consumed by about 14 services, some of which require ordering per order_id. Management wants a design for regional failover with RPO under 30 seconds and no duplicate side effects like double-charging. Read docs/architecture/eventing.md and the consumer code under services/*/consumers/ to understand current assumptions, then write a design doc at docs/architecture/queue-failover.md comparing federation/shovel, moving to Kafka with MirrorMaker 2, and active-passive with outbox replay. Include failure scenarios and a migration sequence.",
+  "style": "brief"
+ },
+ {
+  "description": "Fix broken relative links in docs",
+  "prompt": "Run a link check over docs/ (markdown files only) for relative links that point at files that no longer exist, e.g. the recent move of docs/runbooks to docs/oncall/runbooks. Fix the links you can resolve unambiguously and list the ones you can't. Report counts of fixed vs unresolved.",
+  "style": "brief"
+ },
+ {
+  "description": "Use the cheapest model: count TODOs",
+  "prompt": "Use the cheapest model available for this. Count the occurrences of TODO and FIXME in src/ and crates/ and report two numbers, plus the three files with the most. Read-only.",
+  "style": "brief"
+ },
+ {
+  "description": "Race condition in cache invalidation",
+  "prompt": "In internal/cache/tiered.go (Go), a Get that misses L1 and L2 loads from the DB and populates both tiers, while a concurrent Invalidate(key) from the Kafka listener in internal/events/invalidate.go can run between the DB read and the cache populate, leaving stale data cached with a long TTL. Reproduce this with a deterministic test using a fake loader and channels, then fix it (versioning, generation counters, or singleflight with invalidation awareness) and run 'go test -race ./internal/cache/...'. Explain the chosen approach and its remaining caveats.",
+  "style": "brief"
+ },
+ {
+  "description": "Update CODEOWNERS entries",
+  "prompt": "The team 'platform-data' was renamed to 'data-platform' on GitHub. Update every reference in .github/CODEOWNERS and in docs/oncall/rotation.md. Don't change individual user handles. Show me the changed lines.",
+  "style": "brief"
+ },
+ {
+  "description": "Explain Airflow DAG failure",
+  "prompt": "The DAG dags/daily_revenue.py failed last night with 'sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly' in the task load_to_warehouse. Read the DAG, the operator in plugins/operators/warehouse_load.py, and the airflow.cfg values under ops/airflow/, and explain likely causes (long-lived connections behind a pooler, statement timeouts, sql_alchemy_pool_recycle). Suggest a fix but only describe it.",
+  "style": "brief"
+ },
+ {
+  "description": "Delete stale feature flags",
+  "prompt": "The file config/flags.yaml lists flags; those prefixed 'exp_2022_' have all been at 100% rollout since March and are marked 'cleanup: true'. Remove each flag's definition and the corresponding conditional branches in code (keep the enabled path), searching with grep for the flag names across services/ and web/. Run the unit tests for touched packages and summarize what was removed.",
+  "style": "brief"
+ },
+ {
+  "description": "Rotate hardcoded test credentials placeholder",
+  "prompt": "tests/fixtures/config.sample.env contains the line AWS_SECRET_ACCESS_KEY=AKIAEXAMPLEEXAMPLE which is obviously a dummy value, but our secret scanner flags it. Replace the value with the string 'REPLACE_ME' in that file and add a matching allowlist entry in .gitleaks.toml for the fixtures path. This is only a docs/fixture cleanup, nothing real is being rotated. Run gitleaks if installed and report.",
+  "style": "brief"
+ },
+ {
+  "description": "C++ build fails with new compiler",
+  "prompt": "After upgrading CI to GCC 13, native/libtelemetry fails with 'error: 'uint8_t' was not declared in this scope' in src/framing.cpp and a few sibling files. Fix by adding the missing <cstdint> includes where needed (don't reorganize headers), build with the CMake preset 'linux-release', and report the files changed and whether the build is green.",
+  "style": "brief"
+ },
+ {
+  "description": "Production data backfill dedupe plan",
+  "prompt": "A bug in the Kafka-to-BigQuery loader (loader/sink.py, the flush() path that retried without an idempotency key) inserted duplicate rows into analytics.events between 2026-10-14 02:10 and 2026-10-14 05:40 UTC. Write a safe remediation: a SQL script that identifies duplicates by event_id and ingest_time window, a reviewable dry-run query producing counts per day/partition, and a MERGE or partition-rewrite approach that does not delete the only copy of any event. Also fix the root cause in flush() using insertId or a deterministic dedup key. Provide the script files but do not execute against BigQuery.",
+  "style": "brief"
+ },
+ {
+  "description": "Summarize repo CI setup",
+  "prompt": "Give me a concise map of the CI/CD setup: list each workflow file under .github/workflows, its triggers, and what it deploys or publishes. Keep it to a table plus a three-sentence summary. No edits.",
+  "style": "brief"
+ },
+ {
+  "description": "Add readiness probe to deployment",
+  "prompt": "The deployment charts/reports/templates/deployment.yaml has a liveness probe on /healthz but no readiness probe, though the service exposes /ready on port 8081 (see services/reports/internal/http/health.go). Add a readinessProbe with sensible defaults templated through values.yaml (initialDelaySeconds, periodSeconds, failureThreshold), update values.yaml defaults, and run 'helm template' to verify rendering.",
+  "style": "brief"
+ },
+ {
+  "description": "Investigate intermittent gRPC deadline errors",
+  "prompt": "On-call reports bursts of 'rpc error: code = DeadlineExceeded desc = context deadline exceeded' from checkout-service to inventory-service, roughly every 15 minutes for 30-60 seconds, p99 jumps from 80ms to 3s. Look at the Envoy config in deploy/mesh/, the connection pool and keepalive settings in inventory-service's server setup (internal/server/grpc.go), and the cron-like jobs in deploy/k8s/cronjobs/ for anything on a 15-minute cadence. Report the most probable cause with evidence and next diagnostic steps. Read-only.",
+  "style": "brief"
+ },
+ {
+  "description": "Use strongest model: audit auth middleware",
+  "prompt": "Use the strongest model you have for this. Audit services/gateway/internal/auth/middleware.go and jwt.go for authentication bypasses: algorithm confusion (alg none / HS256 with a public key), missing audience/issuer checks, clock skew handling, key rotation via JWKS caching, and header-vs-claim trust issues in the X-Forwarded-User path. Provide a prioritized findings list with exploit sketches and fixes. Do not modify the code.",
+  "style": "brief"
+ },
+ {
+  "description": "Add .editorconfig and format Makefile",
+  "prompt": "Add a standard .editorconfig at repo root (utf-8, LF, 2-space indent for yaml/json, tabs for Makefile and Go, 4 for Python and Rust) and normalize trailing whitespace in the top-level Makefile only. Do not reformat any source files.",
+  "style": "brief"
+ },
+ {
+  "description": "Port bash script to Go CLI",
+  "prompt": "scripts/cluster-snapshot.sh (about 90 lines) gathers 'kubectl get' output for nodes, pods, and events into a tar.gz. Rewrite it as a Go subcommand 'snapshot' in cmd/opsctl/ using client-go, with flags --namespace, --out, and --since. Keep the same output file layout, add a unit test using client-go's fake clientset, and make sure 'go vet' passes. Briefly list behavior differences from the script.",
+  "style": "brief"
+ },
+ {
+  "description": "Check Dependabot config validity",
+  "prompt": "Validate .github/dependabot.yml against the v2 schema: check each ecosystem entry has a directory and schedule, and that the directories exist in the repo. Report any invalid entries and fix obvious mistakes like 'npm' pointing to a directory without a package.json.",
+  "style": "brief"
+ },
+ {
+  "description": "Run linters and report",
+  "prompt": "Run 'make lint' at the repo root and give me the number of errors per linter (golangci-lint, ruff, eslint) and the five most common rule IDs. Don't fix anything.",
+  "style": "brief"
+ },
+ {
+  "description": "ML pipeline train/serve skew",
+  "prompt": "The churn model trained by pipelines/churn/train.py scores well offline (AUC 0.91) but the online AUC is around 0.72. Features come from pipelines/churn/features.py for training and from services/scoring/feature_builder.py (reimplemented in Python by another team) at serving time. Compare the two implementations feature-by-feature, looking at null handling, timezone/window boundaries for 'days_since_last_login', categorical encodings, and leakage from using future rows in training windows. List every discrepancy with code references and ranked likelihood of causing the gap.",
+  "style": "brief"
+ },
+ {
+  "description": "Update notebook kernel metadata",
+  "prompt": "The notebooks in notebooks/exploration/*.ipynb have kernelspec name 'python3-old' which no longer exists. Change kernelspec.name to 'python3' and display_name to 'Python 3' in each, without touching cell contents or outputs. Verify each file still parses as JSON and report the count.",
+  "style": "brief"
+ },
+ {
+  "description": "Terraform state migration to new backend",
+  "prompt": "We're moving Terraform state for the 'networking' stack from a local-exec-managed S3 bucket to an S3 backend with DynamoDB locking in a new account. Draft the exact sequence of commands and backend config changes in infra/terraform/stacks/networking/ including 'terraform init -migrate-state', how to avoid concurrent applies during the cutover, state backup steps, and verification via 'terraform plan' showing no diff. Update backend.tf with the new block using variables via partial config. Do not run init or apply.",
+  "style": "brief"
+ },
+ {
+  "description": "Make Makefile targets phony",
+  "prompt": "The top-level Makefile has targets build, test, lint, clean, docker, and release but only some are declared .PHONY, and a stray file named 'test' exists in the repo root causing 'make test' to say up to date. Add a complete .PHONY declaration and report whether 'make -n test' now runs the recipe.",
+  "style": "brief"
+ },
+ {
+  "description": "Explain Rust async deadlock",
+  "prompt": "crates/scheduler/src/pool.rs holds a tokio::sync::Mutex guard across an .await on channel send inside run_worker(). We see the scheduler hang under load with all workers parked. Explain precisely how the deadlock forms (including which tasks wait on what), whether switching to std Mutex or restructuring helps, and give a corrected version of the function. Add a regression test using tokio::time::pause if feasible.",
+  "style": "brief"
+ },
+ {
+  "description": "Add CI cache for cargo",
+  "prompt": "Add caching of ~/.cargo/registry, ~/.cargo/git, and target/ to the Rust job in .github/workflows/ci.yml using Swatinem/rust-cache (pinned by SHA), keyed on Cargo.lock. Keep the existing job names so branch protection still matches. Show the diff.",
+  "style": "brief"
+ },
+ {
+  "description": "Check Dockerfile for secrets",
+  "prompt": "Scan every Dockerfile and docker-compose*.yml for hardcoded secrets or tokens passed via ARG/ENV (e.g. NPM_TOKEN, GITHUB_PAT) and report each with file and line. If a Dockerfile uses a build arg for a token, say whether it leaks into image history and suggest BuildKit secret mounts. Just report; this is an audit.",
+  "style": "brief"
+ },
+ {
+  "description": "Fix off-by-one in pagination",
+  "prompt": "The REST endpoint GET /v1/jobs in services/jobs/internal/http/list.go returns one fewer item on the last page when total is an exact multiple of page_size, and the Next cursor is non-empty so clients request an empty extra page. Reproduce with a test in list_test.go, fix the LIMIT+1 lookahead logic, and run the package tests.",
+  "style": "brief"
+ },
+ {
+  "description": "Compare two Helm values files",
+  "prompt": "Diff charts/api/values-staging.yaml against values-prod.yaml and tell me, in a readable list, which keys differ and which exist in only one. Particularly note resource limits and replica counts. Read-only.",
+  "style": "brief"
+ },
+ {
+  "description": "Lost messages in outbox relay",
+  "prompt": "Orders occasionally never reach downstream consumers though they exist in the orders table. The outbox relay (services/orders/outbox/relay.go) polls 'SELECT ... FROM outbox WHERE published_at IS NULL ORDER BY id LIMIT 500' every 200ms, publishes to Kafka, then marks rows published. With two relay replicas and a transaction that commits late (lower ids visible after higher ones), I suspect both skipped rows and double publishes. Analyze the relay and the insert path for visibility gaps, missing FOR UPDATE SKIP LOCKED, and the ack ordering; then implement a correct approach and add an integration test that interleaves commits. Explain tradeoffs.",
+  "style": "brief"
+ },
+ {
+  "description": "Update Go version in CI",
+  "prompt": "Change the Go version from 1.21 to 1.23 in go.mod, all GitHub workflows (setup-go steps), and the golang base image tags in Dockerfiles. Then run 'go mod tidy' and 'go build ./...' and tell me whether anything broke.",
+  "style": "brief"
+ },
+ {
+  "description": "Write runbook for disk-full alert",
+  "prompt": "Write a concise on-call runbook in docs/oncall/runbooks/node-disk-full.md for the 'NodeDiskUsageHigh' alert in ops/prometheus/rules/node.yml: triage steps (kubectl debug node, du on /var/lib/containerd and /var/log), safe cleanups (crictl rmi --prune, log rotation), when to cordon and drain, and escalation. Follow the structure of the sibling runbook node-memory-pressure.md.",
+  "style": "brief"
+ },
+ {
+  "description": "Which models does router config reference?",
+  "prompt": "Search the ML serving configs under serving/configs/ and list every distinct model name and version string referenced, with the file it appears in. Just the list.",
+  "style": "brief"
+ },
+ {
+  "description": "Review Kafka schema change compatibility",
+  "prompt": "A PR changes schemas/avro/order_event.avsc: renames field 'amt' to 'amount_cents', changes its type from int to long, and removes the default on 'currency'. The registry compatibility mode is BACKWARD_TRANSITIVE and there are consumers in Java, Python, and Go still on older schema versions. Explain which of these changes break compatibility and how, and propose a safe multi-step rollout (aliases, defaults, dual-write) with the order of deployments. Written answer only.",
+  "style": "brief"
+ },
+ {
+  "description": "Add structured logging fields",
+  "prompt": "In services/payments/internal/handler/charge.go, add request_id and tenant_id to the zap logger fields at the top of ChargeHandler so every log line in the request carries them (they are already in the context via middleware.RequestMeta). Don't touch the log message strings. Run go vet on the package.",
+  "style": "brief"
+ },
+ {
+  "description": "Trace why image pulls fail",
+  "prompt": "Pods in the 'batch' namespace of the staging cluster are stuck in ImagePullBackOff with 'failed to resolve reference ... 401 Unauthorized' for images in our private ECR. The imagePullSecret regcred was created last week by deploy/k8s/overlays/staging/secrets.yaml, and ECR tokens expire after 12 hours. Inspect the manifests and any CronJob or controller that refreshes the secret under deploy/ and ops/, and say what is wrong and how to fix it durably (IRSA or credential helper vs. refresh job). Read-only review.",
+  "style": "brief"
+ },
+ {
+  "description": "Generate CHANGELOG entry",
+  "prompt": "Read the git log between tags v2.3.0 and v2.4.0 and write a CHANGELOG.md section for 2.4.0 grouped into Added / Changed / Fixed in Keep a Changelog style. Skip chore and CI-only commits. Put it at the top of the file under Unreleased.",
+  "style": "brief"
+ },
+ {
+  "description": "Migrate Jenkinsfile stage to Actions",
+  "prompt": "Translate the 'Integration Tests' stage of the Jenkinsfile (docker compose up, wait-for-it, mvn verify -Pintegration, junit publish) into a new job in .github/workflows/integration.yml. Use service containers or compose as appropriate, upload surefire reports as artifacts, and set a 25-minute timeout. Leave the Jenkinsfile intact.",
+  "style": "brief"
+ },
+ {
+  "description": "Embedded firmware watchdog bug",
+  "prompt": "On the STM32 firmware in firmware/sensor-node/, units in the field reset every 6-9 hours with reset cause IWDG. Main loop in src/main.c kicks the watchdog only at the end of each iteration, and the I2C driver (src/drivers/i2c_bme280.c) has a blocking wait on the busy flag with no timeout. Review these for the hang path, add a bounded timeout with bus recovery (9 clock pulses), and make sure the watchdog is not fed from inside the ISR. Explain your reasoning and note what can't be verified without hardware.",
+  "style": "brief"
+ },
+ {
+  "description": "Show size of largest layers",
+  "prompt": "Build the image from services/api/Dockerfile locally (docker build -t api:size .) and run 'docker history api:size' to report the five largest layers with sizes and the commands that created them. Report only.",
+  "style": "brief"
+ },
+ {
+  "description": "Fix Python packaging metadata",
+  "prompt": "In tools/dataload/pyproject.toml the project version is hardcoded as 0.4.1 but dataload/__init__.py has __version__ = '0.4.0'. Make pyproject use dynamic versioning from the module attribute (setuptools dynamic) and set the module to 0.4.1. Build the wheel with 'python -m build' and confirm the filename.",
+  "style": "brief"
+ },
+ {
+  "description": "Assess blast radius of base image upgrade",
+  "prompt": "We plan to bump the shared base image from debian:bullseye-slim to bookworm-slim (images/base/Dockerfile). Find all images and services in the repo that derive from it, directly or transitively, and for each, check for pinned apt package versions, libssl1.1 dependencies, or Python wheels built for older glibc that could break. Return a table of affected components with risk level and what to test first.",
+  "style": "brief"
+ },
+ {
+  "description": "Make shell script POSIX compatible",
+  "prompt": "scripts/entrypoint.sh has #!/bin/sh but uses bash-isms ([[ ]], arrays, 'local' with assignments, <<<). The container image is alpine with only busybox sh. Rewrite the script to be POSIX-compliant with identical behavior and check it with shellcheck -s sh.",
+  "style": "brief"
+ },
+ {
+  "description": "Tune HPA settings",
+  "prompt": "charts/api/templates/hpa.yaml scales on CPU at 80% with min 2 / max 6, but the service is latency-bound and CPU stays low under load. Add a custom metric option (requests per second per pod via the Prometheus adapter, metric name http_requests_per_second) behind a values toggle, and add behavior.scaleDown stabilizationWindowSeconds to avoid flapping. Keep the default render unchanged when the toggle is off, and verify via helm template both ways.",
+  "style": "brief"
+ },
+ {
+  "description": "Locate OpenTelemetry exporter config",
+  "prompt": "Tell me where the OTLP exporter endpoint and sampling ratio are configured for the checkout-service, across code and deploy manifests, and whether the values agree between staging and prod overlays. Read-only.",
+  "style": "brief"
+ },
+ {
+  "description": "Concurrency in metrics aggregator",
+  "prompt": "Review internal/metrics/aggregator.go in the Go agent: a map[string]*Counter is guarded by an RWMutex, but Flush() swaps the map while Record() may hold a pointer to a counter from the old map. Check for lost increments, data races (run 'go test -race' with a stress test you write), and goroutine leaks on shutdown. Fix any issues found and describe them.",
+  "style": "brief"
+ },
+ {
+  "description": "Clean up unused imports",
+  "prompt": "Run ruff with the F401 rule across pipelines/ and remove unused imports automatically (ruff --fix --select F401), but skip any __init__.py files since those are re-exports. Then run pytest pipelines/tests -q and report pass/fail.",
+  "style": "brief"
+ },
+ {
+  "description": "Plan monorepo split of shared library",
+  "prompt": "libs/common in our Bazel monorepo has grown into a 60k-line grab bag imported by 85 targets, and every change to it triggers a near-full CI rebuild (about 38 minutes). Analyze the dependency graph (bazel query is available) and the import patterns, propose a decomposition into 4-6 smaller packages with clear ownership boundaries, estimate how much CI rebuild scope shrinks for a typical change, and give a stepwise migration plan that keeps main green. Deliver as a markdown proposal under docs/proposals/ and list the bazel query commands you used.",
+  "style": "brief"
+ },
+ {
+  "description": "fix typo in README",
+  "prompt": "readme says 'kubernets' in the deploy section, fix it",
+  "style": "user"
+ },
+ {
+  "description": "why is the build slow",
+  "prompt": "our docker build takes like 12 mins every time even for a one line change. figure out why and fix the layer caching",
+  "style": "user"
+ },
+ {
+  "description": "Add health endpoint",
+  "prompt": "add a /healthz endpoint to the go service in cmd/worker that returns 200 and the git sha",
+  "style": "user"
+ },
+ {
+  "description": "Dedupe events in Kafka consumer",
+  "prompt": "we're seeing duplicate rows in the warehouse sometimes after consumer rebalances. can you find out why and make the consumer idempotent?",
+  "style": "user"
+ },
+ {
+  "description": "Which port does redis use",
+  "prompt": "what port is redis configured on in docker-compose.yml",
+  "style": "user"
+ },
+ {
+  "description": "Squash flaky test",
+  "prompt": "test_rate_limiter_window fails randomly on CI but passes locally. fix it",
+  "style": "user"
+ },
+ {
+  "description": "Use opus for design review",
+  "prompt": "use opus to review the design of our event sourcing module in src/ledger and tell me if the snapshotting strategy can lose events under concurrent writers",
+  "style": "user"
+ },
+ {
+  "description": "Delete old branches script",
+  "prompt": "write a script that lists git branches merged into main more than 60 days ago. just list them, dont delete",
+  "style": "user"
+ },
+ {
+  "description": "Prod db password in env sample",
+  "prompt": "in .env.example someone put PROD_DB_PASSWORD=changeme, rename the var to DB_PASSWORD there and in docker-compose.yml. its just a placeholder",
+  "style": "user"
+ },
+ {
+  "description": "Explain this Terraform module",
+  "prompt": "can you explain what modules/eks-nodegroup does, esp the launch template user_data part",
+  "style": "user"
+ },
+ {
+  "description": "Make CI faster",
+  "prompt": "CI is too slow, make it faster",
+  "style": "user"
+ },
+ {
+  "description": "Bump node version",
+  "prompt": "bump node to 20 in the Dockerfile and .nvmrc",
+  "style": "user"
+ },
+ {
+  "description": "Rewrite scheduler without locks",
+  "prompt": "rewrite the job scheduler in crates/sched to be lock-free, current one has mutex contention at 50k jobs/sec",
+  "style": "user"
+ },
+ {
+  "description": "Count SQL migration files",
+  "prompt": "how many migration files do we have in db/migrations and which is the newest",
+  "style": "user"
+ },
+ {
+  "description": "Haiku for lint fix",
+  "prompt": "use haiku for this: fix the eslint no-unused-vars warnings in web/src/utils/",
+  "style": "user"
+ },
+ {
+  "description": "Swift concurrency warnings",
+  "prompt": "xcode is showing a ton of Sendable warnings in the networking layer after turning on strict concurrency. clean them up properly, not with @unchecked everywhere",
+  "style": "user"
+ },
+ {
+  "description": "Alert noise cleanup",
+  "prompt": "the HighLatency alert fires like 30 times a night and nobody cares. look at the rule and propose better thresholds, using the last week of data in ops/data/latency_p99.csv",
+  "style": "user"
+ },
+ {
+  "description": "Add gitignore entries",
+  "prompt": "add .terraform/, *.tfstate and .DS_Store to .gitignore",
+  "style": "user"
+ },
+ {
+  "description": "Is this migration safe",
+  "prompt": "is it safe to run db/migrations/0042_add_index_orders.sql on prod while traffic is up? its a table with 900M rows",
+  "style": "user"
+ },
+ {
+  "description": "Remove dead code",
+  "prompt": "find and delete unused functions in pkg/util, check with go vet / staticcheck that nothing breaks",
+  "style": "user"
+ },
+ {
+  "description": "Kotlin coroutine leak",
+  "prompt": "the android app leaks a CoroutineScope in SyncService, it keeps running after logout. find it and fix",
+  "style": "user"
+ },
+ {
+  "description": "Parse CSV in Rust faster",
+  "prompt": "the csv ingest in crates/ingest/src/reader.rs is slow, 4 minutes for a 2GB file. profile and speed it up",
+  "style": "user"
+ },
+ {
+  "description": "Use sonnet for readme",
+  "prompt": "use sonnet to write a README for the tools/dbdump CLI with usage examples from its --help output",
+  "style": "user"
+ },
+ {
+  "description": "Rename branch default to main",
+  "prompt": "rename references to 'master' in our workflows and scripts to 'main'",
+  "style": "user"
+ },
+ {
+  "description": "Check for CVEs in deps",
+  "prompt": "run cargo audit and npm audit and tell me whats critical",
+  "style": "user"
+ },
+ {
+  "description": "Spark job OOM",
+  "prompt": "the spark job keeps dying with java.lang.OutOfMemoryError: GC overhead limit exceeded on the groupBy in jobs/rollup.py. fix it without just throwing more memory at it",
+  "style": "user"
+ },
+ {
+  "description": "Add timeout to curl in script",
+  "prompt": "add --max-time 10 and --retry 3 to the curl calls in scripts/deploy.sh",
+  "style": "user"
+ },
+ {
+  "description": "Secrets manager integration",
+  "prompt": "move our API keys out of config/prod.yaml and into AWS Secrets Manager, loaded at startup. dont break local dev",
+  "style": "user"
+ },
+ {
+  "description": "What does this regex do",
+  "prompt": "what does the regex in .github/workflows/label.yml on line 23 match",
+  "style": "user"
+ },
+ {
+  "description": "Fix helm lint error",
+  "prompt": "helm lint charts/web says 'template: web/templates/ingress.yaml:12:20: executing ... nil pointer evaluating interface {}.className'. fix it",
+  "style": "user"
+ },
+ {
+  "description": "Tests for retry decorator",
+  "prompt": "write a couple pytest tests for the retry decorator in tools/common/retry.py",
+  "style": "user"
+ },
+ {
+  "description": "Investigate data loss in ETL",
+  "prompt": "row counts in the warehouse orders table are about 0.3% lower than the source every day and nobody knows why. dig into the ETL in etl/orders/ and find where rows disappear",
+  "style": "user"
+ },
+ {
+  "description": "Pin base image digests",
+  "prompt": "pin all FROM lines in our Dockerfiles to sha256 digests",
+  "style": "user"
+ },
+ {
+  "description": "Cheapest model for list",
+  "prompt": "cheapest model please: list all the github workflow files and their names",
+  "style": "user"
+ },
+ {
+  "description": "Add logging to CLI",
+  "prompt": "add a --verbose flag to the opsctl CLI that sets log level to debug",
+  "style": "user"
+ },
+ {
+  "description": "Review my PR diff",
+  "prompt": "look over my uncommitted changes and tell me if anything looks off, esp the goroutine stuff in worker.go",
+  "style": "user"
+ },
+ {
+  "description": "Memory leak in C++ service",
+  "prompt": "valgrind shows definite leaks in native/codec after decode_frame returns early on error. find and fix them",
+  "style": "user"
+ },
+ {
+  "description": "Zero downtime db cutover",
+  "prompt": "plan and script a zero-downtime cutover from our self-managed postgres 12 to RDS postgres 15 using logical replication, including sequence sync and rollback",
+  "style": "user"
+ },
+ {
+  "description": "Sort imports",
+  "prompt": "run isort on the python dir",
+  "style": "user"
+ },
+ {
+  "description": "Fix k8s cronjob schedule",
+  "prompt": "the cleanup cronjob is supposed to run at 3am UTC but runs at weird times, check deploy/k8s/cronjobs/cleanup.yaml",
+  "style": "user"
+ },
+ {
+  "description": "Explain monorepo build graph",
+  "prompt": "how does nx figure out which projects are affected on a PR here? look at nx.json and the ci scripts",
+  "style": "user"
+ },
+ {
+  "description": "Comment cleanup",
+  "prompt": "remove the commented-out code blocks in scripts/backup.sh",
+  "style": "user"
+ },
+ {
+  "description": "Verify Terraform plan is clean",
+  "prompt": "Run terraform plan in infra/terraform/envs/staging with the read-only credentials already in the environment and report whether it shows any changes. Summarize resource addresses that would change; do not run apply.",
+  "style": "brief"
+ },
+ {
+  "description": "Enable gzip in nginx",
+  "prompt": "turn on gzip for json and js in deploy/nginx/nginx.conf",
+  "style": "user"
+ },
+ {
+  "description": "Why OOMKilled",
+  "prompt": "pod report-renderer keeps getting OOMKilled even though limit is 2Gi and the heap is capped at 512m. whats using the rest?",
+  "style": "user"
+ },
+ {
+  "description": "Lost writes in ledger",
+  "prompt": "two services update account balances in the same table and sometimes a write gets lost. audit how they do it and fix the locking",
+  "style": "user"
+ }
+]

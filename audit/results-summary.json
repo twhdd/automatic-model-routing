@@ -1,0 +1,1146 @@
+{
+ "A keyword only": {
+  "dev": {
+   "n": 40,
+   "exact": 27,
+   "accuracy": 0.675,
+   "under": 5,
+   "over": 8,
+   "complexUnder": 5,
+   "simpleOver": 5,
+   "weightedError": 0.5375,
+   "spendVsSonnet": 1.1324999999999998,
+   "spendVsIdeal": 1.064629847238543,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.5454545454545454,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.5652173913043478,
+     "recall": 0.8125,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.7272727272727273,
+     "recall": 0.6153846153846154,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 6,
+     "moderate": 5,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 13,
+     "complex": 3
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 5,
+     "complex": 8
+    }
+   },
+   "judgeCallsPerTask": 0
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 50,
+   "accuracy": 0.625,
+   "under": 6,
+   "over": 24,
+   "complexUnder": 6,
+   "simpleOver": 23,
+   "weightedError": 0.525,
+   "spendVsSonnet": 1.1412499999999999,
+   "spendVsIdeal": 1.243022464261403,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.20689655172413793,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.5087719298245614,
+     "recall": 0.9666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 0.8823529411764706,
+     "recall": 0.7142857142857143,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 6,
+     "moderate": 22,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 29,
+     "complex": 1
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 6,
+     "complex": 15
+    }
+   },
+   "judgeCallsPerTask": 0
+  },
+  "all": {
+   "n": 120,
+   "exact": 77,
+   "accuracy": 0.6416666666666667,
+   "under": 11,
+   "over": 32,
+   "complexUnder": 11,
+   "simpleOver": 28,
+   "weightedError": 0.5291666666666667,
+   "spendVsSonnet": 1.1383333333333332,
+   "spendVsIdeal": 1.1775862068965521,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.3,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.525,
+     "recall": 0.9130434782608695,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.8214285714285714,
+     "recall": 0.6764705882352942,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 12,
+     "moderate": 27,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 42,
+     "complex": 4
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 11,
+     "complex": 23
+    }
+   },
+   "judgeCallsPerTask": 0
+  }
+ },
+ "B shipped judge alone": {
+  "dev": {
+   "n": 40,
+   "exact": 32,
+   "accuracy": 0.8,
+   "under": 3,
+   "over": 5,
+   "complexUnder": 2,
+   "simpleOver": 1,
+   "weightedError": 0.3,
+   "spendVsSonnet": 1.11375,
+   "spendVsIdeal": 1.0470035252643948,
+   "per": {
+    "simple": {
+     "precision": 0.9090909090909091,
+     "recall": 0.9090909090909091,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.7857142857142857,
+     "recall": 0.6875,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.7333333333333333,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 10,
+     "moderate": 1,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 1,
+     "moderate": 11,
+     "complex": 4
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 68,
+   "accuracy": 0.85,
+   "under": 2,
+   "over": 10,
+   "complexUnder": 1,
+   "simpleOver": 6,
+   "weightedError": 0.175,
+   "spendVsSonnet": 1.0149999999999997,
+   "spendVsIdeal": 1.1055139550714774,
+   "per": {
+    "simple": {
+     "precision": 0.9583333333333334,
+     "recall": 0.7931034482758621,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.78125,
+     "recall": 0.8333333333333334,
+     "n": 30
+    },
+    "complex": {
+     "precision": 0.8333333333333334,
+     "recall": 0.9523809523809523,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 23,
+     "moderate": 6,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 1,
+     "moderate": 25,
+     "complex": 4
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 1,
+     "complex": 20
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "all": {
+   "n": 120,
+   "exact": 100,
+   "accuracy": 0.8333333333333334,
+   "under": 5,
+   "over": 15,
+   "complexUnder": 3,
+   "simpleOver": 7,
+   "weightedError": 0.21666666666666667,
+   "spendVsSonnet": 1.0479166666666664,
+   "spendVsIdeal": 1.084051724137931,
+   "per": {
+    "simple": {
+     "precision": 0.9428571428571428,
+     "recall": 0.825,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.782608695652174,
+     "recall": 0.782608695652174,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.7948717948717948,
+     "recall": 0.9117647058823529,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 33,
+     "moderate": 7,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 2,
+     "moderate": 36,
+     "complex": 8
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 3,
+     "complex": 31
+    }
+   },
+   "judgeCallsPerTask": 1
+  }
+ },
+ "C hybrid as shipped (gated, max)": {
+  "dev": {
+   "n": 40,
+   "exact": 27,
+   "accuracy": 0.675,
+   "under": 2,
+   "over": 11,
+   "complexUnder": 2,
+   "simpleOver": 5,
+   "weightedError": 0.35,
+   "spendVsSonnet": 1.2825,
+   "spendVsIdeal": 1.2056404230317275,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.5454545454545454,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.5882352941176471,
+     "recall": 0.625,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.6470588235294118,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 6,
+     "moderate": 5,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 10,
+     "complex": 6
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 0.45
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 52,
+   "accuracy": 0.65,
+   "under": 1,
+   "over": 27,
+   "complexUnder": 1,
+   "simpleOver": 23,
+   "weightedError": 0.35625,
+   "spendVsSonnet": 1.24125,
+   "spendVsIdeal": 1.351940095302928,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.20689655172413793,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.5306122448979592,
+     "recall": 0.8666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 0.8,
+     "recall": 0.9523809523809523,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 6,
+     "moderate": 22,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 26,
+     "complex": 4
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 1,
+     "complex": 20
+    }
+   },
+   "judgeCallsPerTask": 0.5125
+  },
+  "all": {
+   "n": 120,
+   "exact": 79,
+   "accuracy": 0.6583333333333333,
+   "under": 3,
+   "over": 38,
+   "complexUnder": 3,
+   "simpleOver": 28,
+   "weightedError": 0.3541666666666667,
+   "spendVsSonnet": 1.2550000000000001,
+   "spendVsIdeal": 1.2982758620689663,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.3,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.5454545454545454,
+     "recall": 0.782608695652174,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.7380952380952381,
+     "recall": 0.9117647058823529,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 12,
+     "moderate": 27,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 36,
+     "complex": 10
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 3,
+     "complex": 31
+    }
+   },
+   "judgeCallsPerTask": 0.49166666666666664
+  }
+ },
+ "D hybrid, judge on every task (max)": {
+  "dev": {
+   "n": 40,
+   "exact": 27,
+   "accuracy": 0.675,
+   "under": 2,
+   "over": 11,
+   "complexUnder": 2,
+   "simpleOver": 5,
+   "weightedError": 0.35,
+   "spendVsSonnet": 1.2825,
+   "spendVsIdeal": 1.2056404230317275,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.5454545454545454,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.5882352941176471,
+     "recall": 0.625,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.6470588235294118,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 6,
+     "moderate": 5,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 10,
+     "complex": 6
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 52,
+   "accuracy": 0.65,
+   "under": 0,
+   "over": 28,
+   "complexUnder": 0,
+   "simpleOver": 24,
+   "weightedError": 0.33125,
+   "spendVsSonnet": 1.265625,
+   "spendVsIdeal": 1.3784887678692996,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.1724137931034483,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.5306122448979592,
+     "recall": 0.8666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 0.8076923076923077,
+     "recall": 1,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 5,
+     "moderate": 23,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 26,
+     "complex": 4
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 0,
+     "complex": 21
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "all": {
+   "n": 120,
+   "exact": 79,
+   "accuracy": 0.6583333333333333,
+   "under": 2,
+   "over": 39,
+   "complexUnder": 2,
+   "simpleOver": 29,
+   "weightedError": 0.3375,
+   "spendVsSonnet": 1.27125,
+   "spendVsIdeal": 1.3150862068965523,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.275,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.5454545454545454,
+     "recall": 0.782608695652174,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.7441860465116279,
+     "recall": 0.9411764705882353,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 11,
+     "moderate": 28,
+     "complex": 1
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 36,
+     "complex": 10
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 32
+    }
+   },
+   "judgeCallsPerTask": 1
+  }
+ },
+ "E alt judge alone": {
+  "dev": {
+   "n": 40,
+   "exact": 36,
+   "accuracy": 0.9,
+   "under": 4,
+   "over": 0,
+   "complexUnder": 2,
+   "simpleOver": 0,
+   "weightedError": 0.3,
+   "spendVsSonnet": 0.9662499999999999,
+   "spendVsIdeal": 0.9083431257344301,
+   "per": {
+    "simple": {
+     "precision": 0.8461538461538461,
+     "recall": 1,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "n": 16
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 11,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 2,
+     "moderate": 14,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 76,
+   "accuracy": 0.95,
+   "under": 4,
+   "over": 0,
+   "complexUnder": 0,
+   "simpleOver": 0,
+   "weightedError": 0.15,
+   "spendVsSonnet": 0.8706249999999993,
+   "spendVsIdeal": 0.9482641252552755,
+   "per": {
+    "simple": {
+     "precision": 0.8787878787878788,
+     "recall": 1,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 1,
+     "recall": 0.8666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 1,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 29,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 26,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 0,
+     "complex": 21
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "all": {
+   "n": 120,
+   "exact": 112,
+   "accuracy": 0.9333333333333333,
+   "under": 8,
+   "over": 0,
+   "complexUnder": 2,
+   "simpleOver": 0,
+   "weightedError": 0.2,
+   "spendVsSonnet": 0.9024999999999995,
+   "spendVsIdeal": 0.9336206896551722,
+   "per": {
+    "simple": {
+     "precision": 0.8695652173913043,
+     "recall": 1,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.9523809523809523,
+     "recall": 0.8695652173913043,
+     "n": 46
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 0.9411764705882353,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 40,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 6,
+     "moderate": 40,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 32
+    }
+   },
+   "judgeCallsPerTask": 1
+  }
+ },
+ "F alt; low conf → max(alt, keyword)": {
+  "dev": {
+   "n": 40,
+   "exact": 35,
+   "accuracy": 0.875,
+   "under": 2,
+   "over": 3,
+   "complexUnder": 2,
+   "simpleOver": 1,
+   "weightedError": 0.2,
+   "spendVsSonnet": 1.0875,
+   "spendVsIdeal": 1.0223266745005877,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.9090909090909091,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.8235294117647058,
+     "recall": 0.875,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.8461538461538461,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 10,
+     "moderate": 1,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 14,
+     "complex": 2
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 72,
+   "accuracy": 0.9,
+   "under": 4,
+   "over": 4,
+   "complexUnder": 0,
+   "simpleOver": 4,
+   "weightedError": 0.2,
+   "spendVsSonnet": 0.9181249999999995,
+   "spendVsIdeal": 1,
+   "per": {
+    "simple": {
+     "precision": 0.8620689655172413,
+     "recall": 0.8620689655172413,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.8666666666666667,
+     "recall": 0.8666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 1,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 25,
+     "moderate": 4,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 26,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 0,
+     "complex": 21
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "all": {
+   "n": 120,
+   "exact": 107,
+   "accuracy": 0.8916666666666667,
+   "under": 6,
+   "over": 7,
+   "complexUnder": 2,
+   "simpleOver": 5,
+   "weightedError": 0.2,
+   "spendVsSonnet": 0.9745833333333329,
+   "spendVsIdeal": 1.0081896551724137,
+   "per": {
+    "simple": {
+     "precision": 0.8974358974358975,
+     "recall": 0.875,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.851063829787234,
+     "recall": 0.8695652173913043,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.9411764705882353,
+     "recall": 0.9411764705882353,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 35,
+     "moderate": 5,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 40,
+     "complex": 2
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 32
+    }
+   },
+   "judgeCallsPerTask": 1
+  }
+ },
+ "G alt; low conf → one tier up": {
+  "dev": {
+   "n": 40,
+   "exact": 33,
+   "accuracy": 0.825,
+   "under": 1,
+   "over": 6,
+   "complexUnder": 1,
+   "simpleOver": 1,
+   "weightedError": 0.1625,
+   "spendVsSonnet": 1.1875,
+   "spendVsIdeal": 1.1163337250293772,
+   "per": {
+    "simple": {
+     "precision": 1,
+     "recall": 0.9090909090909091,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.8461538461538461,
+     "recall": 0.6875,
+     "n": 16
+    },
+    "complex": {
+     "precision": 0.7058823529411765,
+     "recall": 0.9230769230769231,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 10,
+     "moderate": 1,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 0,
+     "moderate": 11,
+     "complex": 5
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 1,
+     "complex": 12
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 67,
+   "accuracy": 0.8375,
+   "under": 4,
+   "over": 9,
+   "complexUnder": 0,
+   "simpleOver": 4,
+   "weightedError": 0.23125,
+   "spendVsSonnet": 0.9806249999999995,
+   "spendVsIdeal": 1.068073519400953,
+   "per": {
+    "simple": {
+     "precision": 0.8620689655172413,
+     "recall": 0.8620689655172413,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 0.84,
+     "recall": 0.7,
+     "n": 30
+    },
+    "complex": {
+     "precision": 0.8076923076923077,
+     "recall": 1,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 25,
+     "moderate": 4,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 21,
+     "complex": 5
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 0,
+     "complex": 21
+    }
+   },
+   "judgeCallsPerTask": 1
+  },
+  "all": {
+   "n": 120,
+   "exact": 100,
+   "accuracy": 0.8333333333333334,
+   "under": 5,
+   "over": 15,
+   "complexUnder": 1,
+   "simpleOver": 5,
+   "weightedError": 0.20833333333333334,
+   "spendVsSonnet": 1.0495833333333329,
+   "spendVsIdeal": 1.0857758620689655,
+   "per": {
+    "simple": {
+     "precision": 0.8974358974358975,
+     "recall": 0.875,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.8421052631578947,
+     "recall": 0.6956521739130435,
+     "n": 46
+    },
+    "complex": {
+     "precision": 0.7674418604651163,
+     "recall": 0.9705882352941176,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 35,
+     "moderate": 5,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 32,
+     "complex": 10
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 1,
+     "complex": 33
+    }
+   },
+   "judgeCallsPerTask": 1
+  }
+ },
+ "H keyword-confident simple skips judge, else alt": {
+  "dev": {
+   "n": 40,
+   "exact": 36,
+   "accuracy": 0.9,
+   "under": 4,
+   "over": 0,
+   "complexUnder": 2,
+   "simpleOver": 0,
+   "weightedError": 0.3,
+   "spendVsSonnet": 0.9662499999999999,
+   "spendVsIdeal": 0.9083431257344301,
+   "per": {
+    "simple": {
+     "precision": 0.8461538461538461,
+     "recall": 1,
+     "n": 11
+    },
+    "moderate": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "n": 16
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 0.8461538461538461,
+     "n": 13
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 11,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 2,
+     "moderate": 14,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 11
+    }
+   },
+   "judgeCallsPerTask": 0.85
+  },
+  "holdout": {
+   "n": 80,
+   "exact": 76,
+   "accuracy": 0.95,
+   "under": 4,
+   "over": 0,
+   "complexUnder": 0,
+   "simpleOver": 0,
+   "weightedError": 0.15,
+   "spendVsSonnet": 0.8706249999999993,
+   "spendVsIdeal": 0.9482641252552755,
+   "per": {
+    "simple": {
+     "precision": 0.8787878787878788,
+     "recall": 1,
+     "n": 29
+    },
+    "moderate": {
+     "precision": 1,
+     "recall": 0.8666666666666667,
+     "n": 30
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 1,
+     "n": 21
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 29,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 4,
+     "moderate": 26,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 0,
+     "complex": 21
+    }
+   },
+   "judgeCallsPerTask": 0.925
+  },
+  "all": {
+   "n": 120,
+   "exact": 112,
+   "accuracy": 0.9333333333333333,
+   "under": 8,
+   "over": 0,
+   "complexUnder": 2,
+   "simpleOver": 0,
+   "weightedError": 0.2,
+   "spendVsSonnet": 0.9024999999999995,
+   "spendVsIdeal": 0.9336206896551722,
+   "per": {
+    "simple": {
+     "precision": 0.8695652173913043,
+     "recall": 1,
+     "n": 40
+    },
+    "moderate": {
+     "precision": 0.9523809523809523,
+     "recall": 0.8695652173913043,
+     "n": 46
+    },
+    "complex": {
+     "precision": 1,
+     "recall": 0.9411764705882353,
+     "n": 34
+    }
+   },
+   "conf": {
+    "simple": {
+     "simple": 40,
+     "moderate": 0,
+     "complex": 0
+    },
+    "moderate": {
+     "simple": 6,
+     "moderate": 40,
+     "complex": 0
+    },
+    "complex": {
+     "simple": 0,
+     "moderate": 2,
+     "complex": 32
+    }
+   },
+   "judgeCallsPerTask": 0.9
+  }
+ }
+}

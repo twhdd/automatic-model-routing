@@ -5,6 +5,7 @@
       "options": {
         "enabled": true,
         "routeSubagents": true,
+        "routeAgentTypes": ["general-purpose"],
         "routeMainLoop": false,
         "simpleModel": "haiku",
         "moderateModel": "sonnet",
@@ -14,7 +15,13 @@
         "complexThreshold": 4,
         "useModelClassifier": true,
         "logLevel": "info",
-        "fallback": "default"
+        "fallback": "default",
+        "notify": "status",
+        "costAwareSwitching": true,
+        "switchHorizon": 3,
+        "cacheTtlMinutes": 60,
+        "cautionCleanTurns": 5,
+        "priceWeights": ""
       }
     }
   }

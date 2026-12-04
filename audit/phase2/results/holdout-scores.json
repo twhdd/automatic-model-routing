@@ -1,0 +1,527 @@
+[
+ {
+  "name": "keyword",
+  "n": 168,
+  "accuracy": 0.5357142857142857,
+  "weightedError": 0.5833333333333334,
+  "per": {
+   "simple": {
+    "P": 0.8148148148148148,
+    "R": 0.30985915492957744,
+    "F1": 0.4489795918367347,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.4175824175824176,
+    "R": 0.6440677966101694,
+    "F1": 0.5066666666666667,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.6,
+    "R": 0.7894736842105263,
+    "F1": 0.6818181818181819,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 22,
+    "moderate": 45,
+    "complex": 4
+   },
+   "moderate": {
+    "simple": 5,
+    "moderate": 38,
+    "complex": 16
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 8,
+    "complex": 30
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 27,
+   "moderate": 91,
+   "complex": 50
+  },
+  "calls": 0,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": null,
+   "p90": null,
+   "max": null,
+   "mean": null,
+   "over5s": 0
+  },
+  "outTokens": {
+   "median": null,
+   "max": null
+  },
+  "cost": {
+   "judge": 0,
+   "subagents": 53.947038815000134,
+   "subagentsRetry": 56.891899265000134,
+   "total": 53.947038815000134,
+   "totalRetry": 56.891899265000134,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "hybrid",
+  "n": 168,
+  "accuracy": 0.5297619047619048,
+  "weightedError": 0.5386904761904762,
+  "per": {
+   "simple": {
+    "P": 0.8148148148148148,
+    "R": 0.30985915492957744,
+    "F1": 0.4489795918367347,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.4,
+    "R": 0.576271186440678,
+    "F1": 0.47222222222222227,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.5892857142857143,
+    "R": 0.868421052631579,
+    "F1": 0.7021276595744681,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 22,
+    "moderate": 46,
+    "complex": 3
+   },
+   "moderate": {
+    "simple": 5,
+    "moderate": 34,
+    "complex": 20
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 5,
+    "complex": 33
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 27,
+   "moderate": 85,
+   "complex": 56
+  },
+  "calls": 50,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1400,
+   "p90": 2017,
+   "max": 2656,
+   "mean": 1446.36,
+   "over5s": 0
+  },
+  "outTokens": {
+   "median": 5,
+   "max": 325
+  },
+  "cost": {
+   "judge": 0.0022073000000000014,
+   "subagents": 55.62981621500013,
+   "subagentsRetry": 57.73328796500013,
+   "total": 55.632023515000135,
+   "totalRetry": 57.73549526500013,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "cur-alone",
+  "n": 168,
+  "accuracy": 0.6428571428571429,
+  "weightedError": 0.2916666666666667,
+  "per": {
+   "simple": {
+    "P": 1,
+    "R": 0.5492957746478874,
+    "F1": 0.7090909090909091,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.5,
+    "R": 0.5423728813559322,
+    "F1": 0.5203252032520326,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.5692307692307692,
+    "R": 0.9736842105263158,
+    "F1": 0.7184466019417477,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 39,
+    "moderate": 31,
+    "complex": 1
+   },
+   "moderate": {
+    "simple": 0,
+    "moderate": 32,
+    "complex": 27
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 1,
+    "complex": 37
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 39,
+   "moderate": 64,
+   "complex": 65
+  },
+  "calls": 168,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1395,
+   "p90": 2095,
+   "max": 3533,
+   "mean": 1472.125,
+   "over5s": 0
+  },
+  "outTokens": {
+   "median": 4,
+   "max": 408
+  },
+  "cost": {
+   "judge": 0.007265200000000003,
+   "subagents": 54.956705255000145,
+   "subagentsRetry": 55.23716815500014,
+   "total": 54.963970455000144,
+   "totalRetry": 55.24443335500014,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "alt-alone",
+  "n": 168,
+  "accuracy": 0.8452380952380952,
+  "weightedError": 0.23809523809523808,
+  "per": {
+   "simple": {
+    "P": 0.9117647058823529,
+    "R": 0.8732394366197183,
+    "F1": 0.8920863309352517,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.7894736842105263,
+    "R": 0.7627118644067796,
+    "F1": 0.7758620689655172,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.813953488372093,
+    "R": 0.9210526315789473,
+    "F1": 0.8641975308641974,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 62,
+    "moderate": 9,
+    "complex": 0
+   },
+   "moderate": {
+    "simple": 6,
+    "moderate": 45,
+    "complex": 8
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 3,
+    "complex": 35
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 68,
+   "moderate": 57,
+   "complex": 43
+  },
+  "calls": 168,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1713,
+   "p90": 3272,
+   "max": 5040,
+   "mean": 1933.654761904762,
+   "over5s": 1
+  },
+  "outTokens": {
+   "median": 68,
+   "max": 404
+  },
+  "cost": {
+   "judge": 0.015935100000000004,
+   "subagents": 41.059768560000094,
+   "subagentsRetry": 42.7425459600001,
+   "total": 41.075703660000094,
+   "totalRetry": 42.7584810600001,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "new-low",
+  "n": 168,
+  "accuracy": 0.8392857142857143,
+  "weightedError": 0.18452380952380953,
+  "per": {
+   "simple": {
+    "P": 0.9824561403508771,
+    "R": 0.7887323943661971,
+    "F1": 0.875,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.7352941176470589,
+    "R": 0.847457627118644,
+    "F1": 0.7874015748031497,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.813953488372093,
+    "R": 0.9210526315789473,
+    "F1": 0.8641975308641974,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 56,
+    "moderate": 15,
+    "complex": 0
+   },
+   "moderate": {
+    "simple": 1,
+    "moderate": 50,
+    "complex": 8
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 3,
+    "complex": 35
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 57,
+   "moderate": 68,
+   "complex": 43
+  },
+  "calls": 168,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1634,
+   "p90": 2536,
+   "max": 3686,
+   "mean": 1712.982142857143,
+   "over5s": 0
+  },
+  "outTokens": {
+   "median": 48,
+   "max": 376
+  },
+  "cost": {
+   "judge": 0.017123299999999984,
+   "subagents": 43.99060586500014,
+   "subagentsRetry": 44.97222601500013,
+   "total": 44.00772916500014,
+   "totalRetry": 44.98934931500013,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "new-def",
+  "n": 168,
+  "accuracy": 0.8273809523809523,
+  "weightedError": 0.18154761904761904,
+  "per": {
+   "simple": {
+    "P": 1,
+    "R": 0.7605633802816901,
+    "F1": 0.864,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.7142857142857143,
+    "R": 0.847457627118644,
+    "F1": 0.7751937984496123,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.7954545454545454,
+    "R": 0.9210526315789473,
+    "F1": 0.8536585365853658,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 54,
+    "moderate": 17,
+    "complex": 0
+   },
+   "moderate": {
+    "simple": 0,
+    "moderate": 50,
+    "complex": 9
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 3,
+    "complex": 35
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 54,
+   "moderate": 70,
+   "complex": 44
+  },
+  "calls": 168,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1908,
+   "p90": 3381,
+   "max": 8995,
+   "mean": 2091.875,
+   "over5s": 2
+  },
+  "outTokens": {
+   "median": 59,
+   "max": 529
+  },
+  "cost": {
+   "judge": 0.021679299999999988,
+   "subagents": 45.07038803000014,
+   "subagentsRetry": 45.911776730000135,
+   "total": 45.09206733000014,
+   "totalRetry": 45.93345603000014,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ },
+ {
+  "name": "new-low-nofloor",
+  "n": 168,
+  "accuracy": 0.8511904761904762,
+  "weightedError": 0.17857142857142858,
+  "per": {
+   "simple": {
+    "P": 0.9824561403508771,
+    "R": 0.7887323943661971,
+    "F1": 0.875,
+    "n": 71
+   },
+   "moderate": {
+    "P": 0.7428571428571429,
+    "R": 0.8813559322033898,
+    "F1": 0.8062015503875969,
+    "n": 59
+   },
+   "complex": {
+    "P": 0.8536585365853658,
+    "R": 0.9210526315789473,
+    "F1": 0.8860759493670887,
+    "n": 38
+   }
+  },
+  "conf": {
+   "simple": {
+    "simple": 56,
+    "moderate": 15,
+    "complex": 0
+   },
+   "moderate": {
+    "simple": 1,
+    "moderate": 52,
+    "complex": 6
+   },
+   "complex": {
+    "simple": 0,
+    "moderate": 3,
+    "complex": 35
+   }
+  },
+  "c2s": 0,
+  "dist": {
+   "simple": 57,
+   "moderate": 70,
+   "complex": 41
+  },
+  "calls": 168,
+  "missing": 0,
+  "fails": 0,
+  "timeouts": 0,
+  "malformed": 0,
+  "latency": {
+   "median": 1634,
+   "p90": 2536,
+   "max": 3686,
+   "mean": 1712.982142857143,
+   "over5s": 0
+  },
+  "outTokens": {
+   "median": 48,
+   "max": 376
+  },
+  "cost": {
+   "judge": 0.017123299999999984,
+   "subagents": 43.429680065000134,
+   "subagentsRetry": 44.411300215000125,
+   "total": 43.446803365000136,
+   "totalRetry": 44.42842351500013,
+   "allSonnet": 47.1177672,
+   "allOpus": 94.2355344,
+   "ideal": 38.858134795000076
+  }
+ }
+]
